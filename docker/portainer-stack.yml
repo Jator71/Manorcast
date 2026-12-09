@@ -1,0 +1,38 @@
+# ManorCast 0.2 - Portainer stack
+# Portainer > Stacks > Add stack > Web editor, paste this, then Deploy the stack.
+# Persistent data (settings, channels, logins, tuner profiles) lives in /opt/docker/mcast/data on the host.
+# Before deploying: sudo mkdir -p /opt/docker/mcast/data
+services:
+  manorcast:
+    image: ghcr.io/jator71/manorcast:0.2.0   # or :latest to follow new releases
+    container_name: manorcast
+    hostname: manorcast
+    shm_size: "2gb"                           # Chrome needs a large /dev/shm
+    # devices:                                # uncomment if the host has an Intel/AMD GPU
+    #   - /dev/dri:/dev/dri
+    ports:
+      - "5589:5589"   # ManorCast web interface, /playlist and /playlist/mpegts
+      - "5004:5004"   # HDHomeRun emulation (Plex)
+      - "6080:6080"   # noVNC: log in to your streaming services in the container's Chrome
+      - "5900:5900"   # raw VNC (optional, remove if you only use noVNC)
+    environment:
+      - PORT=5589
+      - HDHR_PORT=5004
+      - NOVNC_PORT=6080
+      - VNC_PORT=5900
+      - NOVNC_PASSWORD=                       # empty = no VNC password (trusted LAN only); set one to require it
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1080
+      - SCREEN_DEPTH=24
+      - MANORCAST_TUNERS=0                    # dedicated-screen tuners, 0 = off, up to 8
+      - LIBVA_DRIVER_NAME=iHD                 # i965 for Intel GPUs older than Skylake
+      - TZ=America/New_York                   # your time zone, for log times
+    volumes:
+      - /opt/docker/mcast/data:/root/.manorcast
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:5589/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
