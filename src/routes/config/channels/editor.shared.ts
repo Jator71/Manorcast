@@ -153,8 +153,8 @@ export function sourcesViewWords({ following, labels, ranked, rowCount }: { read
 
   const words = {
 
-    mode: following ? (ranked ? "PrismCast ranks this channel's sources automatically and uses your service order where they tie." :
-      "This channel follows your service order.") : (ranked ? "PrismCast ranks this channel's sources automatically and uses this channel's own order where they tie." :
+    mode: following ? (ranked ? "ManorCast ranks this channel's sources automatically and uses your service order where they tie." :
+      "This channel follows your service order.") : (ranked ? "ManorCast ranks this channel's sources automatically and uses this channel's own order where they tie." :
       "This channel has its own order."),
     tab: "Sources (" + String(rowCount) + ")"
   };

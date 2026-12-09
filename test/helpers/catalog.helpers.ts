@@ -86,7 +86,7 @@ export function checkPageTestCatalogRows(html: string): void {
 
   if(rows > PAGE_TEST_CHANNEL_KEYS.length) {
 
-    throw new Error("A page-test file imports every PrismCast module dynamically after usePageTestCatalog(), because a module loaded before the swap renders the " +
+    throw new Error("A page-test file imports every ManorCast module dynamically after usePageTestCatalog(), because a module loaded before the swap renders the " +
       "whole builtin channel list, and this page renders " + String(rows) + " channel rows where the page-test catalog lists " + String(PAGE_TEST_CHANNEL_KEYS.length) +
       ".");
   }

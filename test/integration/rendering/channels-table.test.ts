@@ -1282,7 +1282,7 @@ describe("generateChannelEditor - the tabs and the source rows", () => {
     assert.match(sling, />Needs login<\/span>/);
     assert.ok(sling.includes("Log in from this channel&#39;s login icon."));
     assert.match(cox, />Not yet verified<\/span>/);
-    assert.ok(cox.includes("PrismCast cannot tell whether this website needs a login until a tune succeeds."));
+    assert.ok(cox.includes("ManorCast cannot tell whether this website needs a login until a tune succeeds."));
     assert.match(custom, />Your URL<\/span>/);
     assert.ok(custom.includes("A URL you entered. It goes first by default and moves like any source."));
     assert.ok(original.includes("This is the channel&#39;s predefined source, so its values cannot change here."));
@@ -1333,7 +1333,7 @@ describe("generateChannelEditor - the tabs and the source rows", () => {
     }
   });
 
-  test("a row on a service at its stream limit reads At stream limit, its detail naming a held-none mark's window or the streams PrismCast holds there", async () => {
+  test("a row on a service at its stream limit reads At stream limit, its detail naming a held-none mark's window or the streams ManorCast holds there", async () => {
 
     await using ctx = await createIntegrationContext();
 
@@ -1353,10 +1353,10 @@ describe("generateChannelEditor - the tabs and the source rows", () => {
 
       assert.match(marked, /data-demoted/);
       assert.match(marked, />At stream limit<\/span>/, "a service at its limit has a chip of its own");
-      assert.ok(marked.includes("Tried last for " + String(HELD_NONE_MS / 60000) + " minutes after it showed its stream limit while PrismCast held no stream on it."),
+      assert.ok(marked.includes("Tried last for " + String(HELD_NONE_MS / 60000) + " minutes after it showed its stream limit while ManorCast held no stream on it."),
         "and a held-none mark's detail names its window");
       assert.match(full, />At stream limit<\/span>/);
-      assert.ok(full.includes("Tried last while PrismCast holds as many streams on it as it allows at once."), "and a learned limit's detail names the streams held");
+      assert.ok(full.includes("Tried last while ManorCast holds as many streams on it as it allows at once."), "and a learned limit's detail names the streams held");
       assert.ok(editor.includes("source-next-tune-walk\">ABC.com → Hulu → YouTube TV<"), "Next Tune Tries names the services at their limit last, in their order");
     } finally {
 
@@ -1679,7 +1679,7 @@ describe("generateChannelEditor - automatic ranking in the Sources tab", () => {
 
       assert.match(switchedOn, /<option value="" selected>Follow the Services tab \(on\)<\/option>/);
       assert.match(switchedOn, /data-global-ranking="true"/);
-      assert.ok(switchedOn.includes("PrismCast ranks this channel&#39;s sources automatically and uses your service order where they tie."));
+      assert.ok(switchedOn.includes("ManorCast ranks this channel&#39;s sources automatically and uses your service order where they tie."));
 
       await mutateChannels((data) => {
 
@@ -1689,7 +1689,7 @@ describe("generateChannelEditor - automatic ranking in the Sources tab", () => {
       const own = generateChannelEditor("abc", getProfiles());
 
       assert.match(own, /<option value="true" selected>On for this channel<\/option>/);
-      assert.ok(own.includes("PrismCast ranks this channel&#39;s sources automatically and uses this channel&#39;s own order where they tie."));
+      assert.ok(own.includes("ManorCast ranks this channel&#39;s sources automatically and uses this channel&#39;s own order where they tie."));
       assert.deepEqual(tiersOf(own), [ [ "abc-yttv", "1" ], [ "abc", "0" ], [ "abc-hulu", "1" ] ], "a switched-off row carries its tier too");
 
       await mutateChannels((data) => {

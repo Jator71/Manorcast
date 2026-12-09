@@ -113,7 +113,7 @@ describe("resolveGet - per-tuner keys for an active slot", () => {
     assert.deepEqual(resolveGet("/tuner0/streaminfo", ctx), { kind: "value", value: "CNN" });
   });
 
-  test("/tuner0/target returns 'none' regardless of state (PrismCast does not forward RTP)", () => {
+  test("/tuner0/target returns 'none' regardless of state (ManorCast does not forward RTP)", () => {
 
     assert.deepEqual(resolveGet("/tuner0/target", ctx), { kind: "value", value: "none" });
   });
@@ -132,7 +132,7 @@ describe("resolveGet - per-tuner keys for an active slot", () => {
     assert.match((result as { value: string }).value, /auth=success/);
   });
 
-  test("/tuner0/channelmap returns an empty string (PrismCast has no RF tuning band)", () => {
+  test("/tuner0/channelmap returns an empty string (ManorCast has no RF tuning band)", () => {
 
     assert.deepEqual(resolveGet("/tuner0/channelmap", ctx), { kind: "value", value: "" });
   });
@@ -142,7 +142,7 @@ describe("resolveGet - per-tuner keys for an active slot", () => {
     assert.deepEqual(resolveGet("/tuner0/filter", ctx), { kind: "value", value: "0x0000-0x1FFF" });
   });
 
-  test("/tuner0/lockkey reports 'none' (PrismCast has no exclusivity model)", () => {
+  test("/tuner0/lockkey reports 'none' (ManorCast has no exclusivity model)", () => {
 
     assert.deepEqual(resolveGet("/tuner0/lockkey", ctx), { kind: "value", value: "none" });
   });

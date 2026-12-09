@@ -39,7 +39,7 @@ import { rankChannelWebsite } from "../../../../config/services/services.shared.
 import { route } from "../http/handler.ts";
 
 // The sentence the service order endpoint refuses a service with when it is neither one PrismCast offers nor one the saved list already names.
-export const UNKNOWN_SERVICE_MESSAGE = "Each service on the list must be one PrismCast offers.";
+export const UNKNOWN_SERVICE_MESSAGE = "Each service on the list must be one ManorCast offers.";
 
 // The sentence the service order endpoint refuses a service the list names twice with. The running list takes each tag once, so the file holds what it runs.
 export const REPEATED_SERVICE_MESSAGE = "A service can be on the list only once.";
@@ -58,7 +58,7 @@ export const ANCHORED_NOT_BOOLEAN_MESSAGE = "anchored must be true or false.";
 export const ANCHOR_NEEDS_LIST_MESSAGE = "Save your order to anchor a service.";
 
 // The sentence the automatic login endpoint refuses a service with when the Services tab offers it no automatic login switch.
-export const AUTOMATIC_LOGIN_UNOFFERED_MESSAGE = "PrismCast offers no automatic login for that service.";
+export const AUTOMATIC_LOGIN_UNOFFERED_MESSAGE = "ManorCast offers no automatic login for that service.";
 
 /**
  * What a save of a channel's sources posts, as the API Reference names it: each field the save changes, a field it leaves out keeping what is stored. No page

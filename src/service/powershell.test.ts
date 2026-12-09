@@ -21,7 +21,7 @@ describe("powerShellLiteral", () => {
 
   test("wraps a value with no quote in single quotes", () => {
 
-    assert.equal(powerShellLiteral("C:\\Program Files\\PrismCast"), "'C:\\Program Files\\PrismCast'");
+    assert.equal(powerShellLiteral("C:\\Program Files\\ManorCast"), "'C:\\Program Files\\ManorCast'");
   });
 
   test("doubles a single quote inside the value", () => {

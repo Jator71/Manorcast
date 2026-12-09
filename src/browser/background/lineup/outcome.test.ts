@@ -136,7 +136,7 @@ describe("recordDiscoveryOutcome", () => {
     const [ message, ...args ] = warn.mock.calls[0]?.arguments ?? [];
 
     assert.equal(format(message, ...args), "Stub Service returned no channels because it needs you to log in (the landed URL matches the provider's login page " +
-      "host at auth.case-wall.test/login instead of the requested www.case-wall.test/guide). Log in to Stub Service from the alert at the top of PrismCast's web " +
+      "host at auth.case-wall.test/login instead of the requested www.case-wall.test/guide). Log in to Stub Service from the alert at the top of ManorCast's web " +
       "page, or from any Stub Service channel's login icon in the channel table.", "names the service, the evidence and the remedy");
   });
 
@@ -173,7 +173,7 @@ describe("recordDiscoveryOutcome", () => {
       const [ message, ...args ] = warn.mock.calls[0]?.arguments ?? [];
 
       assert.equal(format(message, ...args), "Stub Service returned no channels because it needs you to log in (the landed URL matches a provider page that needs a " +
-        "person at www.case-ask.test/onboarding/zipcode). Log in to Stub Service from the alert at the top of PrismCast's web page, or from any Stub Service " +
+        "person at www.case-ask.test/onboarding/zipcode). Log in to Stub Service from the alert at the top of ManorCast's web page, or from any Stub Service " +
         "channel's login icon in the channel table.", "the warning reads as a login wall's, its evidence naming the page");
     });
 
@@ -700,10 +700,10 @@ describe("recordDiscoveryOutcome", () => {
 
     // The marker each row's record declares, and the lines the reading logs, each a format whose every %s is the service's name.
     const MARKER = "div.case-signed-out";
-    const FIRST_FLAG = "%s's guide read found it signed out, so it needs you to log in again. Log in to %s from the alert at the top of PrismCast's web page, " +
+    const FIRST_FLAG = "%s's guide read found it signed out, so it needs you to log in again. Log in to %s from the alert at the top of ManorCast's web page, " +
       "or from any %s channel's login icon in the channel table.";
     const STANDING = "%s's guide read found it signed out, and it is already marked as needing login.";
-    const WITHHELD = "%s's guide read found it signed out, which marks nothing while PrismCast holds no login state for it.";
+    const WITHHELD = "%s's guide read found it signed out, which marks nothing while ManorCast holds no login state for it.";
 
     /**
      * Builds a provider whose validator rejects every walk and whose record declares the signed-out marker, on a guide of the row's own domain.
@@ -798,7 +798,7 @@ describe("recordDiscoveryOutcome", () => {
 
         assert.equal((await recordOver(provider, async (): Promise<SignInPageView> => blankViewAt(provider.guideUrl))).verdict, "unconfirmed",
           "a page carrying no evidence answers unconfirmed");
-        assert.deepEqual(warn.mock.calls.map((call) => format(...call.arguments)), ["PrismCast found none of Stub Service's sign-in markers and no sign-in " +
+        assert.deepEqual(warn.mock.calls.map((call) => format(...call.arguments)), ["ManorCast found none of Stub Service's sign-in markers and no sign-in " +
           "control on www.case-page-unread.test/guide, so Stub Service may have changed the markers that show whether it is signed in."], "one warning, whole");
 
         warn.mock.resetCalls();

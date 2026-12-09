@@ -351,11 +351,11 @@ describe("setupUpgradeEndpoint - POST /upgrade against injected deps", () => {
     assert.equal(body.logPath, "C:\\Users\\jp\\.prismcast\\upgrade.log");
     assert.equal(body.willRestart, false);
     assert.match(body.message ?? "", /running in the background/);
-    assert.match(body.message ?? "", /otherwise, restart PrismCast manually/);
+    assert.match(body.message ?? "", /otherwise, restart ManorCast manually/);
     assert.equal(mockUpgrade.shutdowns, 1);
   });
 
-  test("a handed-off outcome shuts down even when PrismCast is registered as a service", async () => {
+  test("a handed-off outcome shuts down even when ManorCast is registered as a service", async () => {
 
     // The exit is unconditional for this outcome, in both directions: the helper cannot begin until we are gone, whether or not a service task will bring us
     // back. A regression that reused the in-process branch's isRunningAsService gate would strand the helper waiting on a process that never exits.
@@ -491,7 +491,7 @@ describe("scheduleShutdownAfterUpgrade", () => {
     assert.deepEqual(rig.calls, ["sequence Exiting to complete the upgrade."], "one sequence call, with the upgrade message");
   });
 
-  test("asks the exit sequence for no relaunch step, because the upgrade's own helper or its service manager brings PrismCast back", async () => {
+  test("asks the exit sequence for no relaunch step, because the upgrade's own helper or its service manager brings ManorCast back", async () => {
 
     const rig = makeExitRig();
 

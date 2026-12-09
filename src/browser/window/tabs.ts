@@ -560,7 +560,7 @@ async function openTab(browser: Browser, context: OpenSharedWindowTabContext): P
 
     if(retriesSpent) {
 
-      LOG.warn("A tab could not be opened in PrismCast's own Chrome window, so Chrome chose the window for it.");
+      LOG.warn("A tab could not be opened in ManorCast's own Chrome window, so Chrome chose the window for it.");
     } else {
 
       LOG.debug("browser:lifecycle", "A tab was created the plain way: %s.", formatError(reason));
@@ -592,7 +592,7 @@ async function openTab(browser: Browser, context: OpenSharedWindowTabContext): P
 
       if(windowId === undefined) {
 
-        declined = "no window of PrismCast's own was open to place it in";
+        declined = "no window of ManorCast's own was open to place it in";
 
         break;
       }
@@ -619,7 +619,7 @@ async function openTab(browser: Browser, context: OpenSharedWindowTabContext): P
         }
 
         // The window can close between the moment it was resolved and the moment the create lands, which is the one failure another resolve can answer.
-        LOG.debug("browser:lifecycle", "An open could not place its tab in PrismCast's window: %s.", formatError(error));
+        LOG.debug("browser:lifecycle", "An open could not place its tab in ManorCast's window: %s.", formatError(error));
 
         /* Chrome can have run the create before the failure reached us, so this pass gives its own marker up and looks for a tab before the next pass opens under
          * a new one. A tab already in the window is closed here, and one still on its way is the reaper's.
@@ -672,7 +672,7 @@ async function openTab(browser: Browser, context: OpenSharedWindowTabContext): P
 
     await abandonOpen();
 
-    return await fallback(declined ?? "the tab did not open in PrismCast's own browser window", declined === null);
+    return await fallback(declined ?? "the tab did not open in ManorCast's own browser window", declined === null);
   } catch(error) {
 
     await abandonOpen();

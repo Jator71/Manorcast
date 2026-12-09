@@ -212,7 +212,7 @@ export function parseChannelsFile(raw: string): ChannelsFileData {
       // prototype rather than adding a channel, so the map keeps Object.prototype and every other channel.
       if(key === "__proto__") {
 
-        LOG.warn("PrismCast skips the channel named __proto__ in the channels file, because that name cannot be a channel key.");
+        LOG.warn("ManorCast skips the channel named __proto__ in the channels file, because that name cannot be a channel key.");
 
         continue;
       }

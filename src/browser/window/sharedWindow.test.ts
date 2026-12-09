@@ -928,7 +928,7 @@ describe("the shared window and the window sync over an installed adapter", () =
     world.failReads = true;
     world.close(resting);
 
-    await until(() => lines.includes("PrismCast's browser window could not be read to reinstate it: %s."), "the failure's debug line");
+    await until(() => lines.includes("ManorCast's browser window could not be read to reinstate it: %s."), "the failure's debug line");
   });
 
   test("opens the successor of a close refused during a shutdown at the next resolve", async () => {

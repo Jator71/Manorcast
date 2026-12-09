@@ -360,7 +360,7 @@ describe("the flush debounce", () => {
 describe("the load's trust in health.json", () => {
 
   // The line the load warns once when its read was not clean, read off the warn mock by its text.
-  const UNREAD_LINE = "The health state could not be read, so changes to it stay in memory until PrismCast restarts and health.json is left as it is.";
+  const UNREAD_LINE = "The health state could not be read, so changes to it stay in memory until ManorCast restarts and health.json is left as it is.";
 
   // The valid file a row puts in place of the one the load could not read, so the store's own guards would let a write through.
   const VALID_FILE = JSON.stringify({ deliveredSizes: {}, schemaVersion: CURRENT_SCHEMA_VERSION, signIns: {}, sites: {}, sources: {} });

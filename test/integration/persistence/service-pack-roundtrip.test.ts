@@ -349,7 +349,7 @@ describe("service pack import - a failed profile save", () => {
     const envelope = await response.json() as { error: string; success: boolean };
 
     assert.equal(envelope.success, false, "the envelope carries success: false");
-    assert.ok(envelope.error.startsWith("PrismCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
+    assert.ok(envelope.error.startsWith("ManorCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
     assert.equal(envelope.error.split("file contains invalid JSON").length - 1, 1, "the store's reason is named once");
   });
 
@@ -380,7 +380,7 @@ describe("service pack import - a failed profile save", () => {
     const envelope = await response.json() as { error: string; success: boolean };
 
     assert.equal(envelope.success, false, "the envelope carries success: false");
-    assert.ok(envelope.error.startsWith("PrismCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
+    assert.ok(envelope.error.startsWith("ManorCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
     assert.equal(envelope.error.split("could not be read").length - 1, 1, "the store's reason is named once");
   });
 
@@ -413,7 +413,7 @@ describe("service pack import - a failed profile save", () => {
     const failureLines = logged.filter((entry) => (entry.level === "error") && entry.message.startsWith("Failed to save the service pack's profiles: "));
 
     assert.equal(envelope.success, false, "the envelope carries success: false");
-    assert.ok(envelope.error.startsWith("PrismCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
+    assert.ok(envelope.error.startsWith("ManorCast could not save the service pack's profiles.\n"), "the error opens with the sentence and a newline");
     assert.equal(envelope.error.split("EISDIR").length - 1, 1, "the filesystem's message is named once");
     assert.equal(failureLines.length, 1, "the failure is logged once at error level");
     assert.match(failureLines[0]?.message ?? "", /^Failed to save the service pack's profiles: EISDIR: .+\.$/, "the log line carries the failure's message");

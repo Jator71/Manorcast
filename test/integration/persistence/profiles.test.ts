@@ -418,13 +418,13 @@ describe("profile resolution over stored user profiles", () => {
 
     const userTargetErrors = validateProfile("childProfile", { extends: "parentProfile" });
 
-    assert.deepEqual(userTargetErrors, ["Profile 'childProfile': A custom profile must extend one of PrismCast's builtin profiles."],
+    assert.deepEqual(userTargetErrors, ["Profile 'childProfile': A custom profile must extend one of ManorCast's builtin profiles."],
       "a user-profile extends target produces the rule alone");
 
     // A target that exists in neither the builtin tables nor the store breaks the same rule, so it draws the same sentence.
     const missingTargetErrors = validateProfile("childProfile", { extends: "noSuchProfileAnywhere" });
 
-    assert.deepEqual(missingTargetErrors, ["Profile 'childProfile': A custom profile must extend one of PrismCast's builtin profiles."],
+    assert.deepEqual(missingTargetErrors, ["Profile 'childProfile': A custom profile must extend one of ManorCast's builtin profiles."],
       "an unresolvable target produces the same rule");
   });
 });
@@ -515,7 +515,7 @@ describe("validateProfileKey grandfathering of keys already in the store", () =>
  */
 describe("a domain's video timeout over the page wait limit", () => {
 
-  const LOAD_WARNING = "The video timeout of %s seconds set for %s is above its %s second limit. PrismCast uses %s seconds.";
+  const LOAD_WARNING = "The video timeout of %s seconds set for %s is above its %s second limit. ManorCast uses %s seconds.";
 
   /**
    * Stores a domain mapping whose video timeout is over the limit, the way a hand-edited file or an older release leaves one, since a save refuses it.
@@ -544,7 +544,7 @@ describe("a domain's video timeout over the page wait limit", () => {
     const file = await readPersistedJson(ctx, "profiles.json") as { domains: Record<string, { videoTimeout?: number }> };
 
     assert.equal(getUserDomains()["example.com"]?.videoTimeout, PAGE_WAIT_LIMIT_MS, "the loaded mapping holds the limit");
-    assert.deepEqual(warnings, ["The video timeout of 90 seconds set for example.com is above its 50 second limit. PrismCast uses 50 seconds."],
+    assert.deepEqual(warnings, ["The video timeout of 90 seconds set for example.com is above its 50 second limit. ManorCast uses 50 seconds."],
       "exactly one warning fired for the lowered domain");
     assert.equal(file.domains["example.com"]?.videoTimeout, 90000, "the load writes nothing, so the file keeps its value");
   });

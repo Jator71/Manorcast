@@ -127,7 +127,7 @@ describe("the API Reference in Help", () => {
     // A row's sentences are written across source lines the generator joins with newlines, so the reading collapses each run of whitespace before it looks.
     const html = renderHelp().replace(/\s+/g, " ");
 
-    assert.ok(html.includes("<td class=\"endpoint\"><code>POST /auth/done</code></td> <td>End login mode and close Chrome's login tab. PrismCast then " +
+    assert.ok(html.includes("<td class=\"endpoint\"><code>POST /auth/done</code></td> <td>End login mode and close Chrome's login tab. ManorCast then " +
       "checks the service's login with a fresh read of its guide or its page and shows the result on the page.</td>"),
     "the row names the read of the guide and of the page");
     assert.ok(!html.includes("with a fresh guide read"), "and names no guide read alone");
@@ -139,7 +139,7 @@ describe("the API Reference in Help", () => {
     const html = renderHelp().replace(/\s+/g, " ");
 
     assert.ok(html.includes("When a refresh's walk finds nothing, reads short of the whole lineup or fails, the background read it shares fails, the other page of the " +
-      "service stays open past that wait, or PrismCast is shutting down, the refresh answers the cached lineup when there is one, with the response header " +
+      "service stays open past that wait, or ManorCast is shutting down, the refresh answers the cached lineup when there is one, with the response header " +
       "<code>X-PrismCast-Refresh: incomplete</code>."), "the channels row names the walk, the shared read, the held page's wait and the shutdown");
   });
 
@@ -215,7 +215,7 @@ describe("the page's words for the service list and channel sources", () => {
     const text = words(api);
 
     assert.equal(text.split("Channel discovery, the service list, and channel source orders.").length - 1, 2, "the index and the section read alike");
-    assert.ok(text.includes("?service= keeps the channels whose first source in your order is one of these services, ahead of any source PrismCast tries last " +
+    assert.ok(text.includes("?service= keeps the channels whose first source in your order is one of these services, ahead of any source ManorCast tries last " +
       "because it cannot play right now. On its own, it does not change which service a tune uses."));
     assert.ok(text.includes("?fallback=off tunes each listed channel from the first source in your order alone, with no fallback to another source, so a channel " +
       "whose first source cannot play fails at once with the reason. The playlist lists the same channels with or without it."));
@@ -230,7 +230,7 @@ describe("the page's words for the service list and channel sources", () => {
     assert.ok(api.indexOf("<code>POST /config/service-anchors</code></td>") > api.indexOf("<code>POST /config/automatic-ranking</code></td>"),
       "the anchor's row follows the switch's");
     assert.ok(api.includes("<td>Turn one service's automatic login on or off. Body: <code>{ \"enabled\": true, \"service\": \"hulu\" }</code>. The service is one " +
-      "whose row on the Services tab shows an Automatic login or Automatic TV Everywhere login switch: a service PrismCast can log back in with the password Chrome " +
+      "whose row on the Services tab shows an Automatic login or Automatic TV Everywhere login switch: a service ManorCast can log back in with the password Chrome " +
       "saved, Channel Website, Fox One or Discovery Networks. Off by default for every service. Returns the Services panel.</td>"),
     "the automatic login switch's row says what it does");
 
@@ -379,7 +379,7 @@ describe("generateConfigContent", () => {
     // An import applies each setting as a save would, so the note names only the settings that wait for a restart, in the restart badge's words, whatever
     // the mode.
     const note = "<p>Import a previously saved settings file. Imported settings apply when the import completes, except those marked Restart, which take " +
-      "effect after PrismCast restarts.</p>";
+      "effect after ManorCast restarts.</p>";
 
     for(const service of [ "1", undefined ]) {
 

@@ -520,7 +520,7 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
         throw error;
       }
 
-      LOG.info("Chrome refused to start the tab capture, and PrismCast's capture check %s, so the capture is retried once.",
+      LOG.info("Chrome refused to start the tab capture, and ManorCast's capture check %s, so the capture is retried once.",
         (verdict.kind === "captured") ? "passed" : "failed");
 
       return await establishPageWithCapture({ ...options, _refusalRetried: true }, deps, answered);

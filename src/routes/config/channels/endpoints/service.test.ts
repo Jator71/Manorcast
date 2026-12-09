@@ -548,7 +548,7 @@ describe("POST /config/service-anchors", () => {
   // The rows an answer's patch renders, in its order.
   const patchRows = (answer: Record<string, unknown>): PatchRow[] => (answer["patch"] as { rows: PatchRow[] }).rows;
 
-  test("an anchor that is not true or false, or a service PrismCast does not offer, is refused with its sentence and writes nothing", async () => {
+  test("an anchor that is not true or false, or a service ManorCast does not offer, is refused with its sentence and writes nothing", async () => {
 
     setServiceOrder([ "direct", "hulu" ]);
 

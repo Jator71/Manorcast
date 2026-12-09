@@ -160,7 +160,7 @@ export const TASK_STOP_AND_POLL: readonly string[] = [
  */
 export const CONSOLE_BREAK_SOURCE: readonly string[] = [
   "using System.Runtime.InteropServices;",
-  "public static class PrismCastConsoleBreak {",
+  "public static class ManorCastConsoleBreak {",
   "  private const uint AllConsoleProcesses = 0;",
   "  private const uint CtrlBreakEvent = 1;",
   "  private delegate bool ConsoleCtrlHandler(uint ctrlType);",
@@ -192,7 +192,7 @@ export const GRACEFUL_TASK_STOP: readonly string[] = [
   "  try {",
   "    Add-Type -TypeDefinition " + powerShellLiteral(CONSOLE_BREAK_SOURCE.join(" ")) + " -ErrorAction Stop",
   "    $serverParent = (Get-CimInstance Win32_Process -Filter ('ProcessId = ' + $ServerPid) -ErrorAction SilentlyContinue).ParentProcessId",
-  "    if(($serverParent -eq $LauncherPid) -and [PrismCastConsoleBreak]::Send([uint32]$ServerPid)) {",
+  "    if(($serverParent -eq $LauncherPid) -and [ManorCastConsoleBreak]::Send([uint32]$ServerPid)) {",
   "      try { Wait-Process -Id $ServerPid -Timeout " + String(EXIT_WAIT_SECONDS) + " -ErrorAction SilentlyContinue } catch {}",
   "    }",
   "  } catch {}",

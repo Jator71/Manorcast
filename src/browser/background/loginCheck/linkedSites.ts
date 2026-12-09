@@ -157,7 +157,7 @@ export async function readSiteLink({ channel, domain }: LinkedSite, check: Abort
     case "loggedOut": {
 
       recordSignInVerdict(subject, { providerLink: true, verdict: "loggedOut" });
-      LOG.warn("%s has dropped its TV provider link. PrismCast will try to sign you in again.", name);
+      LOG.warn("%s has dropped its TV provider link. ManorCast will try to sign you in again.", name);
 
       break;
     }

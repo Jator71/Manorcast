@@ -213,7 +213,7 @@ describe("handleUpgradeCommand - unknown install method (non-upgradeable)", () =
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /PrismCast Upgrade Check/);
+    assert.match(text, /ManorCast Upgrade Check/);
     assert.match(text, /Install method:\s+Unknown/);
     assert.match(text, /Unable to detect installation method/);
   });
@@ -405,7 +405,7 @@ describe("handleUpgradeCommand - successful upgrade execution", () => {
     const text = cap.stdout.join("\n");
 
     assert.match(text, /Upgrade complete/);
-    assert.match(text, /restart PrismCast manually/);
+    assert.match(text, /restart ManorCast manually/);
   });
 
   test("calls exit(0) after a successful upgrade when running as a service", async () => {
@@ -431,7 +431,7 @@ describe("handleUpgradeCommand - successful upgrade execution", () => {
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /Restarting PrismCast via service manager/);
+    assert.match(text, /Restarting ManorCast via service manager/);
   });
 });
 
@@ -542,7 +542,7 @@ describe("handleUpgradeCommand - handoff lifecycle (Windows)", () => {
 
     assert.match(text, /Upgrade is running in the background/);
     assert.match(text, /helper will restart it when the upgrade completes/, "the service-task branch must be acknowledged");
-    assert.match(text, /restart PrismCast manually/, "the no-service branch must also be acknowledged");
+    assert.match(text, /restart ManorCast manually/, "the no-service branch must also be acknowledged");
     assert.match(text, /Helper log: C:\\Users\\jp\\\.prismcast\\upgrade\.log/);
   });
 
@@ -568,8 +568,8 @@ describe("handleUpgradeCommand - handoff lifecycle (Windows)", () => {
     // clause acknowledges the no-service case; the POSIX fallback line is "Please restart PrismCast manually to use the new version", which is the
     // string we verify is absent here.
     assert.doesNotMatch(text, /Upgrade complete/, "handoff branch must not print the in-process completion line");
-    assert.doesNotMatch(text, /Restarting PrismCast via service manager/, "handoff branch must not print the POSIX service-manager restart line");
-    assert.doesNotMatch(text, /Please restart PrismCast manually to use the new version/, "handoff branch must not print the POSIX in-process restart line");
+    assert.doesNotMatch(text, /Restarting ManorCast via service manager/, "handoff branch must not print the POSIX service-manager restart line");
+    assert.doesNotMatch(text, /Please restart ManorCast manually to use the new version/, "handoff branch must not print the POSIX in-process restart line");
   });
 
   test("--check does not reach the lifecycle even on platforms where handoff would otherwise be selected", async () => {

@@ -330,7 +330,7 @@ export async function detectBrowserCapabilities(browser: Browser): Promise<void>
 
   } catch(error) {
 
-    LOG.warn("Chrome capability detection failed: %s. PrismCast keeps the hardware encoding result saved from an earlier launch of this Chrome version, or " +
+    LOG.warn("Chrome capability detection failed: %s. ManorCast keeps the hardware encoding result saved from an earlier launch of this Chrome version, or " +
       "treats hardware encoding as unknown when none was saved.", formatError(error));
   } finally {
 

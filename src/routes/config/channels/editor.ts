@@ -188,7 +188,7 @@ function sourceDetail({ isOriginal, login, reasons, source }: { readonly isOrigi
 
     case "notVerified": {
 
-      return [{ mark: null, text: "PrismCast cannot tell whether this website needs a login until a tune succeeds." }];
+      return [{ mark: null, text: "ManorCast cannot tell whether this website needs a login until a tune succeeds." }];
     }
 
     case "untracked": {
@@ -216,7 +216,7 @@ function demotionDetail(reason: DemotionChipReason, sourceKey: string): SourceLi
     case "atLimit": {
 
       return [{ mark: "down", text: (getStreamLimitReading(sourceKey) === "heldNone") ? "Tried last for " + String(HELD_NONE_MS / 60000) + " minutes after it " +
-        "showed its stream limit while PrismCast held no stream on it." : "Tried last while PrismCast holds as many streams on it as it allows at once." }];
+        "showed its stream limit while ManorCast held no stream on it." : "Tried last while ManorCast holds as many streams on it as it allows at once." }];
     }
 
     case "failedRecently": {

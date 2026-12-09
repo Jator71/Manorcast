@@ -50,7 +50,7 @@ async function connectHost(host: HostAddress): Promise<void> {
 
     await chrome.offscreen.createDocument({
 
-      justification: "PrismCast records a tab's media stream and sends it to its own server on this machine.",
+      justification: "ManorCast records a tab's media stream and sends it to its own server on this machine.",
       reasons: ["USER_MEDIA"],
       url: OFFSCREEN_DOCUMENT + "?" + new URLSearchParams({ port: String(host.port), token: host.token }).toString()
     });

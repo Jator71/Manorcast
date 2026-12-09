@@ -15,5 +15,5 @@
  */
 export function formatNewStreamsWarning(buttons: readonly string[]): string {
 
-  return "PrismCast starts no new streams, recordings included, until you click " + buttons.join(" or ") + ".";
+  return "ManorCast starts no new streams, recordings included, until you click " + buttons.join(" or ") + ".";
 }

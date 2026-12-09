@@ -79,7 +79,7 @@ const FAKE_PLIST = [
 
 const FAKE_UNIT = [
   "[Unit]",
-  "Description=PrismCast Streaming Server",
+  "Description=ManorCast Streaming Server",
   "[Service]",
   "Type=simple",
   "ExecStart=/usr/bin/node /opt/prismcast/dist/index.js",
@@ -88,7 +88,7 @@ const FAKE_UNIT = [
 ].join("\n");
 
 const FAKE_LAUNCHER = [
-  "\u{FEFF}# PrismCast service launcher.",
+  "\u{FEFF}# ManorCast service launcher.",
   "# node: C:\\Program Files\\nodejs\\node.exe",
   "# entry: C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\prismcast\\dist\\index.js",
   "",
@@ -138,7 +138,7 @@ describe("readInstalledService happy paths (per platform)", () => {
 
     const quotedUnit = [
       "[Unit]",
-      "Description=PrismCast Streaming Server",
+      "Description=ManorCast Streaming Server",
       "[Service]",
       "ExecStart=\"/opt/My Apps/node\" \"/opt/prismcast/dist/index.js\"",
       "Restart=always"
@@ -367,7 +367,7 @@ describe("readInstalledService - with injected IO", () => {
     const installPath = "/Users/test/.config/systemd/user/prismcast.service";
     const unit = [
       "[Unit]",
-      "Description=PrismCast",
+      "Description=ManorCast",
       "[Service]",
       "ExecStart=/usr/local/bin/node /usr/local/lib/prismcast/dist/index.js",
       "Restart=always"
@@ -392,9 +392,9 @@ describe("readInstalledService - with injected IO", () => {
 
   test("parses the Windows launcher's '# node:' and '# entry:' metadata comments and its $env: assignment", () => {
 
-    const launcherPath = "C:\\ProgramData\\PrismCast\\prismcast-service.ps1";
+    const launcherPath = "C:\\ProgramData\\ManorCast\\prismcast-service.ps1";
     const launcher = [
-      "# PrismCast service launcher.",
+      "# ManorCast service launcher.",
       "# node: C:\\Program Files\\nodejs\\node.exe",
       "# entry: C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\prismcast\\dist\\index.js",
       "$env:PRISMCAST_SERVICE = '1'",

@@ -774,7 +774,7 @@ describe("requestLoginCheck", () => {
     assert.equal(getSignInState({ id: "stub-check", kind: "signIn" })?.status, "needsLogin", "the flag stays set when the wall is still up");
     assert.deepEqual(checks.map(({ state }) => state), [ "checking", "unconfirmed" ], "the check started and could not confirm the login");
     assert.ok(warn.mock.calls.some((call) => call.arguments[0] === "Failed to precache %s: %s."), "the failure is reported at WARN");
-    assert.ok(info.mock.calls.some((call) => (call.arguments[0] === "PrismCast could not confirm the %s login after the login window closed.") &&
+    assert.ok(info.mock.calls.some((call) => (call.arguments[0] === "ManorCast could not confirm the %s login after the login window closed.") &&
       (call.arguments[1] === "Stub Check")), "and the result is logged");
     assert.equal(clock.requested.filter((requested) => requested === PRECACHE_RETRY_DELAY).length, 1, "the unconfirmed check armed the deferred re-attempt");
   });
@@ -2065,7 +2065,7 @@ describe("the deferred discovery re-attempt", () => {
       assert.deepEqual(attempts, { "turn-first": 1, "turn-third": 1 }, "the service that left was skipped at its turn and the one after it was walked");
 
       const skipLine = debug.mock.calls.find((call) => (call.arguments[0] === "precache") &&
-        (call.arguments[1] === "Skipping precache for %s: PrismCast no longer counts it as in use."));
+        (call.arguments[1] === "Skipping precache for %s: ManorCast no longer counts it as in use."));
 
       assert.ok(skipLine, "the skip is logged in the precache category");
       assert.equal(skipLine.arguments[2], "turn-second", "and names the service that left");
@@ -2123,7 +2123,7 @@ describe("the deferred discovery re-attempt", () => {
       const skipLines = debug.mock.calls.filter((call) => (call.arguments[0] === "precache") &&
         String(call.arguments[1]).startsWith("Skipping the deferred re-attempt for %s")).map((call) => [ call.arguments[1], call.arguments[2] ]);
 
-      assert.deepEqual(skipLines, [[ "Skipping the deferred re-attempt for %s: PrismCast no longer counts it as in use.", "pass-removed" ]],
+      assert.deepEqual(skipLines, [[ "Skipping the deferred re-attempt for %s: ManorCast no longer counts it as in use.", "pass-removed" ]],
         "the skip is logged in the precache category and names its service");
 
       // A launch's cycle leaves the kept service unread again, and the browser is gone by the time its re-attempt fires.
@@ -3791,7 +3791,7 @@ describe("the deferred discovery re-attempt", () => {
 
       // A person's logged-out line for a check its page answered, a format whose every %s is the service's name.
       const PAGE_LOGGED_OUT = "%s still needs you to log in: its page, read after the login window closed, showed it signed out. Log in to %s from the alert " +
-        "at the top of PrismCast's web page, or from any %s channel's login icon in the channel table.";
+        "at the top of ManorCast's web page, or from any %s channel's login icon in the channel table.";
 
       /**
        * Requests the check a login on the service's domain ends with, naming the service as a login by service does.
@@ -4093,7 +4093,7 @@ describe("the deferred discovery re-attempt", () => {
 
         assert.deepEqual(statesOf("wait-lapse"), [ "checking", "unconfirmed" ], "the bound ran out with the page still open, and the check could not confirm");
         assert.deepEqual(attempts, {}, "having walked nothing");
-        assert.ok(info.mock.calls.some((call) => (call.arguments[0] === "PrismCast could not confirm the %s login after the login window closed.") &&
+        assert.ok(info.mock.calls.some((call) => (call.arguments[0] === "ManorCast could not confirm the %s login after the login window closed.") &&
           (call.arguments[1] === "wait-lapse")), "the result is logged");
         assert.equal(armed(PRECACHE_RETRY_DELAY), 1, "and the check earned its re-attempt");
 
@@ -4505,7 +4505,7 @@ describe("the deferred discovery re-attempt", () => {
 
         const info = t.mock.method(LOG, "info", () => { /* Captured via the mock. */ });
         const loggedOutLine = "%s still needs you to log in: its guide read after the login window closed reached its login page. Log in to %s from the alert at " +
-          "the top of PrismCast's web page, or from any %s channel's login icon in the channel table.";
+          "the top of ManorCast's web page, or from any %s channel's login icon in the channel table.";
 
         t.mock.method(LOG, "warn", () => { /* The recorder's lines are not under test here. */ });
 
@@ -4582,8 +4582,8 @@ describe("the deferred discovery re-attempt", () => {
         async (t) => {
 
           const info = t.mock.method(LOG, "info", () => { /* Captured via the mock. */ });
-          const askLine = "%s still needs you to finish logging in: its guide read after the login window closed reached a page asking for something PrismCast " +
-            "can't complete on its own. Finish logging in to %s from the alert at the top of PrismCast's web page, or from any %s channel's login icon in the " +
+          const askLine = "%s still needs you to finish logging in: its guide read after the login window closed reached a page asking for something ManorCast " +
+            "can't complete on its own. Finish logging in to %s from the alert at the top of ManorCast's web page, or from any %s channel's login icon in the " +
             "channel table.";
 
           t.mock.method(LOG, "warn", () => { /* The recorder's line is not under test here. */ });
@@ -4937,7 +4937,7 @@ describe("the deferred discovery re-attempt", () => {
 
         assert.deepEqual(statesOf("none-failed"), [ "checking", "unconfirmed", "unconfirmed" ], "the re-attempt's failed walk answered unconfirmed");
         assert.deepEqual(statesOf("none-rejected"), [ "checking", "unconfirmed", "unconfirmed" ], "and so did its read the validator rejected");
-        assert.equal(info.mock.calls.filter((call) => call.arguments[0] === "PrismCast could not confirm the %s login after the login window closed.").length, 4,
+        assert.equal(info.mock.calls.filter((call) => call.arguments[0] === "ManorCast could not confirm the %s login after the login window closed.").length, 4,
           "each answer is logged");
         assert.equal(armed(PRECACHE_RETRY_DELAY), 2, "and neither answer armed a pass of its own");
 
@@ -5276,7 +5276,7 @@ describe("the deferred discovery re-attempt", () => {
         await fire(PRECACHE_RETRY_DELAY);
 
         assert.deepEqual(attempts, { "sup-wall": 2 }, "the superseded entry was skipped without a walk");
-        assert.ok(debugLogged(debug.mock.calls, "Skipping the deferred re-attempt for %s: PrismCast no longer counts it as in use.", "sup-wall"),
+        assert.ok(debugLogged(debug.mock.calls, "Skipping the deferred re-attempt for %s: ManorCast no longer counts it as in use.", "sup-wall"),
           "as a plain re-attempt for a service out of use is");
         assert.deepEqual(statesOf("sup-wall"), [ "checking", "unconfirmed", "checking", "loggedOut" ], "and answered nothing");
       });
@@ -5541,11 +5541,11 @@ describe("the deferred discovery re-attempt", () => {
       describe("the check an automatic login asks for", () => {
 
         // The lines a check's answer logs, read off the info and debug mocks by their formats.
-        const AUTOMATIC_CONFIRMED = "PrismCast logged in to %s automatically: its guide read found its channels.";
+        const AUTOMATIC_CONFIRMED = "ManorCast logged in to %s automatically: its guide read found its channels.";
         const AUTOMATIC_LOGGED_OUT = "The automatic %s login check found the service still logged out.";
         const AUTOMATIC_UNCONFIRMED = "The automatic %s login check could not confirm the login.";
         const PERSON_CONFIRMED = "%s is logged in: its guide read after the login window closed found its channels.";
-        const PERSON_UNCONFIRMED = "PrismCast could not confirm the %s login after the login window closed.";
+        const PERSON_UNCONFIRMED = "ManorCast could not confirm the %s login after the login window closed.";
 
         // The reports the automatic login check observer heard, in order.
         let automaticChecks: LoginCheck[] = [];

@@ -185,7 +185,7 @@ export function registerImportExportRoutes(app: Express): void {
 
     if(parseResult.channels.length === 0) {
 
-      sendValidationError(res, [ "An M3U file must hold at least one channel PrismCast can read.", ...parseResult.errors ].join("\n"));
+      sendValidationError(res, [ "An M3U file must hold at least one channel ManorCast can read.", ...parseResult.errors ].join("\n"));
 
       return;
     }
@@ -211,7 +211,7 @@ export function registerImportExportRoutes(app: Express): void {
 
       if(!key || (key.length === 0)) {
 
-        importErrors.push("Channel '" + m3uChannel.name + "': PrismCast could not make a channel key from its name.");
+        importErrors.push("Channel '" + m3uChannel.name + "': ManorCast could not make a channel key from its name.");
 
         continue;
       }

@@ -542,7 +542,7 @@ function mockLog(t: TestContext): { debug: ReturnType<typeof t.mock.method>; war
  */
 function stopEvidence(warn: { mock: { calls: { arguments: unknown[] }[] } }): string {
 
-  const lines = linesOf(warn).filter((line) => String(line[0]).startsWith("PrismCast couldn't finish logging in to %s automatically"));
+  const lines = linesOf(warn).filter((line) => String(line[0]).startsWith("ManorCast couldn't finish logging in to %s automatically"));
 
   assert.equal(lines.length, 1, "one stop warning was logged");
 
@@ -764,10 +764,10 @@ describe("automatic login - the fire's gates", () => {
   // The gates that drop the slot, in the order the fire reads them. The record asks Chrome, so the approval's gate is in play.
   const dropGates: readonly Gate[] = [
 
-    { fail: async (): Promise<void> => { shuttingDown = true; }, name: "a shutdown", reason: "PrismCast is shutting down" },
+    { fail: async (): Promise<void> => { shuttingDown = true; }, name: "a shutdown", reason: "ManorCast is shutting down" },
     { fail: async (): Promise<void> => { browserConnected = false; }, name: "no browser", reason: "no browser is running" },
     { fail: async (): Promise<void> => { enabled = new Set<string>(); }, name: "the setting off", reason: "its automatic login is off" },
-    { fail: async (): Promise<void> => { notInUse = true; }, name: "a service not in use", reason: "PrismCast does not count it as in use" },
+    { fail: async (): Promise<void> => { notInUse = true; }, name: "a service not in use", reason: "ManorCast does not count it as in use" },
     { fail: async (): Promise<void> => { healthLoaded = false; }, name: "a health store whose load could not read health.json",
       reason: "the health store could not read health.json, so no record of the attempt could land" },
     { fail: async (): Promise<void> => { markSignInNeedsLogin(RECORD, { ask: "zipCode" }); }, name: "a mark asking for something besides a login",
@@ -2948,7 +2948,7 @@ describe("automatic login - a popup's close and a sign-in choice", () => {
 describe("automatic login - Chrome's fill and the ask", () => {
 
   // The debug line a filled answer logs, only once the re-read after the fill shows every field filled.
-  const FILL_LINE = "PrismCast asked Chrome for the %s login it saved for %s, and Chrome filled it in.";
+  const FILL_LINE = "ManorCast asked Chrome for the %s login it saved for %s, and Chrome filled it in.";
 
   test("Chrome's fill landing inside the fill wait asks nothing", async () => {
 
@@ -3185,10 +3185,10 @@ const SLOW_UNARMED_LINE = "The automatic login of %s ended this try: %s. No next
 const TOO_SLOW_ON_GUIDE = "its login page was too slow to load, on www.stub-login.test/guide";
 
 // The warning the slow end that reaches the count of slow tries in a row logs, agreeing with the login alert's too-slow line.
-const TOO_SLOW_WARN = "PrismCast couldn't finish logging in to %s automatically (%s). PrismCast keeps trying and will try again later.";
+const TOO_SLOW_WARN = "ManorCast couldn't finish logging in to %s automatically (%s). ManorCast keeps trying and will try again later.";
 
 // The warning a stop logs, which the stop the slow end at the ceiling writes logs as every stop does.
-const STOP_WARN = "PrismCast couldn't finish logging in to %s automatically (%s). Log in to %s from the alert at the top of PrismCast's web page, or from any %s " +
+const STOP_WARN = "ManorCast couldn't finish logging in to %s automatically (%s). Log in to %s from the alert at the top of ManorCast's web page, or from any %s " +
   "channel's login icon in the channel table.";
 
 /**
@@ -4508,7 +4508,7 @@ describe("automatic login - the declared answer", () => {
   // The debug lines the wait logs as it begins and as the answer ends it, and the warning a wait the attempt's time ends logs.
   const WAIT_LINE = "The automatic login of %s keeps its page open until its declared answer arrives.";
   const SAW_LINE = "The automatic login of %s saw its declared answer after %ds.";
-  const UNSEEN_WARN = "PrismCast never saw %s's page finish setting itself up after its automatic login, so %s may have changed how its page does that, and the " +
+  const UNSEEN_WARN = "ManorCast never saw %s's page finish setting itself up after its automatic login, so %s may have changed how its page does that, and the " +
     "login may not last.";
 
   // The debug line a submitted end logs when a dialog, its page closing or its browser going away after the password submit ended it.

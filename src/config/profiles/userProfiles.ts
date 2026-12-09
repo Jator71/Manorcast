@@ -74,7 +74,7 @@ function extractObjectMap<T>(raw: unknown, noun: string): Record<string, T> {
 
         if(key === "__proto__") {
 
-          LOG.warn("PrismCast skips the %s named __proto__ in the profiles file, because that name cannot be a %s key.", noun, noun);
+          LOG.warn("ManorCast skips the %s named __proto__ in the profiles file, because that name cannot be a %s key.", noun, noun);
 
           continue;
         }
@@ -655,7 +655,7 @@ export async function initializeUserProfiles(): Promise<void> {
 
     const limit = formatDisplayValue(PAGE_WAIT_LIMIT_MS, DOMAIN_WAIT_UNITS);
 
-    LOG.warn("The video timeout of %s seconds set for %s is above its %s second limit. PrismCast uses %s seconds.",
+    LOG.warn("The video timeout of %s seconds set for %s is above its %s second limit. ManorCast uses %s seconds.",
       formatDisplayValue(configured, DOMAIN_WAIT_UNITS, PAGE_WAIT_LIMIT_MS), domain, limit, limit);
   }
 
@@ -766,7 +766,7 @@ export function validateProfile(key: string, profile: SiteProfile): string[] {
    */
   if(!profile.extends || !getBuiltinProfile(profile.extends)) {
 
-    errors.push("Profile '" + key + "': A custom profile must extend one of PrismCast's builtin profiles.");
+    errors.push("Profile '" + key + "': A custom profile must extend one of ManorCast's builtin profiles.");
 
     if(!profile.extends) {
 
@@ -802,7 +802,7 @@ export function validateProfile(key: string, profile: SiteProfile): string[] {
 
     if(!handledFields.has(field) && !VALID_PROFILE_FLAGS.has(field)) {
 
-      errors.push("Profile '" + key + "', flag '" + field + "': A flag must be one of the site profile flags PrismCast supports.");
+      errors.push("Profile '" + key + "', flag '" + field + "': A flag must be one of the site profile flags ManorCast supports.");
     }
   }
 
@@ -849,7 +849,7 @@ export function validateDomain(domain: string, config: DomainConfig, isKnownProf
 
     const mappedTo = collidesWithBuiltin.service ? (" to " + collidesWithBuiltin.service) : "";
 
-    errors.push("Domain '" + domain + "': PrismCast already maps this domain" + mappedTo + ", so a custom profile reaches it through each channel's profile field.");
+    errors.push("Domain '" + domain + "': ManorCast already maps this domain" + mappedTo + ", so a custom profile reaches it through each channel's profile field.");
   }
 
   // dismissSelector must be a non-empty string if specified.

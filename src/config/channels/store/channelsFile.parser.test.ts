@@ -195,7 +195,7 @@ describe("parseChannelsFile", () => {
     assert.deepEqual(Object.keys(result.channels), ["valid"], "every other channel is kept");
     assert.equal(Object.getPrototypeOf(result.channels), Object.prototype, "the map keeps Object.prototype");
     assert.equal(warn.mock.callCount(), 1, "the loader warns once");
-    assert.equal(warn.mock.calls[0]?.arguments[0], "PrismCast skips the channel named __proto__ in the channels file, because that name cannot be a channel key.");
+    assert.equal(warn.mock.calls[0]?.arguments[0], "ManorCast skips the channel named __proto__ in the channels file, because that name cannot be a channel key.");
   });
 });
 

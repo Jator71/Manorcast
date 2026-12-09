@@ -2184,7 +2184,7 @@ describe("live guide entry", () => {
       assert.ok(isPageWaitError(error.cause), "which carries the page wait's give-up as the cause");
       assert.equal(error.message, "Hulu's Live TV hub did not route to the live guide: " + error.cause.message,
         "the route names what did not happen and states the page wait's give-up after it, which names the one limit that ended it");
-      assert.ok(!(error instanceof TimeLimitError), "a plain failure rather than a time limit of PrismCast's own");
+      assert.ok(!(error instanceof TimeLimitError), "a plain failure rather than a time limit of ManorCast's own");
       assert.ok(!isCaptureInfrastructureError(error), "which the capture-fault classifier reads as the site's failure");
       assert.equal(error.cause.describe, "Hulu's route to the live guide", "named for the route");
       assert.equal(error.cause.elapsedMs, CONFIG.streaming.navigationTimeout, "which gave the frame wait up at the navigation timeout");

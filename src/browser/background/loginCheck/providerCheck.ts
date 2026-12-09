@@ -93,7 +93,7 @@ type LoginCheckReader = "guide" | "page";
 
 // The words a person's logged-out line ends on, whatever the check read, and the guide read's warnings of a service it finds needing login end on too, its every
 // %s the service's name.
-export const LOG_IN_REMEDY = " Log in to %s from the alert at the top of PrismCast's web page, or from any %s channel's login icon in the channel table.";
+export const LOG_IN_REMEDY = " Log in to %s from the alert at the top of ManorCast's web page, or from any %s channel's login icon in the channel table.";
 
 /* The answer lines that name what a check read, by its reader: an automatic check's confirmed line, a person's confirmed line and a person's logged-out line
  * for a flag carrying no ask, each a format whose every %s is the service's name. The other lines name no reader: an ask's, which the guide read's words state
@@ -104,13 +104,13 @@ const CHECK_LINES: Readonly<Record<LoginCheckReader, { readonly automaticConfirm
 
   guide: {
 
-    automaticConfirmed: "PrismCast logged in to %s automatically: its guide read found its channels.",
+    automaticConfirmed: "ManorCast logged in to %s automatically: its guide read found its channels.",
     confirmed: "%s is logged in: its guide read after the login window closed found its channels.",
     loggedOut: "%s still needs you to log in: its guide read after the login window closed reached its login page." + LOG_IN_REMEDY
   },
   page: {
 
-    automaticConfirmed: "PrismCast logged in to %s automatically: its page showed it signed in.",
+    automaticConfirmed: "ManorCast logged in to %s automatically: its page showed it signed in.",
     confirmed: "%s is logged in: its page, read after the login window closed, showed it signed in.",
     loggedOut: "%s still needs you to log in: its page, read after the login window closed, showed it signed out." + LOG_IN_REMEDY
   }
@@ -192,8 +192,8 @@ export function answerLoginCheck(signIn: SignIn, check: number, verdict: LoginVe
       // reads it, so the line names what the read reached in the words the check's pop-up uses.
       if(getSignInState({ id, kind: "signIn" })?.ask !== undefined) {
 
-        LOG.info("%s still needs you to finish logging in: its guide read after the login window closed reached a page asking for something PrismCast can't " +
-          "complete on its own. Finish logging in to %s from the alert at the top of PrismCast's web page, or from any %s channel's login icon in the channel " +
+        LOG.info("%s still needs you to finish logging in: its guide read after the login window closed reached a page asking for something ManorCast can't " +
+          "complete on its own. Finish logging in to %s from the alert at the top of ManorCast's web page, or from any %s channel's login icon in the channel " +
           "table.", name, name, name);
 
         break;
@@ -213,7 +213,7 @@ export function answerLoginCheck(signIn: SignIn, check: number, verdict: LoginVe
         break;
       }
 
-      LOG.info("PrismCast could not confirm the %s login after the login window closed.", name);
+      LOG.info("ManorCast could not confirm the %s login after the login window closed.", name);
 
       break;
     }

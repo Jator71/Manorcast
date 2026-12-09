@@ -834,7 +834,7 @@ describe("requestLoginCheck - a site's login check", () => {
     const SPAN_SECONDS = SIGN_IN_WATCH_SPAN_MS / 1000;
 
     // The line a mark the check writes warns with.
-    const DROPPED_LINE = "%s has dropped its TV provider link. PrismCast will try to sign you in again.";
+    const DROPPED_LINE = "%s has dropped its TV provider link. ManorCast will try to sign you in again.";
 
     // Food Network's site and the channel listed there, whose own platform answers for its TV provider link.
     const FOOD = "foodnetwork.com";
@@ -1768,7 +1768,7 @@ describe("requestLoginCheck - a site's login check", () => {
       await runFor(6);
 
       assert.deepEqual(lines(), ["Disney+ still needs you to log in: its page, read after the login window closed, showed it signed out. Log in to Disney+ " +
-        "from the alert at the top of PrismCast's web page, or from any Disney+ channel's login icon in the channel table."], "a person's logged-out line");
+        "from the alert at the top of ManorCast's web page, or from any Disney+ channel's login icon in the channel table."], "a person's logged-out line");
       assert.equal(await recordLoginAttempt(ROW), false, "a logged-out answer leaves the record standing");
 
       info.mock.resetCalls();
@@ -1776,7 +1776,7 @@ describe("requestLoginCheck - a site's login check", () => {
 
       await runFor(6);
 
-      assert.deepEqual(lines(), ["PrismCast logged in to Disney+ automatically: its page showed it signed in."], "an automatic check's confirmed line");
+      assert.deepEqual(lines(), ["ManorCast logged in to Disney+ automatically: its page showed it signed in."], "an automatic check's confirmed line");
       assert.equal(await recordLoginAttempt(ROW), true, "and its confirmed answer lifted the record too");
     });
 
@@ -1811,7 +1811,7 @@ describe("requestLoginCheck - a site's login check", () => {
       async (t) => {
 
         const warn = t.mock.method(LOG, "warn", () => { /* Captured via the mock. */ });
-        const warning = "PrismCast found none of Paramount+'s sign-in markers and no sign-in control on www.paramountplus.com/live-tv/, so Paramount+ may " +
+        const warning = "ManorCast found none of Paramount+'s sign-in markers and no sign-in control on www.paramountplus.com/live-tv/, so Paramount+ may " +
           "have changed the markers that show whether it is signed in.";
 
         requestLoginCheck({ service: PARAMOUNT.id, url: PARAMOUNT.startPage }, readingOf(paramountViewOf("/live-tv/")));
@@ -1827,7 +1827,7 @@ describe("requestLoginCheck - a site's login check", () => {
 
         const warn = t.mock.method(LOG, "warn", () => { /* Captured via the mock. */ });
         const declaring: SignIn = { ...ROW, signedOutMarkers: ["div.case-signed-out"] };
-        const warning = "PrismCast found none of Disney+'s sign-in markers and no sign-in control on www.disneyplus.com/browse/live, so Disney+ may have " +
+        const warning = "ManorCast found none of Disney+'s sign-in markers and no sign-in control on www.disneyplus.com/browse/live, so Disney+ may have " +
           "changed the markers that show whether it is signed in.";
 
         requestLoginCheck(BY_SERVICE, readingOf(UNDECIDED, { getSignIn: (id: string): SignIn | undefined => ((id === ROW.id) ? declaring : getSignIn(id)) }));
@@ -1953,7 +1953,7 @@ describe("requestLoginCheck - a site's login check", () => {
 
       assert.equal(getSignInState(ROW_SUBJECT), null, "the person's close cleared the flag");
       assert.deepEqual(emitted(), [[ ROW_SUBJECT, "failed" ]], "with one event");
-      assert.ok(info.mock.calls.some((call) => format(...call.arguments) === "PrismCast could not confirm the Disney+ login after the login window closed."),
+      assert.ok(info.mock.calls.some((call) => format(...call.arguments) === "ManorCast could not confirm the Disney+ login after the login window closed."),
         "and the unconfirmed line is logged");
 
       flag(ROW_SUBJECT);
@@ -2368,7 +2368,7 @@ describe("requestLoginCheck - a site's login check", () => {
       // The lines the pass logs, each a format whose every %s is the service's name, and the skip line, whose last %s is the reason.
       const CONFIRMED = "%s is logged in: its page, read as Chrome started, showed it signed in.";
       const LOGGED_OUT = "%s still needs you to log in: its page, read as Chrome started, showed it signed out. Log in to %s from the alert at the top of " +
-        "PrismCast's web page, or from any %s channel's login icon in the channel table.";
+        "ManorCast's web page, or from any %s channel's login icon in the channel table.";
       const UNDECIDED_LINE = "The page of %s, read as Chrome started, could not tell whether it is logged in, so it stays marked as needing login.";
       const SKIP = "The page of %s is left unread as Chrome started, since %s.";
 

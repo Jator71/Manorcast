@@ -345,7 +345,7 @@ describe("POST /config/channels/import-m3u", () => {
 
     const body = json.mock.calls[0]?.arguments[0] as Record<string, unknown>;
 
-    assert.equal(body["error"], "An M3U file must hold at least one channel PrismCast can read.");
+    assert.equal(body["error"], "An M3U file must hold at least one channel ManorCast can read.");
   });
 
   test("a file whose only entry has no URL is refused with the rule and the parse error on its own line", async () => {
@@ -358,7 +358,7 @@ describe("POST /config/channels/import-m3u", () => {
 
     const body = json.mock.calls[0]?.arguments[0] as Record<string, unknown>;
 
-    assert.equal(body["error"], "An M3U file must hold at least one channel PrismCast can read.\nLine 2: An #EXTINF line must be followed by its URL.");
+    assert.equal(body["error"], "An M3U file must hold at least one channel ManorCast can read.\nLine 2: An #EXTINF line must be followed by its URL.");
   });
 
   test("an entry whose name makes no channel key is reported under its channel prefix while its sibling imports", async () => {
@@ -372,7 +372,7 @@ describe("POST /config/channels/import-m3u", () => {
 
     assert.equal(body["success"], true);
     assert.equal(body["imported"], 1, "the sibling imports");
-    assert.deepEqual(body["errors"], ["Channel '!!!': PrismCast could not make a channel key from its name."]);
+    assert.deepEqual(body["errors"], ["Channel '!!!': ManorCast could not make a channel key from its name."]);
   });
 
   test("succeeds for a valid M3U payload (single channel)", async () => {

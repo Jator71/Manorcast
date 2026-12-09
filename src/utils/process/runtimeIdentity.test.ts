@@ -214,7 +214,7 @@ describe("inspect state machine", () => {
     });
   });
 
-  test("held-live: keeps kind 'held-live' for a record with no fingerprint only while its live PID's command line is unreadable or a PrismCast server's", async () => {
+  test("held-live: keeps kind 'held-live' for a record with no fingerprint only while its live PID's command line is unreadable or a ManorCast server's", async () => {
 
     // A record with no fingerprint, the form a release before the field writes, holds no commandFingerprint line and no commandHash line, so its live holder's
     // command line decides: an unreadable one, or a PrismCast server's, keeps the slot held-live, and an upgrade started beside that release is refused, while
@@ -222,11 +222,11 @@ describe("inspect state machine", () => {
     assert.equal(serializeRecord({ bootId: "session-1", commandFingerprint: null, commandHash: null, pid: 12345, startedAt: "2026-05-17T00:00:00Z",
       version: "1.10.3" }).includes("commandFingerprint="), false, "a record with no fingerprint writes no commandFingerprint line");
     assert.equal(await kindWithoutFingerprint({ commandHash: null, commandLine: null }), "held-live", "an unreadable command line");
-    assert.equal(await kindWithoutFingerprint({ commandHash: null, commandLine: HOLDER_COMMAND_LINE }), "held-live", "a PrismCast server's command line");
+    assert.equal(await kindWithoutFingerprint({ commandHash: null, commandLine: HOLDER_COMMAND_LINE }), "held-live", "a ManorCast server's command line");
     assert.equal(await kindWithoutFingerprint({ commandHash: null, commandLine: "/usr/bin/unrelated" }), "stale-dead-pid", "another program's command line");
   });
 
-  test("held-live: keeps 'held-live' for a differing fingerprint under the commandHash key only while its live PID is unreadable or a PrismCast server", async () => {
+  test("held-live: keeps 'held-live' for a differing fingerprint under the commandHash key only while its live PID is unreadable or a ManorCast server", async () => {
 
     await withTempDir(async (dir) => {
 
@@ -240,7 +240,7 @@ describe("inspect state machine", () => {
       const kindWith = (commandLine: Nullable<string>): IdentityState["kind"] => inspect(filePath, makeCtx({ bootId: "session-1",
         commandLineOf: (): Nullable<string> => commandLine, livePids: new Set([12345]) })).kind;
 
-      assert.equal(kindWith(HOLDER_COMMAND_LINE + " --data-dir /opt/prismcast/data"), "held-live", "a PrismCast server's command line, read whole");
+      assert.equal(kindWith(HOLDER_COMMAND_LINE + " --data-dir /opt/prismcast/data"), "held-live", "a ManorCast server's command line, read whole");
       assert.equal(kindWith(null), "held-live", "an unreadable command line");
       assert.equal(kindWith("/usr/bin/unrelated"), "stale-dead-pid", "another program's command line");
     });
@@ -278,7 +278,7 @@ describe("inspect state machine", () => {
     assert.equal(await kindWithoutFingerprint({ commandHash: HOLDER_FINGERPRINT, commandLine: "  " }), "held-live", "a blank command line");
   });
 
-  test("stale-dead-pid: returns kind 'stale-dead-pid' for a record whose commandFingerprint differs even when its live PID runs a PrismCast server", async () => {
+  test("stale-dead-pid: returns kind 'stale-dead-pid' for a record whose commandFingerprint differs even when its live PID runs a ManorCast server", async () => {
 
     await withTempDir(async (dir) => {
 
@@ -292,7 +292,7 @@ describe("inspect state machine", () => {
       const serverCommandLine = "node /usr/local/bin/prismcast --data-dir /srv/prismcast-b";
       const ctx = makeCtx({ bootId: "session-1", commandLineOf: (): string => serverCommandLine, livePids: new Set([12345]) });
 
-      assert.equal(isPrismCastServerCommandLine(serverCommandLine), true, "the live PID runs a PrismCast server by its shape");
+      assert.equal(isPrismCastServerCommandLine(serverCommandLine), true, "the live PID runs a ManorCast server by its shape");
       assert.equal(inspect(filePath, ctx).kind, "stale-dead-pid");
     });
   });
@@ -743,7 +743,7 @@ describe("serializeRecord / parseRecord round trip", () => {
   });
 });
 
-describe("isPrismCastServerCommandLine", () => {
+describe("isManorCastServerCommandLine", () => {
 
   // Every packaged launch form runs node on the package's entry point or its bin. Node's name and the package's path match in any letter case, and leading
   // whitespace is ignored.
@@ -751,7 +751,7 @@ describe("isPrismCastServerCommandLine", () => {
 
     ...SERVER_FORMS,
     { commandLine: "node /home/u/.npm/_npx/abc123/node_modules/.bin/prismcast", name: "npx's bin" },
-    { commandLine: "node /Users/u/PrismCast/dist/index.js", name: "node running the entry point of a checkout folder in mixed case" },
+    { commandLine: "node /Users/u/ManorCast/dist/index.js", name: "node running the entry point of a checkout folder in mixed case" },
     { commandLine: "\"C:\\Program Files\\nodejs\\NODE.EXE\" \"C:\\Users\\u\\AppData\\Roaming\\npm\\node_modules\\prismcast\\bin\\prismcast\"",
       name: "the Windows npm shim naming node.exe in upper case" },
     { commandLine: "  /usr/local/bin/node /opt/prismcast/dist/index.js", name: "the service form with leading whitespace" }
@@ -771,10 +771,10 @@ describe("isPrismCastServerCommandLine", () => {
 
     { commandLine: "node /srv/app/dist/index.js", name: "node running another package's entry point" },
     { commandLine: "node dist/index.js", name: "a source-tree run of the relative entry point" },
-    { commandLine: "tail -f /Users/u/.prismcast/prismcast.log", name: "a program reading PrismCast's log" },
-    { commandLine: "/usr/bin/python3 /opt/prismcast/dist/index.js", name: "a program other than node running a PrismCast entry point" },
+    { commandLine: "tail -f /Users/u/.prismcast/prismcast.log", name: "a program reading ManorCast's log" },
+    { commandLine: "/usr/bin/python3 /opt/prismcast/dist/index.js", name: "a program other than node running a ManorCast entry point" },
     { commandLine: "node /opt/prismcast-old/dist/index.js", name: "node running a sibling of the package's directory" },
-    { commandLine: "node /opt/PrismCast-old/dist/index.js", name: "node running a sibling of the package's directory in mixed case" }
+    { commandLine: "node /opt/ManorCast-old/dist/index.js", name: "node running a sibling of the package's directory in mixed case" }
   ];
 
   for(const form of refused) {

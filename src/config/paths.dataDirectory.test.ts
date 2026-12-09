@@ -32,7 +32,7 @@ after(() => {
 
 describe("ensureDataDirectory legacy-artifact purge", () => {
 
-  test("removes a pre-existing chrome.pid file (legacy artifact from PrismCast < 1.10.3)", async () => {
+  test("removes a pre-existing chrome.pid file (legacy artifact from ManorCast < 1.10.3)", async () => {
 
     // Simulate an upgraded install: the user has a stale chrome.pid file from a previous version. We create one in the tempDataDir, run ensureDataDirectory,
     // and assert the file is gone. This is the masterclass test for "don't litter on upgrade" - the purge happens transparently as part of normal startup.

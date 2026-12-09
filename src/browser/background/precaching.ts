@@ -1459,7 +1459,7 @@ async function runDeferredRetry(deps: PrecachingDeps): Promise<void> {
       // login check an answer is the exception: the service is the one the user just logged in to, in use or not.
       if(!owesCheckAnswer(id, owedRead) && !isSignInInUse(provider.signIn)) {
 
-        LOG.debug("precache", "Skipping the deferred re-attempt for %s: PrismCast no longer counts it as in use.", provider.label);
+        LOG.debug("precache", "Skipping the deferred re-attempt for %s: ManorCast no longer counts it as in use.", provider.label);
 
         continue;
       }
@@ -1740,7 +1740,7 @@ async function runPrecacheCycle(scope: PrecacheScope, deps: PrecachingDeps): Pro
       // an expiry can change it while a cycle walks.
       if(!isSignInInUse(provider.signIn)) {
 
-        LOG.debug("precache", "Skipping precache for %s: PrismCast no longer counts it as in use.", provider.label);
+        LOG.debug("precache", "Skipping precache for %s: ManorCast no longer counts it as in use.", provider.label);
 
         continue;
       }

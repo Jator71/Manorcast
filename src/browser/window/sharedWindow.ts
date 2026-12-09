@@ -274,7 +274,7 @@ async function runSharedWindowReinstatement(browser: Browser): Promise<number | 
     reading = (open === undefined) ? "unrecorded" : (open ? "standing" : "gone");
   } catch(error) {
 
-    LOG.debug("browser:lifecycle", "PrismCast's browser window could not be read to reinstate it: %s.", formatError(error));
+    LOG.debug("browser:lifecycle", "ManorCast's browser window could not be read to reinstate it: %s.", formatError(error));
 
     reading = "unread";
   }
@@ -415,7 +415,7 @@ async function renewSharedWindow(browser: Browser): Promise<number | undefined> 
     restingTab = await createSharedWindow(browser);
   } catch(error) {
 
-    LOG.debug("browser:lifecycle", "A new browser window could not be opened for PrismCast's tabs: %s.", formatError(error));
+    LOG.debug("browser:lifecycle", "A new browser window could not be opened for ManorCast's tabs: %s.", formatError(error));
 
     return undefined;
   }
@@ -436,7 +436,7 @@ async function renewSharedWindow(browser: Browser): Promise<number | undefined> 
 
   keepRestingTab(browser, restingTab, restingTabs.get(browser)?.deps ?? defaultSharedWindowDeps);
 
-  LOG.info("PrismCast opened a new Chrome window of its own, minimized, having none to open its tabs in.");
+  LOG.info("ManorCast opened a new Chrome window of its own, minimized, having none to open its tabs in.");
 
   return sharedWindowIds.get(browser);
 }
@@ -453,7 +453,7 @@ async function closeUnkeptTab(page: Page): Promise<void> {
     await withEvaluateBound(() => page.close());
   } catch(error) {
 
-    LOG.debug("browser:lifecycle", "A tab PrismCast opened and did not keep could not be closed: %s.", formatError(error));
+    LOG.debug("browser:lifecycle", "A tab ManorCast opened and did not keep could not be closed: %s.", formatError(error));
   }
 }
 
@@ -489,7 +489,7 @@ export async function resolveSharedWindow(browser: Browser): Promise<number | un
     open = await isSharedWindowOpen(browser);
   } catch(error) {
 
-    LOG.debug("browser:lifecycle", "PrismCast's browser window could not be read to open a tab in: %s.", formatError(error));
+    LOG.debug("browser:lifecycle", "ManorCast's browser window could not be read to open a tab in: %s.", formatError(error));
 
     return undefined;
   }

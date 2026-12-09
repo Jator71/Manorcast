@@ -517,7 +517,7 @@ function tellStopObserver(): void {
  */
 function warnStop({ name }: SignIn, evidence: string): void {
 
-  LOG.warn("PrismCast couldn't finish logging in to %s automatically (%s). Log in to %s from the alert at the top of PrismCast's web page, or from any %s " +
+  LOG.warn("ManorCast couldn't finish logging in to %s automatically (%s). Log in to %s from the alert at the top of ManorCast's web page, or from any %s " +
     "channel's login icon in the channel table.", name, evidence, name, name);
 }
 
@@ -608,7 +608,7 @@ async function runAttempt(signIn: SignIn, deps: AutomaticLoginDeps): Promise<voi
    */
   if(deps.isGracefulShutdown()) {
 
-    drop("PrismCast is shutting down");
+    drop("ManorCast is shutting down");
 
     return;
   }
@@ -629,7 +629,7 @@ async function runAttempt(signIn: SignIn, deps: AutomaticLoginDeps): Promise<voi
 
   if(!deps.isSignInInUse(signIn)) {
 
-    drop("PrismCast does not count it as in use");
+    drop("ManorCast does not count it as in use");
 
     return;
   }
@@ -837,7 +837,7 @@ function settleAttempt(signIn: SignIn, outcome: AttemptOutcome, slowTries: numbe
       // The slow end that reaches the count starts the too-slow line, so it warns once, in words that agree with the line, and tells the stop observer.
       if(written && (count === SLOW_TRIES_IN_A_ROW)) {
 
-        LOG.warn("PrismCast couldn't finish logging in to %s automatically (%s). PrismCast keeps trying and will try again later.", signIn.name, outcome.evidence);
+        LOG.warn("ManorCast couldn't finish logging in to %s automatically (%s). ManorCast keeps trying and will try again later.", signIn.name, outcome.evidence);
         tellStopObserver();
       }
 
@@ -1494,7 +1494,7 @@ async function awaitDeclaredAnswer(walk: AttemptWalk): Promise<AttemptOutcome> {
     // beside a connected one.
     if(page.browser().connected) {
 
-      LOG.warn("PrismCast never saw %s's page finish setting itself up after its automatic login, so %s may have changed how its page does that, and the " +
+      LOG.warn("ManorCast never saw %s's page finish setting itself up after its automatic login, so %s may have changed how its page does that, and the " +
         "login may not last.", signIn.name, signIn.name);
     }
 
@@ -1576,7 +1576,7 @@ async function awaitFill(walk: AttemptWalk, found: PageRead): Promise<FormStep> 
     return endAttempt(walk, "needsPerson", "a login field stayed empty after Chrome filled its saved login");
   }
 
-  LOG.debug("browser:automaticLogin", "PrismCast asked Chrome for the %s login it saved for %s, and Chrome filled it in.", walk.signIn.name,
+  LOG.debug("browser:automaticLogin", "ManorCast asked Chrome for the %s login it saved for %s, and Chrome filled it in.", walk.signIn.name,
     landedPageOf(page));
 
   return { kind: "ready", read };

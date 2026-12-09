@@ -164,7 +164,7 @@ describe("formatErrorChain", () => {
     assert.equal(formatErrorChain(new Error("The capture extension did not connect.")), "The capture extension did not connect");
   });
 
-  test("writes a time limit of PrismCast's own as its text alone, whichever class of limit it is", () => {
+  test("writes a time limit of ManorCast's own as its text alone, whichever class of limit it is", () => {
 
     // A TimeLimitError's sentence already says what ran out, so a launch failure naming one, as its handshake's lapse or an evaluate bound's, reads in
     // PrismCast's voice with no class name in it.
