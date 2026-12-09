@@ -30,6 +30,8 @@ import type { ServicePackFields } from "./profiles.shared.ts";
  * - "hboGrid": Enter the live channel hub, read the channel tile rail for a matching channel name, and navigate to its watch page. Caches every channel's
  *   watch URL from the rail so later tunes navigate to it directly. Used by HBO Max. Shares implementation with discoveryHub via the wbdHub factory.
  * - "none": No channel selection needed (single-channel sites). This is the default.
+ * - "philoGuide": Read the lineup from the guide's own GraphQL query, which a new-document script notes as the application sends it, match the channel by
+ *   name, and open its channel link. The same script presses Jump to Live on every player page. Used by Philo (ManorCast).
  * - "slingGrid": Find channel by data-testid in a virtualized A-Z guide grid, scroll via binary search on .guide-cell scrollTop, click the on-now program
  *   cell. Used by Sling TV.
  * - "spectrumGrid": Find channel by callsign or display name in a non-virtualized AngularJS guide grid, extract the Gracenote tmsid from channel logo URLs,
@@ -48,7 +50,7 @@ import type { ServicePackFields } from "./profiles.shared.ts";
  *   its watch URL. Used by YouTube TV.
  */
 export type ChannelSelectionStrategy =
-  "coxDirect" | "directvGrid" | "discoveryHub" | "fiosGuide" | "foxGrid" | "guideGrid" | "hboGrid" | "none" | "slingGrid" | "spectrumGrid" | "thumbnailRow" |
+  "coxDirect" | "directvGrid" | "discoveryHub" | "fiosGuide" | "foxGrid" | "guideGrid" | "hboGrid" | "none" | "philoGuide" | "slingGrid" | "spectrumGrid" | "thumbnailRow" |
   "tileClick" | "xfinityDirect" | "youtubeGrid";
 
 /**

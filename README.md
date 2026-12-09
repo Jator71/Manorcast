@@ -31,7 +31,7 @@ It doesn't remove or get around DRM. Chrome plays each channel the way it would 
 mkdir manorcast && cd manorcast
 curl -O https://raw.githubusercontent.com/Jator71/Manorcast/main/docker-compose.yml
 curl -o .env https://raw.githubusercontent.com/Jator71/Manorcast/main/.env.example
-# Optional: set NOVNC_PASSWORD in .env, and uncomment the devices: lines in docker-compose.yml if you have /dev/dri.
+# Optional: uncomment the devices: lines in docker-compose.yml if you have /dev/dri.
 docker compose up -d
 ```
 
@@ -45,6 +45,12 @@ Then:
    - **Channels DVR:** Settings → Add Source → Custom Channels, Stream Format **HLS**, URL `http://<your-server>:5589/playlist`.
    - **Plex:** Live TV & DVR → Set up → enter `<your-server>:5004` as the HDHomeRun address.
    - **Jellyfin, Dispatcharr, VLC and other IPTV clients:** M3U URL `http://<your-server>:5589/playlist/mpegts`.
+
+VNC and noVNC have no password by default, so keep ports 5900 and 6080 on a trusted network. To require one, set `NOVNC_PASSWORD` in `.env`
+(VNC uses its first eight characters) and recreate the container.
+
+**Portainer:** create `/opt/docker/mcast/data` on the host, then paste [`docker/portainer-stack.yml`](docker/portainer-stack.yml) into Stacks → Add stack →
+Web editor. It keeps ManorCast's data in that folder.
 
 To update: `docker compose pull && docker compose up -d` in the same folder. Your settings, channels and logins stay in the volume.
 
@@ -76,13 +82,21 @@ To publish a release: set `version` in `package.json`, add its entry at the top 
 Environment variables keep their `PRISMCAST_` names (`PRISMCAST_DATA_DIR` and so on), and many log lines and help pages still say PrismCast. That is on
 purpose: it keeps merges from PrismCast small.
 
+## Philo
+
+ManorCast adds Philo as a TV service. It is a source on the 42 channels in the list that Philo carries (AXS TV, HGTV, Food Network, Discovery, Hallmark
+and so on), alongside the other services, so failover works as it does for the rest. To use it, turn Philo on under **Channels → Services**, then log in to
+Philo once in the container's Chrome (noVNC). Philo signs in with a code sent by email or text. ManorCast reads your Philo lineup from Philo's own guide, opens
+each channel by its link, and jumps to the live point, since Philo otherwise starts the current program from the beginning.
+
 ## Dedicated-screen tuners
 
 Set `MANORCAST_TUNERS` in `.env` to the number of streams you want to capture on dedicated screens (1 to 8, default 0 = off). Each tuner gets:
 
 - its own virtual display (Xvfb `:70`, `:71` and so on), sized exactly to the quality preset;
 - its own Chrome, with the capture extension and a profile in `tuners/tuner-N` inside the data folder;
-- the main Chrome's cookies, copied in each time a stream starts on it, so your logins carry over.
+- a copy of the main Chrome's profile (cookies, site storage and the rest of your logins, without caches), taken when the tuner starts and taken again
+  before its next stream whenever you log in to something new in the main Chrome.
 
 A stream on a tuner is the only page on its screen, always in front, so Chrome never throttles it as a background tab and it shares no compositor with
 other streams. When every tuner is busy, or one fails to start, the stream falls back to PrismCast's shared window, so a stream never fails because of the
@@ -101,7 +115,7 @@ ManorCast's settings. A channel that hasn't been measured yet uses the setting.
 ManorCast 0.2 is being built in steps. Done so far: the PrismCast 2.0.1 base, the changes above and the Docker image. Next:
 
 1. ~~**Dedicated screen per tuner.**~~ Done, see above. Audio comes from each tab's own capture, so no per-tuner audio sink is needed.
-2. **Login sync across tuners.** Cookies already follow; this adds site storage, for services that keep their login there.
+2. ~~**Login sync across tuners.**~~ Done: each tuner runs on a copy of the main profile.
 3. ~~**Adaptive frame rate per source.**~~ Done, see above.
 4. **Screen-grab capture as a fallback**, with GPU encoding where the container has one.
 5. **Login health alerts** through ntfy or a webhook, and an **external tuner API** for apps such as FastChannels.

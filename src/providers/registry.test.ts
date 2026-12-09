@@ -85,6 +85,7 @@ const FOLDER_RECORDS: readonly SignIn[] = [
   { domain: "hulu.com", id: "hulu", name: "Hulu", route: "askChrome", startPage: "https://www.hulu.com/hub/home",
     steps: { close: "#exit-intent-modal button.modal--close" },
     wall: { askPages: [{ ask: "oneTimeCode", page: "auth.hulu.com/web/login/enter-passcode" }], selectors: ["a.navigation__logged-out-button"] } },
+  { domain: "philo.com", id: "philo", name: "Philo", startPage: "https://www.philo.com/player" },
   { domain: "sling.com", id: "sling", name: "Sling TV", route: "chromeFill", signedOutMarkers: ["div.icon-style.profile"],
     startPage: "https://www.sling.com/sign-in" },
   { domain: "spectrum.net", id: "spectrum", name: "Spectrum TV", startPage: "https://watch.spectrum.net/guide", wall: { selectors: ["#cc-user-password"] } },

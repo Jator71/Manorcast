@@ -121,18 +121,16 @@ echo "Xvfb started successfully (DRI3: ${VFBCOMMAND:-disabled})."
 
 # Start x11vnc (VNC server for the virtual display).
 echo "Starting x11vnc..."
-if [ -f /root/.vnc/passwd ]; then
-  # Use an existing VNC password file if one has been configured.
+# The password follows NOVNC_PASSWORD on every start: set, it is required; empty or unset, VNC and noVNC run with no password. The generated password file
+# lives in /tmp so a password removed from the environment never lingers in the container. A password file mounted at /root/.vnc/passwd is still honored.
+if [ -n "$NOVNC_PASSWORD" ]; then
+  x11vnc -storepasswd "$NOVNC_PASSWORD" /tmp/vncpasswd
+  x11vnc -display ${DISPLAY} -forever -shared -rfbauth /tmp/vncpasswd -rfbport ${VNC_PORT} -quiet &
+elif [ -f /root/.vnc/passwd ]; then
   x11vnc -display ${DISPLAY} -forever -shared -rfbauth /root/.vnc/passwd -rfbport ${VNC_PORT} -quiet &
 else
-  # No existing password file. If NOVNC_PASSWORD is set, create one from the environment variable. Otherwise, run without authentication.
-  if [ -n "$NOVNC_PASSWORD" ]; then
-    x11vnc -storepasswd "$NOVNC_PASSWORD" /root/.vnc/passwd
-    x11vnc -display ${DISPLAY} -forever -shared -rfbauth /root/.vnc/passwd -rfbport ${VNC_PORT} -quiet &
-  else
-    echo "WARNING: Screen sharing through VNC and noVNC is running with no password. Set NOVNC_PASSWORD to require one."
-    x11vnc -display ${DISPLAY} -forever -shared -nopw -rfbport ${VNC_PORT} -quiet &
-  fi
+  echo "Screen sharing through VNC and noVNC has no password (NOVNC_PASSWORD is empty). Keep ports ${VNC_PORT} and ${NOVNC_PORT} on a trusted network."
+  x11vnc -display ${DISPLAY} -forever -shared -nopw -rfbport ${VNC_PORT} -quiet &
 fi
 X11VNC_PID=$!
 sleep 1

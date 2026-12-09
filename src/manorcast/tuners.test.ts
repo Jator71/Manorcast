@@ -91,6 +91,7 @@ function makePorts(overrides: Partial<TunerPoolPorts> = {}): TunerPoolPorts & { 
   return {
 
     browsers,
+    copyLogins: (): number => 1,
     delay: async (): Promise<void> => undefined,
     exists: () => true,
     launch: async (): Promise<Browser> => makeBrowser(),
@@ -107,6 +108,7 @@ function makePorts(overrides: Partial<TunerPoolPorts> = {}): TunerPoolPorts & { 
     },
     launches,
     launchOptions: () => ({ args: [ "--no-first-run", "--window-size=10,10" ], userDataDir: "/main" }),
+    loginStamp: (): number => 1,
     mainBrowser: () => null,
     platform: "linux",
     profileRoot: () => "/data/tuners",
@@ -252,6 +254,33 @@ describe("TunerPool", () => {
 
     assert.equal(ports.launches.length, 2);
     assert.equal(ports.xvfbs[1]?.[ports.xvfbs[1].indexOf("-screen") + 2], "1921x1081x24");
+  });
+
+  test("a tuner starts on a copy of the main profile, and restarts on a fresh copy only after a login changed", async () => {
+
+    let stamp = 5;
+    const copies: string[] = [];
+    const ports = makePorts({ copyLogins: (dir: string): number => { copies.push(dir); return stamp; }, loginStamp: (): number => stamp });
+    const pool = new TunerPool(readTunerPoolSettings({ MANORCAST_TUNERS: "1" }), ports);
+
+    (await pool.acquire(SIZE))?.release();
+    (await pool.acquire(SIZE))?.release();
+
+    assert.deepEqual(copies, ["/data/tuners/tuner-1"], "an unchanged login keeps the warm tuner");
+
+    stamp = 9;
+    await pool.acquire(SIZE);
+
+    assert.equal(copies.length, 2, "a newer login copies the profile again");
+    assert.equal(ports.launches.length, 2, "and restarts the tuner's Chrome on it");
+  });
+
+  test("a tuner whose profile copy fails still starts", async () => {
+
+    const ports = makePorts({ copyLogins: (): number => { throw new Error("disk full"); } });
+    const pool = new TunerPool(readTunerPoolSettings({ MANORCAST_TUNERS: "1" }), ports);
+
+    assert.ok(await pool.acquire(SIZE));
   });
 
   test("hands each tuner the main Chrome's cookies, without their partition keys", async () => {

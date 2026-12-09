@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 ManorCast is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the ManorCast ones are HJD's, for the PrismCast releases ManorCast is built on.
 
+## 0.2.1 (2026-12-09)
+  * New: dedicated-screen tuners. Set `MANORCAST_TUNERS` (1 to 8) and each stream gets its own virtual screen and Chrome, falling back to the shared window when every tuner is busy.
+  * New: adaptive frame rate. Each channel's source rate is measured and remembered, and the channel captures at 30 or 60 fps to match.
+  * New: Philo as a TV service, read from Philo's own guide and added as a source on the 42 channels it carries, with Jump to Live on every tune.
+  * Fix: tuners start on a copy of the main Chrome's logins (cookies and site storage), so ESPN, YouTube TV and other logins work on them.
+  * Fix: logging in to USA Network opens www.usanetwork.com, whose certificate Chrome accepts.
+  * Change: VNC and noVNC have no password unless `NOVNC_PASSWORD` is set, and the setting is read on every start. A Portainer stack is included.
+  * Change: the web interface, alerts, help and log lines say ManorCast throughout, with credit to PrismCast in the footer.
+
 ## 0.2.0 (2026-12-09)
   * First public ManorCast release, built on PrismCast 2.0.1.
   * ManorCast name, logo, `manorcast` CLI and `~/.manorcast` data folder; the update check follows ManorCast's GitHub releases.

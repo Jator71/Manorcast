@@ -1267,7 +1267,7 @@ export function displayConfiguration(): void {
   const viewport = getPresetViewport(CONFIG);
   const presetStatus = CONFIG.streaming.qualityPreset + " (" + String(viewport.width) + "\u00d7" + String(viewport.height) + ")";
 
-  displayLine("Starting ManorCast v%s with settings:", getPackageVersion());
+  displayLine("Starting ManorCast v%s (built on PrismCast 2.0.1) with settings:", getPackageVersion());
   printConfigRow("Settings file", getConfigFilePath());
   printConfigRow("Chrome profile", getChromeDataDir(CONFIG));
   printConfigRow("Server port", CONFIG.server.port);
