@@ -70,6 +70,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  accuweather: {
+    name: "AccuWeather Network",
+    tags: ["News"],
+    services: {
+      philo: { channelSelector: "AccuWeather", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   ae: {
     name: "A&E",
     tags: [ "Documentary", "Entertainment" ],
@@ -145,6 +153,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "Animal Planet", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "Animal Planet", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "Animal Planet", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  aspiretv: {
+    name: "aspireTV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "aspireTV", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -319,6 +335,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  catchycomedy: {
+    name: "Catchy Comedy",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Catchy Comedy", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   cbs: {
     name: "CBS",
     tags: ["Local"],
@@ -356,6 +380,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "CBS Sports Network", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "CBS Sports Network", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "CBS Sports Network", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  cleotv: {
+    name: "Cleo TV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Cleo TV", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -467,6 +499,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  crimeinvestigation: {
+    name: "Crime + Investigation",
+    tags: ["Documentary"],
+    services: {
+      philo: { channelSelector: "Crime+Investigation", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   cspan: {
     name: "C-SPAN",
     tags: ["News"],
@@ -528,6 +568,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  dabl: {
+    name: "Dabl",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Dabl", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   destinationamerica: {
     name: "Destination America",
     tags: ["Documentary"],
@@ -559,6 +607,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "Discovery Channel", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "Discovery Channel", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "Discovery Channel", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  discoveryfamily: {
+    name: "Discovery Family",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "Discovery Family", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -659,6 +715,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "E!", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "E!", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "E!", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  earthxtv: {
+    name: "EarthxTV",
+    tags: ["Documentary"],
+    services: {
+      philo: { channelSelector: "Earthx TV", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -804,6 +868,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "Fox Business Network", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "Fox Business", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "Fox Business", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  fetv: {
+    name: "FETV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "FETV", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1067,6 +1139,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  gettv: {
+    name: "getTV",
+    tags: ["Movies"],
+    services: {
+      philo: { channelSelector: "Get TV", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   golf: {
     name: "Golf",
     tags: ["Sports"],
@@ -1081,6 +1161,22 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       usa: { channelSelector: "gc", url: "https://www.usanetwork.com/live" },
       xfinity: { channelSelector: "Golf Channel", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "Golf Channel", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  greatamericanfaith: {
+    name: "Great American Faith & Living",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Great American Faith and Living", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  greatamericanfamily: {
+    name: "Great American Family",
+    tags: ["Movies"],
+    services: {
+      philo: { channelSelector: "Great American Family", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1128,6 +1224,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "Hallmark Mystery", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "HMYS", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "Hallmark Mystery", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  handi: {
+    name: "H&I",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "H&I", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1307,6 +1411,22 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  insp: {
+    name: "INSP",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "INSP", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  lawcrime: {
+    name: "Law & Crime",
+    tags: ["News"],
+    services: {
+      philo: { channelSelector: "Law & Crime", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   lifetime: {
     name: "Lifetime",
     tags: ["Entertainment"],
@@ -1341,6 +1461,22 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  logo: {
+    name: "Logo",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Logo", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  lovenature: {
+    name: "Love Nature",
+    tags: ["Documentary"],
+    services: {
+      philo: { channelSelector: "Love Nature", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   magnolia: {
     name: "Magnolia Network",
     tags: ["Lifestyle"],
@@ -1359,6 +1495,30 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  metv: {
+    name: "MeTV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "MeTV", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  metvplus: {
+    name: "MeTV+",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "MeTV+", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  metvtoons: {
+    name: "MeTV Toons",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "MeTV Toons", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   mgmplus: {
     name: "MGM+",
     tags: ["Movies"],
@@ -1369,6 +1529,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       directv: { channelSelector: "MGM+", url: "https://stream.directv.com" },
       fios: { channelSelector: "MGM+", url: "https://tv.verizon.com/watch/guide/" },
       xfinity: { channelSelector: "MGM+", url: "https://www.xfinity.com/stream/listings" },
+    },
+  },
+
+  militaryhistory: {
+    name: "Military History",
+    tags: ["Documentary"],
+    services: {
+      philo: { channelSelector: "Military History", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1487,6 +1655,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       philo: { channelSelector: "MTV Classic", url: "https://www.philo.com/player/guide" },
       spectrum: { channelSelector: "MTV Classic", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "MTV Classic", url: "https://www.xfinity.com/stream/listings" },
+    },
+  },
+
+  mtvlive: {
+    name: "MTV Live",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "MTV Live", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1661,6 +1837,30 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  nick: {
+    name: "Nickelodeon",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "Nickelodeon", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  nickjr: {
+    name: "Nick Jr.",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "Nick Jr.", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  nicktoons: {
+    name: "Nicktoons",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "Nicktoons", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   own: {
     name: "OWN",
     tags: ["Lifestyle"],
@@ -1727,6 +1927,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  pawsclaws: {
+    name: "Paws & Claws",
+    tags: ["Lifestyle"],
+    services: {
+      philo: { channelSelector: "Paws & Claws", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   pbs: {
     name: "PBS",
     tags: ["Local"],
@@ -1758,6 +1966,30 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     services: {
       hulu: { channelSelector: "Lakeshore PBS", url: "https://www.hulu.com/live" },
       site: { url: "https://video.lakeshorepbs.org/livestream" },
+    },
+  },
+
+  petcollective: {
+    name: "The Pet Collective",
+    tags: ["Lifestyle"],
+    services: {
+      philo: { channelSelector: "The Pet Collective", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  poptv: {
+    name: "Pop TV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Pop TV", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  qvc: {
+    name: "QVC",
+    tags: ["Lifestyle"],
+    services: {
+      philo: { channelSelector: "QVC", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -1844,6 +2076,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     services: {
       directv: { channelSelector: "SportsNet New York HD 639", url: "https://stream.directv.com" },
       fios: { channelSelector: "SNY", url: "https://tv.verizon.com/watch/guide/" },
+    },
+  },
+
+  starttv: {
+    name: "Start TV",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "Start TV", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -2141,6 +2381,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  storytelevision: {
+    name: "Story Television",
+    tags: ["Documentary"],
+    services: {
+      philo: { channelSelector: "Story Television", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   sundancetv: {
     name: "SundanceTV",
     tags: ["Movies"],
@@ -2180,6 +2428,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     stationId: "65626",
     services: {
       site: { channelSelector: "Syfy_West", url: "https://www.usanetwork.com/live" },
+    },
+  },
+
+  tastemade: {
+    name: "Tastemade",
+    tags: ["Lifestyle"],
+    services: {
+      philo: { channelSelector: "Tastemade", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -2234,6 +2490,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     tvgShift: 3,
     services: {
       hulu: { channelSelector: "TCM (West)", url: "https://www.hulu.com/live" },
+    },
+  },
+
+  teennick: {
+    name: "TeenNick",
+    tags: ["Kids"],
+    services: {
+      philo: { channelSelector: "TeenNick", url: "https://www.philo.com/player/guide" },
     },
   },
 
@@ -2370,6 +2634,22 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       spectrum: { channelSelector: "TV Land", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "TV Land", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "TV Land", url: "https://tv.youtube.com/live" },
+    },
+  },
+
+  tvone: {
+    name: "TV One",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "TV One", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
+  uptv: {
+    name: "UPtv",
+    tags: ["Entertainment"],
+    services: {
+      philo: { channelSelector: "UPtv", url: "https://www.philo.com/player/guide" },
     },
   },
 

@@ -78,6 +78,9 @@ const CHANNEL_ALTERNATES: Record<string, string[]> = {
   "hallmarkmystery": [ "Hallmark Movies & Mysteries", "Hallmark Movies and Mysteries" ],
   "investigationdiscovery": ["ID"],
   "lmn": [ "Lifetime Movie Network", "Lifetime Movies" ],
+  "metvplus": ["MeTV Plus"],
+  "nickelodeon": ["Nick"],
+  "uptv": ["UP"],
   "own": ["Oprah Winfrey Network"]
 };
 
@@ -86,13 +89,13 @@ const DROPPABLE_SUFFIXES = new Set([ "channel", "network", "tv" ]);
 
 /**
  * The keys a channel name matches under: its letters and digits alone, lowercased, and the same without a trailing "Channel", "Network" or "TV" word. An
- * ampersand is dropped, so "A&E" keys as "ae".
+ * ampersand is dropped, so "A&E" keys as "ae", and a plus reads as the word, so "MeTV+" keys apart from "MeTV".
  * @param name - A channel name.
  * @returns One or two keys, the full one first.
  */
 export function philoMatchKeys(name: string): string[] {
 
-  const words = name.toLowerCase().replace(/&/g, "").split(/[^a-z0-9]+/).filter((word) => word !== "");
+  const words = name.toLowerCase().replace(/&/g, "").replace(/\+/g, " plus ").split(/[^a-z0-9]+/).filter((word) => word !== "");
   const keys = [words.join("")];
 
   if((words.length > 1) && DROPPABLE_SUFFIXES.has(words[words.length - 1] ?? "")) {
