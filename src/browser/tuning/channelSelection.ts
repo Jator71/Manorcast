@@ -28,6 +28,7 @@ import { huluProvider } from "../../providers/hulu/tuning.ts";
 import { isChannelSelectionProfile } from "../../types/index.ts";
 import { isPageWaitError } from "../page/pageWait.ts";
 import { listStreamPages } from "../../streaming/registry.ts";
+import { philoProvider } from "../../providers/philo/tuning.ts";
 import { registerProviderModuleProfile } from "../../config/profiles/siteProfiles.ts";
 import { slingProvider } from "../../providers/sling/tuning.ts";
 import { spectrumProvider } from "../../providers/spectrum/tuning.ts";
@@ -78,7 +79,8 @@ import { yttvProvider } from "../../providers/yttv/tuning.ts";
 // Provider module registry. The primary registry for all provider-level operations. Each entry bundles identity metadata, tuning strategy, and channel discovery.
 // Future capabilities become additional methods on ProviderModule - no new registries needed.
 const providerModules: readonly ProviderModule[] = [
-  coxProvider, directvProvider, discoveryProvider, fiosProvider, foxProvider, hboProvider, huluProvider, slingProvider, spectrumProvider, xfinityProvider, yttvProvider
+  coxProvider, directvProvider, discoveryProvider, fiosProvider, foxProvider, hboProvider, huluProvider, philoProvider, slingProvider, spectrumProvider, xfinityProvider,
+  yttvProvider
 ];
 
 // The provider modules by the id of the sign-in record each names, derived once from the registry, so a record's module is read in one lookup. Each module

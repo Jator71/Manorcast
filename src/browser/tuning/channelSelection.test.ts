@@ -655,7 +655,7 @@ describe("exportDurableLineup registration", () => {
      */
     const exporters = getProviderSlugs().filter((slug) => getProviderBySlug(slug)?.exportDurableLineup !== undefined).sort();
 
-    assert.deepEqual(exporters, [ "discovery", "hbomax", "spectrum", "yttv" ], "the page-independent providers are the only ones that export a durable lineup");
+    assert.deepEqual(exporters, [ "discovery", "hbomax", "philo", "spectrum", "yttv" ], "the page-independent providers are the only ones that export a durable lineup");
   });
 
   test("every published hook reports nothing while its cache is cold", () => {
@@ -664,7 +664,7 @@ describe("exportDurableLineup registration", () => {
     // only answer the state supports before a walk has happened, and the store's own empty-array guard is what would otherwise have to catch the mistake.
     clearChannelSelectionCaches();
 
-    for(const slug of [ "discovery", "hbomax", "spectrum", "yttv" ]) {
+    for(const slug of [ "discovery", "hbomax", "philo", "spectrum", "yttv" ]) {
 
       assert.equal(getProviderBySlug(slug)?.exportDurableLineup?.(), null, slug + " exports nothing before its cache is filled");
     }
