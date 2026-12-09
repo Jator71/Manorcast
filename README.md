@@ -31,7 +31,7 @@ It doesn't remove or get around DRM. Chrome plays each channel the way it would 
 mkdir manorcast && cd manorcast
 curl -O https://raw.githubusercontent.com/Jator71/Manorcast/main/docker-compose.yml
 curl -o .env https://raw.githubusercontent.com/Jator71/Manorcast/main/.env.example
-# Optional: set NOVNC_PASSWORD in .env, and uncomment the devices: lines in docker-compose.yml if you have /dev/dri.
+# Optional: uncomment the devices: lines in docker-compose.yml if you have /dev/dri.
 docker compose up -d
 ```
 
@@ -45,6 +45,12 @@ Then:
    - **Channels DVR:** Settings → Add Source → Custom Channels, Stream Format **HLS**, URL `http://<your-server>:5589/playlist`.
    - **Plex:** Live TV & DVR → Set up → enter `<your-server>:5004` as the HDHomeRun address.
    - **Jellyfin, Dispatcharr, VLC and other IPTV clients:** M3U URL `http://<your-server>:5589/playlist/mpegts`.
+
+VNC and noVNC have no password by default, so keep ports 5900 and 6080 on a trusted network. To require one, set `NOVNC_PASSWORD` in `.env`
+(VNC uses its first eight characters) and recreate the container.
+
+**Portainer:** create `/opt/docker/mcast/data` on the host, then paste [`docker/portainer-stack.yml`](docker/portainer-stack.yml) into Stacks → Add stack →
+Web editor. It keeps ManorCast's data in that folder.
 
 To update: `docker compose pull && docker compose up -d` in the same folder. Your settings, channels and logins stay in the volume.
 
