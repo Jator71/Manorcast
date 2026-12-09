@@ -450,7 +450,7 @@ async function listenMainServer(app: Express): Promise<Server> {
       LOG.error("PrismCast HTTP server encountered a socket error: %s.", formatError(error));
     });
 
-    LOG.info("PrismCast is now listening on %s:%s.", CONFIG.server.host, CONFIG.server.port);
+    LOG.info("ManorCast is now listening on %s:%s.", CONFIG.server.host, CONFIG.server.port);
 
     resolve(httpServer);
   });

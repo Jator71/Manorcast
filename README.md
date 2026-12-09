@@ -88,7 +88,8 @@ Set `MANORCAST_TUNERS` in `.env` to the number of streams you want to capture on
 
 - its own virtual display (Xvfb `:70`, `:71` and so on), sized exactly to the quality preset;
 - its own Chrome, with the capture extension and a profile in `tuners/tuner-N` inside the data folder;
-- the main Chrome's cookies, copied in each time a stream starts on it, so your logins carry over.
+- a copy of the main Chrome's profile (cookies, site storage and the rest of your logins, without caches), taken when the tuner starts and taken again
+  before its next stream whenever you log in to something new in the main Chrome.
 
 A stream on a tuner is the only page on its screen, always in front, so Chrome never throttles it as a background tab and it shares no compositor with
 other streams. When every tuner is busy, or one fails to start, the stream falls back to PrismCast's shared window, so a stream never fails because of the
@@ -107,7 +108,7 @@ ManorCast's settings. A channel that hasn't been measured yet uses the setting.
 ManorCast 0.2 is being built in steps. Done so far: the PrismCast 2.0.1 base, the changes above and the Docker image. Next:
 
 1. ~~**Dedicated screen per tuner.**~~ Done, see above. Audio comes from each tab's own capture, so no per-tuner audio sink is needed.
-2. **Login sync across tuners.** Cookies already follow; this adds site storage, for services that keep their login there.
+2. ~~**Login sync across tuners.**~~ Done: each tuner runs on a copy of the main profile.
 3. ~~**Adaptive frame rate per source.**~~ Done, see above.
 4. **Screen-grab capture as a fallback**, with GPU encoding where the container has one.
 5. **Login health alerts** through ntfy or a webhook, and an **external tuner API** for apps such as FastChannels.
