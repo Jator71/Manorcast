@@ -352,6 +352,46 @@ export function validateImportedChannels(data: unknown, isKnownProfile: (name: s
       channel.channelSelector = sanitizeString(channelData["channelSelector"]);
     }
 
+    // The identity fields the edit form writes import too, so a file exported with a custom logo, guide title, tags or lineup choice comes back with them.
+    if((typeof channelData["guideTitle"] === "string") && (channelData["guideTitle"].trim() !== "")) {
+
+      channel.guideTitle = sanitizeString(channelData["guideTitle"]);
+    }
+
+    if((typeof channelData["logoUrl"] === "string") && (channelData["logoUrl"].trim() !== "")) {
+
+      const logoUrl = sanitizeString(channelData["logoUrl"]).trim();
+
+      if(!hasWebScheme(URL.parse(logoUrl)?.protocol ?? "")) {
+
+        errors.push("Channel '" + key + "': logoUrl must be an http or https URL.");
+
+        continue;
+      }
+
+      channel.logoUrl = logoUrl;
+    }
+
+    if(Array.isArray(channelData["tags"])) {
+
+      const tags = channelData["tags"].filter((tag): tag is string => typeof tag === "string").map((tag) => sanitizeString(tag).trim()).filter((tag) => tag !== "");
+
+      if(tags.length > 0) {
+
+        channel.tags = tags;
+      }
+    }
+
+    if(channelData["hdhrEnabled"] === false) {
+
+      channel.hdhrEnabled = false;
+    }
+
+    if(channelData["forceCapture"] === true) {
+
+      channel.forceCapture = true;
+    }
+
     // Validate optional channelNumber field (range and type).
     if(channelData["channelNumber"] !== undefined) {
 
