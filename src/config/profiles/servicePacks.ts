@@ -479,6 +479,7 @@ export function exportServicePack(
         // Strip forceCapture and hdhrEnabled from exported channels - both are local deployment preferences, not service configuration properties.
         const exportChannel = { ...entry.channel };
 
+        Reflect.deleteProperty(exportChannel, "dedicatedTuner");
         Reflect.deleteProperty(exportChannel, "forceCapture");
         Reflect.deleteProperty(exportChannel, "hdhrEnabled");
         channels[entry.key] = exportChannel;

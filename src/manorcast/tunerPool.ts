@@ -15,6 +15,7 @@ import { getChromeDataDir, getDataDir } from "../config/paths.ts";
 import { copyLoginProfile, loginStamp } from "./profileCopy.ts";
 import { CONFIG } from "../config/settings/configuration.ts";
 import { getPresetViewportFor } from "../config/settings/presets.ts";
+import { getResolvedChannel } from "../config/services/services.ts";
 import { launch } from "puppeteer-core";
 import { launchWithCaptureExtension } from "../capture/index.ts";
 import path from "node:path";
@@ -53,23 +54,18 @@ export function getTunerPool(): TunerPool {
 }
 
 /**
- * Opens a stream's page on a free dedicated-screen tuner, unless the channel is set to the shared window.
+ * Opens a stream's page on a free dedicated-screen tuner when the channel is set to one.
  * @param qualityPreset - The stream's quality preset, from its settings snapshot, which sets the tuner's screen size.
- * @param channelKey - The channel's key, which the Dedicated-Screen and Shared-Window Channels settings match, or null for an ad-hoc URL.
- * @returns The page, or null when the channel is set to the shared window, the pool is off, or no free tuner starts, so the caller opens the page in the shared
+ * @param channelKey - The channel's key, whose Use dedicated tuner box and the Dedicated-Screen Channels setting decide, or null for an ad-hoc URL.
+ * @returns The page, or null when the channel is not set to a dedicated tuner, the pool is off, or no free tuner starts, so the caller opens the page in the shared
  *   window.
  */
 export async function openTunerPage(qualityPreset: string, channelKey: Nullable<string> = null): Promise<Nullable<Page>> {
 
   const tuners = getTunerPool();
-  const mode = captureModeFor(channelKey, CONFIG.playback.dedicatedChannels, CONFIG.playback.sharedChannels);
+  const flagged = channelKey ? (getResolvedChannel(channelKey)?.dedicatedTuner === true) : false;
 
-  if(mode === "shared") {
-
-    if(tuners.enabled) {
-
-      LOG.info("%s is set to the shared window, so it does not take a dedicated-screen tuner.", channelKey ?? "This stream");
-    }
+  if(captureModeFor(channelKey, flagged, CONFIG.playback.dedicatedChannels) === "shared") {
 
     return null;
   }
@@ -78,9 +74,9 @@ export async function openTunerPage(qualityPreset: string, channelKey: Nullable<
 
   if(!lease) {
 
-    if((mode === "dedicated") && tuners.enabled) {
+    if(tuners.enabled) {
 
-      LOG.warn("%s is set to a dedicated-screen tuner, but none is free, so it uses the shared window. Set more channels to the shared window, or raise " +
+      LOG.warn("%s is set to a dedicated-screen tuner, but none is free, so it uses the shared window. Set fewer channels to a dedicated tuner, or raise " +
         "MANORCAST_TUNERS.", channelKey ?? "This stream");
     }
 

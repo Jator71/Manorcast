@@ -46,6 +46,7 @@ export interface ChannelFormValues {
 
   readonly channelNumber: number | undefined;
   readonly channelSelector: string;
+  readonly dedicatedTuner: boolean;
   readonly forceCapture: boolean;
   readonly guideTitle: string;
   readonly hdhrEnabled: boolean;
@@ -67,7 +68,7 @@ export type ChannelBindingValues = Pick<ChannelFormValues, "channelSelector" | "
  */
 const FORM_SCALAR_FIELDS = [
 
-  "channelNumber", "channelSelector", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "profile", "stationId", "url"
+  "channelNumber", "channelSelector", "dedicatedTuner", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "profile", "stationId", "url"
 ] as const satisfies readonly (keyof ResolvedChannel & keyof ChannelDelta)[];
 
 type FormScalarField = (typeof FORM_SCALAR_FIELDS)[number];
@@ -91,6 +92,11 @@ function channelScalar(channel: ResolvedChannel, field: FormScalarField): boolea
     case "channelNumber": {
 
       return channel.channelNumber;
+    }
+
+    case "dedicatedTuner": {
+
+      return channel.dedicatedTuner === true;
     }
 
     case "forceCapture": {
@@ -177,7 +183,7 @@ export function computePredefinedDelta(predefinedBase: ResolvedChannel, formValu
      * replaces the stored entry wholesale, so omission is what clears it. The null-clearing idiom the other fields use matters in PATCH's merge-into-existing
      * path, which this field deliberately does not join.
      */
-    if(field === "forceCapture") {
+    if((field === "forceCapture") || (field === "dedicatedTuner")) {
 
       deltaWrite[field] = true;
 

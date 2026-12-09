@@ -33,12 +33,12 @@ describe("parseChannelPatterns", () => {
 
 describe("captureModeFor", () => {
 
-  test("answers shared, then dedicated, then auto", () => {
+  test("tries a tuner for a flagged channel or one the Dedicated-Screen Channels setting names, and the shared window for every other", () => {
 
-    assert.equal(captureModeFor("espn", "espn*", "cnn, cnbc"), "dedicated");
-    assert.equal(captureModeFor("cnbc", "espn*", "cnn, cnbc"), "shared");
-    assert.equal(captureModeFor("hgtv", "espn*", "cnn, cnbc"), "auto");
-    assert.equal(captureModeFor("espn2", "espn*", "espn2"), "shared", "a channel both settings name captures in the shared window");
-    assert.equal(captureModeFor(null, "*", ""), "auto", "an ad-hoc URL is auto");
+    assert.equal(captureModeFor("espnacc", false, "espn*"), "dedicated", "a pattern names it");
+    assert.equal(captureModeFor("fs1", true, "espn*"), "dedicated", "its box is checked");
+    assert.equal(captureModeFor("cnn", false, "espn*"), "shared", "neither names it");
+    assert.equal(captureModeFor("cnn", false, ""), "shared");
+    assert.equal(captureModeFor(null, true, "*"), "shared", "an ad-hoc URL captures in the shared window");
   });
 });

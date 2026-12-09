@@ -278,21 +278,12 @@ export const CONFIG_METADATA: Record<string, SettingMetadata[]> = {
   playback: [
     {
 
-      description: "Channels that capture on a dedicated-screen tuner (MANORCAST_TUNERS). Comma-separated channel keys, and a key ending in * matches every key " +
-        "starting with it, so espn*, acc*, sec* covers the ESPN family. When every tuner is busy, the channel uses the shared window and the log says so.",
+      description: "Channels that try a dedicated-screen tuner (MANORCAST_TUNERS) first, in addition to those with Use dedicated tuner checked in their edit " +
+        "dialog. Comma-separated channel keys in which * matches anything, so espn* covers ESPN, ACC Network and SEC Network. Every other channel uses the shared " +
+        "window. When every tuner is busy, a dedicated channel uses the shared window and the log says so.",
       envVar: "MANORCAST_DEDICATED_CHANNELS",
       label: "Dedicated-Screen Channels",
       path: "playback.dedicatedChannels",
-      reactivity: "live",
-      type: "string"
-    },
-    {
-
-      description: "Channels that always capture in the shared window and never take a tuner, keeping tuners free for the channels above (e.g. cnn, cnbc, fnc). " +
-        "Same form as Dedicated-Screen Channels. Every channel listed in neither box is Auto: a tuner when one is free, the shared window otherwise.",
-      envVar: "MANORCAST_SHARED_CHANNELS",
-      label: "Shared-Window Channels",
-      path: "playback.sharedChannels",
       reactivity: "live",
       type: "string"
     },

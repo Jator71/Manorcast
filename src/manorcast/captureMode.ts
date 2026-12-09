@@ -6,10 +6,10 @@
 import type { Nullable } from "../types/index.ts";
 
 /**
- * How a channel captures: on a tuner whenever one is free (dedicated), always in the shared window (shared), or on a tuner when one is free with no preference
- * (auto). Dedicated and auto both take a free tuner; what dedicated adds is that the channel is named, so a busy pool is logged as the reason it fell back.
+ * How a channel captures: on a dedicated-screen tuner first, falling back to the shared window when none is free (dedicated), or straight in the shared window
+ * (shared).
  */
-export type CaptureMode = "auto" | "dedicated" | "shared";
+export type CaptureMode = "dedicated" | "shared";
 
 /**
  * Turns a setting's comma-separated channel patterns into matchers. A pattern is a channel key, matched without regard to case, in which * matches any run of
@@ -19,33 +19,24 @@ export type CaptureMode = "auto" | "dedicated" | "shared";
  */
 export function parseChannelPatterns(text: string): RegExp[] {
 
-  return text.split(/[,\s]+/).map((entry) => entry.trim()).filter((entry) => entry !== "").map((entry) =>
-    new RegExp("^" + entry.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$", "i"));
+  return text.split(/[,\s]+/).map((entry) => entry.trim()).filter((entry) => entry !== "").map((entry) => new RegExp("^" +
+    entry.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$", "i"));
 }
 
 /**
- * Decides how a channel captures from the two settings. A channel both settings name captures in the shared window, and an ad-hoc URL (no channel key) is auto.
+ * Decides how a channel captures. A channel tries a dedicated tuner first when its Use dedicated tuner box is checked or the Dedicated-Screen Channels setting
+ * names it, and captures in the shared window otherwise. An ad-hoc URL (no channel key) captures in the shared window.
  * @param channelKey - The channel's key, or null for an ad-hoc URL.
+ * @param flagged - Whether the channel's Use dedicated tuner box is checked.
  * @param dedicated - The Dedicated-Screen Channels setting.
- * @param shared - The Shared-Window Channels setting.
  * @returns The channel's capture mode.
  */
-export function captureModeFor(channelKey: Nullable<string>, dedicated: string, shared: string): CaptureMode {
+export function captureModeFor(channelKey: Nullable<string>, flagged: boolean, dedicated: string): CaptureMode {
 
   if(!channelKey) {
-
-    return "auto";
-  }
-
-  if(parseChannelPatterns(shared).some((pattern) => pattern.test(channelKey))) {
 
     return "shared";
   }
 
-  if(parseChannelPatterns(dedicated).some((pattern) => pattern.test(channelKey))) {
-
-    return "dedicated";
-  }
-
-  return "auto";
+  return (flagged || parseChannelPatterns(dedicated).some((pattern) => pattern.test(channelKey))) ? "dedicated" : "shared";
 }

@@ -633,14 +633,14 @@ describe("validateImportedChannels", () => {
     assert.equal((result.channels["valid-key"] as { tvgShift?: number }).tvgShift, -3);
   });
 
-  test("keeps the identity fields the edit form writes: logoUrl, guideTitle, tags, hdhrEnabled and forceCapture", () => {
+  test("keeps the identity fields the edit form writes: logoUrl, guideTitle, tags, hdhrEnabled, forceCapture and dedicatedTuner", () => {
 
-    const result = validateImportedChannels({ "valid-key": { forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false,
+    const result = validateImportedChannels({ "valid-key": { dedicatedTuner: true, forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false,
       logoUrl: "https://example.com/logo.png", name: "X", tags: [ "Sports", 7, "" ], url: "https://example.com" } }, isKnownProfile);
 
     assert.equal(result.valid, true);
-    assert.deepEqual(result.channels["valid-key"], { forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false, logoUrl: "https://example.com/logo.png",
-      name: "X", tags: ["Sports"], url: "https://example.com" });
+    assert.deepEqual(result.channels["valid-key"], { dedicatedTuner: true, forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false,
+      logoUrl: "https://example.com/logo.png", name: "X", tags: ["Sports"], url: "https://example.com" });
   });
 
   test("rejects a logoUrl that is not an http or https URL", () => {
