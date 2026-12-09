@@ -162,6 +162,11 @@ describe("resolveLoginPage", () => {
     assert.equal(resolveLoginPage("https://www.fox.com/live/channels"), "https://www.fox.com");
   });
 
+  test("opens USA Network's login on the www live page, since the bare domain's certificate does not name it", () => {
+
+    assert.equal(resolveLoginPage("https://usanetwork.com/"), "https://www.usanetwork.com/live");
+  });
+
   test("answers the URL itself when its domain's row declares no login page, and when no row matches", () => {
 
     assert.equal(resolveLoginPage("https://www.nbc.com/live"), "https://www.nbc.com/live", "a row with no login page leaves the URL");
