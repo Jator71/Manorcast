@@ -51,6 +51,14 @@ To update: `docker compose pull && docker compose up -d` in the same folder. You
 To build the image yourself instead of pulling it: `docker build -t manorcast:local .` from a clone of this repository, and set `image: manorcast:local`
 in `docker-compose.yml`.
 
+## Versions
+
+ManorCast is numbered by generation, separately from PrismCast: **0.1** was the private fork of PrismCast 1.14, and **0.2** is this public fork, built on
+**PrismCast 2.0.1**. [Changelog.md](Changelog.md) lists what each ManorCast release changed and which PrismCast release it is built on.
+
+To publish a release: set `version` in `package.json`, add its entry at the top of `Changelog.md`, merge, then create a GitHub release with the tag
+`v<version>` (for example `v0.2.0`). CI then publishes `ghcr.io/jator71/manorcast:<version>` and `:latest`.
+
 ## What ManorCast changes
 
 | Area | PrismCast | ManorCast |
@@ -68,7 +76,7 @@ purpose: it keeps merges from PrismCast small.
 
 ## Roadmap
 
-ManorCast 2 is being built in steps. Done so far: the PrismCast 2.0.1 base, the changes above and the Docker image. Next:
+ManorCast 0.2 is being built in steps. Done so far: the PrismCast 2.0.1 base, the changes above and the Docker image. Next:
 
 1. **Dedicated screen per tuner.** Each tuner gets its own virtual display sized exactly to the capture, its own Chrome and its own audio sink, so a stream
    is never a background tab and doesn't share a compositor with other streams. The aim is steadier 60 fps with several channels playing.

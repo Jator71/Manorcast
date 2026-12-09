@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+ManorCast is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
+entries below the ManorCast ones are HJD's, for the PrismCast releases ManorCast is built on.
+
+## 0.2.0 (2026-12-09)
+  * First public ManorCast release, built on PrismCast 2.0.1.
+  * ManorCast name, logo, `manorcast` CLI and `~/.manorcast` data folder; the update check follows ManorCast's GitHub releases.
+  * New: `GET /playlist/mpegts`, the playlist with MPEG-TS stream URLs for Jellyfin, Dispatcharr, VLC and other IPTV clients.
+  * New: Docker image `ghcr.io/jator71/manorcast`, built from this repository and published on each release.
+
 ## 2.0.1 (2026-12-08)
   * Fix: Food Network, HGTV, TLC and the rest of that family of channels tune again from their own site. The family's site moved, and PrismCast now follows it to its new address, Discovery Networks...log in there once more with your TV provider, or turn on its Automatic TV Everywhere login switch on the Services tab and PrismCast links it through a service you're already logged in to.
   * Fix: screen capture works again on Linux, in Docker and on Windows, where 2.0.0 could fail to start any capture. On Linux, in Docker and on Windows N editions, Chrome can't encode the audio itself, so PrismCast now has FFmpeg encode it...the video is still encoded by Chrome. On other Windows editions, Chrome encodes audio at up to 192kbps, so PrismCast uses the closest rate Chrome accepts when Audio Bitrate is set higher. Nothing changes on macOS.
