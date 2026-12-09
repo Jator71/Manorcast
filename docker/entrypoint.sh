@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
 #
-# entrypoint.sh: Container startup script for PrismCast - launches Xvfb, x11vnc, noVNC, and PrismCast with shared signal handling and log forwarding.
+# entrypoint.sh: Container startup script for ManorCast - launches Xvfb, x11vnc, noVNC, and PrismCast with shared signal handling and log forwarding.
 
 set -e
 
@@ -29,17 +29,17 @@ if [ -z "$LIBVA_DRIVER_NAME" ] && [ -e /dev/dri/renderD128 ]; then
 fi
 
 # Resolve PrismCast directories from environment variables, falling back to the same defaults PrismCast uses internally.
-DATA_DIR="${PRISMCAST_DATA_DIR:-/root/.prismcast}"
+DATA_DIR="${PRISMCAST_DATA_DIR:-/root/.manorcast}"
 LOGFILE="${PRISMCAST_LOG_FILE:-${DATA_DIR}/prismcast.log}"
 
 export DISPLAY=:${DISPLAY_NUM}
 
-echo "Starting PrismCast with noVNC support..."
+echo "Starting ManorCast with noVNC support..."
 echo "  Display: ${DISPLAY}"
 echo "  Screen: ${SCREEN_WIDTH}x${SCREEN_HEIGHT}x${SCREEN_DEPTH}"
 echo "  VNC Port: ${VNC_PORT}"
 echo "  noVNC Port: ${NOVNC_PORT}"
-echo "  PrismCast Port: ${PORT:-5589}"
+echo "  ManorCast Port: ${PORT:-5589}"
 echo "  Data Directory: ${DATA_DIR}"
 if [ -e /dev/dri/renderD128 ]; then
   echo "  Intel GPU: /dev/dri/renderD128 present (LIBVA_DRIVER_NAME=${LIBVA_DRIVER_NAME:-not set})"
@@ -157,12 +157,12 @@ echo "noVNC started successfully."
 echo ""
 echo "=============================================="
 echo "  noVNC available at: http://localhost:${NOVNC_PORT}/vnc.html"
-echo "  PrismCast UI at:    http://localhost:${PORT:-5589}"
+echo "  ManorCast UI at:    http://localhost:${PORT:-5589}"
 echo "=============================================="
 echo ""
 
 # Start PrismCast in the background. PrismCast logs to a file by default.
-echo "Starting PrismCast..."
+echo "Starting ManorCast..."
 
 # Ensure the data directory exists before PrismCast starts writing to it.
 mkdir -p "$DATA_DIR"
@@ -173,7 +173,7 @@ if [ -n "$PRISMCAST_CHROME_DATA_DIR" ]; then
 fi
 
 # Launch PrismCast, forwarding any command-line arguments from docker run.
-prismcast "$@" &
+manorcast "$@" &
 PRISMCAST_PID=$!
 
 # Wait for PrismCast to create its log file (up to 10 seconds).

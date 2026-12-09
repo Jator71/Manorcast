@@ -124,7 +124,7 @@ export const DEFAULTS: Config = {
     deviceId: "",
     discoveryEnabled: true,
     enabled: true,
-    friendlyName: "PrismCast",
+    friendlyName: "ManorCast",
     port: 5004
   },
 

@@ -21,7 +21,7 @@ describe("handleInstall (literal context)", () => {
 
     assert.equal(code, 0);
     assert.equal(generator?.installs.length, 1, "generator.install was called exactly once");
-    assert.match(stdout.join("\n"), /Installing PrismCast service/);
+    assert.match(stdout.join("\n"), /Installing ManorCast service/);
     assert.match(stdout.join("\n"), /Service installed successfully/);
     assert.match(stdout.join("\n"), /service is now running and will start automatically at login/);
   });

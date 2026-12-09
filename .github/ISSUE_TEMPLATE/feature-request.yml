@@ -1,11 +1,11 @@
 name: Feature Request
-description: Suggest an idea for an enhancement to PrismCast. Please read the PrismCast documentation first to verify what you're looking for isn't already implemented.
+description: Suggest an idea for an enhancement to ManorCast. Please read the ManorCast documentation first to verify what you're looking for isn't already implemented.
 labels: enhancement
 body:
   - type: markdown
     attributes:
       value: |
-        ### Before opening a feature request, please ensure you have read the [documentation](https://github.com/hjdhjd/prismcast#readme) to see if the feature you're looking for doesn't already exist.
+        ### Before opening a feature request, please ensure you have read the [documentation](https://github.com/Jator71/Manorcast#readme) to see if the feature you're looking for doesn't already exist.
   - type: textarea
     id: feature-request
     attributes:

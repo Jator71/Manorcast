@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build output (we install from npm)
+# Build output (ManorCast builds inside the image)
 dist/
 
 # Git
@@ -20,13 +20,16 @@ Thumbs.db
 
 # Documentation
 *.md
+!LICENSE.md
 LICENSE
 
-# Development files
-tsconfig.json
+# Development files (tsconfig.json stays: the image build needs it)
 eslint.config.js
 .eslintrc*
 .prettierrc*
+
+# Local ManorCast settings
+.env
 
 # Test files
 __tests__/

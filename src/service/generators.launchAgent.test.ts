@@ -49,7 +49,7 @@ describe("createLaunchdGenerator (via getServiceGenerator on darwin)", () => {
     assert.equal(written.path, installPath);
     assert.match(written.content, /<\?xml version="1\.0" encoding="UTF-8"\?>/);
     assert.match(written.content, /<key>Label<\/key>/);
-    assert.match(written.content, /<string>com\.github\.hjdhjd\.prismcast<\/string>/, "Label value is the SERVICE_ID");
+    assert.match(written.content, /<string>com\.github\.jator71\.manorcast<\/string>/, "Label value is the SERVICE_ID");
     assert.match(written.content, /<string>\/usr\/local\/bin\/node<\/string>/, "node path embedded in plist");
     assert.match(written.content, /<key>RunAtLoad<\/key>\s*<true\/>/, "RunAtLoad set");
     assert.match(written.content, /<key>KeepAlive<\/key>\s*<true\/>/, "KeepAlive set");
@@ -126,7 +126,7 @@ describe("createLaunchdGenerator (via getServiceGenerator on darwin)", () => {
       execFile: execFileFromMap({
 
         "launchctl load -w /Users/test/Library/LaunchAgents/com.prismcast.plist": { stdout: "" },
-        "launchctl start com.github.hjdhjd.prismcast": { stdout: "" },
+        "launchctl start com.github.jator71.manorcast": { stdout: "" },
         "launchctl unload /Users/test/Library/LaunchAgents/com.prismcast.plist": { stdout: "" }
       }),
       platform: "darwin",
@@ -140,7 +140,7 @@ describe("createLaunchdGenerator (via getServiceGenerator on darwin)", () => {
     assert.deepEqual(sequence, [
       [ "launchctl", "unload", installPath ],
       [ "launchctl", "load", "-w", installPath ],
-      [ "launchctl", "start", "com.github.hjdhjd.prismcast" ]
+      [ "launchctl", "start", "com.github.jator71.manorcast" ]
     ]);
   });
 
@@ -161,7 +161,7 @@ describe("createLaunchdGenerator (via getServiceGenerator on darwin)", () => {
 
       execFile: execFileFromMap({
 
-        "launchctl list": { stdout: "PID\tStatus\tLabel\n12345\t0\tcom.github.hjdhjd.prismcast\nother-row\n" }
+        "launchctl list": { stdout: "PID\tStatus\tLabel\n12345\t0\tcom.github.jator71.manorcast\nother-row\n" }
       }),
       platform: "darwin"
     });
@@ -175,7 +175,7 @@ describe("createLaunchdGenerator (via getServiceGenerator on darwin)", () => {
 
       execFile: execFileFromMap({
 
-        "launchctl list": { stdout: "PID\tStatus\tLabel\n-\t0\tcom.github.hjdhjd.prismcast\n" }
+        "launchctl list": { stdout: "PID\tStatus\tLabel\n-\t0\tcom.github.jator71.manorcast\n" }
       }),
       platform: "darwin"
     });

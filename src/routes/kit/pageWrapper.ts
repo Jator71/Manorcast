@@ -97,7 +97,7 @@ export const MAIN_TAB_BAR: TabBarDescription = {
   clickAction: ACTIONS.switchMainTab,
   icons: TAB_ICONS,
   keydownAction: ACTIONS.moveMainTab,
-  name: "PrismCast",
+  name: "ManorCast",
   names: MAIN_TAB_GROUP,
   selected: null,
   tabPrefix: "main-tab-",

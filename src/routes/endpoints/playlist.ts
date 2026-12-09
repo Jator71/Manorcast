@@ -12,6 +12,7 @@ import { getAllServiceTags, getFirstSource, getServiceTagForChannel, getSourceLi
 import { readTextField, streamPath } from "../../utils/index.ts";
 import { CONFIG } from "../../config/settings/configuration.ts";
 import { PLAYLIST_FILTER } from "./playlist.shared.ts";
+import type { StreamPathKind } from "../../utils/index.ts";
 import { escapeM3uAttribute } from "../../utils/m3u.ts";
 import { getAllChannels } from "../../config/channels/userChannels.ts";
 import { getProfileForChannel } from "../../config/profiles/profiles.ts";
@@ -21,6 +22,9 @@ import { tagsMatch } from "../../config/channels/tags.ts";
 /* The playlist endpoint generates an M3U playlist in Channels DVR format. The playlist includes all available channels (both video player and static capture) with
  * their stream URLs dynamically constructed from the request host header so the playlist works regardless of how the server is accessed.
  */
+
+// The MPEG-TS playlist route ManorCast adds beside /playlist.
+export const MPEGTS_PLAYLIST_PATH = "/playlist/mpegts";
 
 // Include/Exclude Filter.
 
@@ -154,6 +158,10 @@ interface PlaylistOptions {
   // Whether every listed channel's stream URL carries fallback=off, under which a tune of the channel tries its first source alone.
   readonly fallbackOff?: boolean;
 
+  // The stream format each channel's URL points at: HLS (/hls/<key>/stream.m3u8, the default, for Channels DVR) or MPEG-TS (/stream/<key>, for IPTV clients such
+  // as Jellyfin, Dispatcharr and VLC). ManorCast addition.
+  readonly kind?: StreamPathKind;
+
   // The service filter, read against each channel's first source. In include mode only a channel whose first source matches a tag is listed, and in exclude mode
   // a channel whose first source matches any tag is left out.
   readonly serviceFilter?: IncludeExcludeFilter;
@@ -172,7 +180,7 @@ interface PlaylistOptions {
  * @param options - The request's filters, sort and fallback option, each optional.
  * @returns The M3U playlist content.
  */
-export function generatePlaylistContent(baseUrl: string, { direction, fallbackOff = false, serviceFilter, sort, tagFilter }: PlaylistOptions = {}): string {
+export function generatePlaylistContent(baseUrl: string, { direction, fallbackOff = false, kind = "hls", serviceFilter, sort, tagFilter }: PlaylistOptions = {}): string {
 
   const channels = getAllChannels();
   const lines = [ "#EXTM3U", "" ];
@@ -219,7 +227,7 @@ export function generatePlaylistContent(baseUrl: string, { direction, fallbackOf
     // We use the channel key as the channel-id and the guide title, falling back to the channel name and then to the channel key, for display. HLS URLs are used
     // for Channels DVR compatibility. With fallback off, each URL carries the option, so a tune of the channel tries its first source alone.
     const displayName = channel.guideTitle ?? channel.name ?? name;
-    const streamUrl = baseUrl + streamPath("hls", name) + (fallbackOff ? "?fallback=off" : "");
+    const streamUrl = baseUrl + streamPath(kind, name) + ((fallbackOff && (kind === "hls")) ? "?fallback=off" : "");
 
     // Build the EXTINF line with required channel-id attribute and tvg-name for the friendly display name. Include channel-number when the user has specified one,
     // tvc-guide-stationid for Gracenote guide data when a stationId is defined, tvg-shift for EPG time offset, tvg-logo for custom channel logos, and group-title
@@ -298,7 +306,10 @@ export function setupPlaylistEndpoint(app: Express): void {
 
   // GET /playlist - Returns the M3U playlist file. Supports optional query parameters: ?service= for filtering by streaming service, ?tag= for filtering by
   // organizational tags, ?sort= for sort field override, ?direction= for sort direction override, and ?fallback=off for tuning each channel's first source alone.
-  app.get("/playlist", (req: Request, res: Response): void => {
+  // ManorCast: /playlist/mpegts serves the same playlist, with the same query parameters, pointing each channel at its MPEG-TS stream.
+  app.get([ "/playlist", MPEGTS_PLAYLIST_PATH ], (req: Request, res: Response): void => {
+
+    const kind: StreamPathKind = (req.path === MPEGTS_PLAYLIST_PATH) ? "mpegts" : "hls";
 
     const baseUrl = resolveBaseUrl(req);
     const serviceParam = readTextField(req.query["service"]);
@@ -372,7 +383,7 @@ export function setupPlaylistEndpoint(app: Express): void {
       return;
     }
 
-    const playlist = generatePlaylistContent(baseUrl, { direction: directionParam, fallbackOff, serviceFilter, sort: sortParam, tagFilter });
+    const playlist = generatePlaylistContent(baseUrl, { direction: directionParam, fallbackOff, kind, serviceFilter, sort: sortParam, tagFilter });
 
     res.set("Content-Type", "audio/x-mpegurl");
     res.send(playlist);

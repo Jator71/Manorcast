@@ -18,7 +18,7 @@
  * Display name shown in client tuner pickers when probing PrismCast's HTTP discovery. Identifies the *manufacturer* of the emulated device, separate from
  * PrismCast's product identity used in CONFIG.hdhr.friendlyName (which the operator can customize).
  */
-export const HDHR_MANUFACTURER = "PrismCast";
+export const HDHR_MANUFACTURER = "ManorCast";
 
 /**
  * Hardware model string returned by the UDP control plane for /sys/hwmodel queries. Matches the real HDTC-2US value so clients that filter device lists by

@@ -48,7 +48,7 @@ export interface BootstrapEnvVar {
  */
 export const DATA_DIR_VARIABLE: BootstrapEnvVar = {
 
-  defaultLabel: "~/.prismcast",
+  defaultLabel: "~/.manorcast",
   description: "Data directory path, which must be an absolute path.",
   name: "PRISMCAST_DATA_DIR"
 };
@@ -81,7 +81,7 @@ export function resolveDataDir(env: Readonly<Record<string, string | undefined>>
     return envDataDir;
   }
 
-  return path.join(os.homedir(), ".prismcast");
+  return path.join(os.homedir(), ".manorcast");
 }
 
 /**

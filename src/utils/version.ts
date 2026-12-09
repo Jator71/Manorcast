@@ -12,8 +12,8 @@ import packageJson from "../../package.json" with { type: "json" };
 import { tellObserver } from "./observer.ts";
 import { timeoutSignal } from "./waits/delay.ts";
 
-// Package name for npm registry lookups.
-const NPM_PACKAGE_NAME = "prismcast";
+// ManorCast publishes its releases on GitHub rather than npm, so the update check reads the repository's latest release.
+const LATEST_RELEASE_URL = "https://api.github.com/repos/Jator71/Manorcast/releases/latest";
 
 /**
  * Gets the current package version from package.json. Resolved at module load via the JSON import attribute, so the value is structurally guaranteed and the
@@ -26,7 +26,7 @@ export function getPackageVersion(): string {
 }
 
 // GitHub raw URL for fetching changelog.
-const CHANGELOG_URL = "https://raw.githubusercontent.com/hjdhjd/prismcast/main/Changelog.md";
+const CHANGELOG_URL = "https://raw.githubusercontent.com/Jator71/Manorcast/main/Changelog.md";
 
 // How often to check for updates (2 hours in milliseconds).
 const UPDATE_CHECK_INTERVAL = 2 * 60 * 60 * 1000;
@@ -140,13 +140,13 @@ async function fetchWithTimeout(url: string, timeoutMs: number, failureLogTempla
 }
 
 /**
- * Fetches the latest version from the npm registry.
- * @returns The latest version string, or null if the fetch failed.
+ * Fetches the latest ManorCast release version from GitHub.
+ * @returns The latest version string, or null if the fetch failed or no release has been published.
  */
 export async function fetchLatestVersion(): Promise<Nullable<string>> {
 
-  // Cap the npm registry lookup at a five-second (5000 ms) hard timeout so a slow or unreachable registry cannot stall the update-check path.
-  const response = await fetchWithTimeout("https://registry.npmjs.org/" + NPM_PACKAGE_NAME, 5000, "Failed to fetch latest version from npm: %s.");
+  // Cap the GitHub lookup at a five-second (5000 ms) hard timeout so a slow or unreachable API cannot stall the update-check path.
+  const response = await fetchWithTimeout(LATEST_RELEASE_URL, 5000, "Failed to fetch the latest release from GitHub: %s.");
 
   if(!response) {
 
@@ -155,13 +155,13 @@ export async function fetchLatestVersion(): Promise<Nullable<string>> {
 
   try {
 
-    const data = await response.json() as { "dist-tags"?: { latest?: string } };
-    const latest = data["dist-tags"]?.latest;
+    const data = await response.json() as { tag_name?: string };
+    const latest = data.tag_name;
 
     return latest ? normalizeVersion(latest) : null;
   } catch(error) {
 
-    LOG.debug("config:general", "Failed to parse latest version response from npm: %s.", formatError(error));
+    LOG.debug("config:general", "Failed to parse the latest release response from GitHub: %s.", formatError(error));
 
     return null;
   }

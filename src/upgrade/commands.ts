@@ -53,13 +53,13 @@ export interface UpgradeContext {
   readonly stdout: (line: string) => void;
 }
 
-/* The upgrade subcommand handles `prismcast upgrade [--check] [--force] [-h|--help]`. Detection picks the install method, the registry lookup checks for a
+/* The upgrade subcommand handles `manorcast upgrade [--check] [--force] [-h|--help]`. Detection picks the install method, the registry lookup checks for a
  * newer version, and the runner executes the per-method upgrade command (or prints manual instructions for non-upgradeable methods).
  */
 
 function printUpgradeUsage(ctx: UpgradeContext): void {
 
-  ctx.stdout("Usage: prismcast upgrade [options]");
+  ctx.stdout("Usage: manorcast upgrade [options]");
   ctx.stdout("");
   ctx.stdout("Upgrade PrismCast to the latest version.");
   ctx.stdout("");
@@ -129,13 +129,13 @@ function handleCheck(ctx: UpgradeContext, info: InstallInfo, currentVersion: str
 
   if(!latestVersion) {
 
-    ctx.stdout("Run 'prismcast upgrade --force' to upgrade without a version check.");
+    ctx.stdout("Run 'manorcast upgrade --force' to upgrade without a version check.");
   } else if(!isVersionLessThan(currentVersion, latestVersion)) {
 
-    ctx.stdout("PrismCast v" + currentVersion + " is already the latest version.");
+    ctx.stdout("ManorCast v" + currentVersion + " is already the latest version.");
   } else {
 
-    ctx.stdout("Run 'prismcast upgrade' to upgrade.");
+    ctx.stdout("Run 'manorcast upgrade' to upgrade.");
   }
 
   return 0;
@@ -184,7 +184,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   // because we should not blindly run npm install when we cannot see whether it would do anything.
   if(!force && latestVersion && !isVersionLessThan(currentVersion, latestVersion)) {
 
-    ctx.stdout("PrismCast v" + currentVersion + " is already the latest version.");
+    ctx.stdout("ManorCast v" + currentVersion + " is already the latest version.");
     ctx.stdout("Use --force to upgrade anyway.");
 
     return 0;
@@ -215,7 +215,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
     // log path is surfaced so the user has somewhere to look while the upgrade runs.
     //
     // The restart message is deliberately phrased as a conditional rather than an unconditional promise. The helper only restarts the scheduled task when one
-    // is registered; a user who invokes `prismcast upgrade` against a non-service install will need to restart PrismCast manually after the helper finishes.
+    // is registered; a user who invokes `manorcast upgrade` against a non-service install will need to restart PrismCast manually after the helper finishes.
     // The strategy's process listing finds a running service, and a registered task that is not running reads the same as no task, so this process cannot know
     // which branch will apply. The two-clause message keeps both audiences correctly informed.
     ctx.stdout("Upgrade is running in the background.");

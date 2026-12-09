@@ -146,7 +146,7 @@ function generateHeaderStatusHtml(view: LoginAlertView, facts: OverviewFacts): M
  */
 function generateFooterHtml(version: string): Markup {
 
-  return html("<footer class=\"page-footer\">", escapeHtml("PrismCast v" + version), " &middot; ",
+  return html("<footer class=\"page-footer\">", escapeHtml("ManorCast v" + version), " &middot; ",
     "<a href=\"https://github.com/hjdhjd/prismcast\" target=\"_blank\" rel=\"noopener\">GitHub</a> &middot; ",
     "<a href=\"https://github.com/hjdhjd\" target=\"_blank\" rel=\"noopener\">More by HJD</a></footer>");
 }
@@ -267,7 +267,7 @@ export function setupRootEndpoint(app: Express): void {
      */
     const header = joinMarkup([
       "<header class=\"header\">",
-      "<div class=\"brand\"><img src=\"/logo.svg\" alt=\"PrismCast\" class=\"logo\"><span class=\"brand-name\">PrismCast</span></div>",
+      "<div class=\"brand\"><img src=\"/logo.svg\" alt=\"ManorCast\" class=\"logo\"><span class=\"brand-name\">ManorCast</span></div>",
       tabBar,
       generateHeaderStatusHtml(loginAlert, facts),
       "</header>"
@@ -347,7 +347,7 @@ export function setupRootEndpoint(app: Express): void {
 
     // Build and send the complete page. The page revalidates on every load, so a browser never holds a copy naming page module addresses the server has stopped
     // serving.
-    const markup = generatePageWrapper("PrismCast", stylesheetAddress("landing"), bodyContent, headTags);
+    const markup = generatePageWrapper("ManorCast", stylesheetAddress("landing"), bodyContent, headTags);
 
     res.setHeader("Cache-Control", "no-cache");
     res.send(markup);

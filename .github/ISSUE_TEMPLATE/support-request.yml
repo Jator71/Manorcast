@@ -1,16 +1,16 @@
 name: Support Request
-description: Report a bug or request help. Please read the PrismCast documentation before creating a support request.
+description: Report a bug or request help. Please read the ManorCast documentation before creating a support request.
 body:
   - type: markdown
     attributes:
       value: |
-        ### Before opening a support request, please ensure you have read the [documentation](https://github.com/hjdhjd/prismcast#readme). ***Questions and topics already addressed in the documentation, or in prior issue reports, will be closed without a response.***
+        ### Before opening a support request, please ensure you have read the [documentation](https://github.com/Jator71/Manorcast#readme). ***Questions and topics already addressed in the documentation, or in prior issue reports, will be closed without a response.***
 
   - type: input
     id: prismcast-version
     attributes:
-      label: PrismCast Version
-      description: Which version of PrismCast are you running? (Run `prismcast --version` to check)
+      label: ManorCast Version
+      description: Which version of ManorCast are you running? (Run `manorcast --version` to check)
       placeholder: e.g. v1.0.0
     validations:
       required: true
@@ -19,7 +19,7 @@ body:
     id: platform-os
     attributes:
       label: Platform and OS
-      description: What hardware and operating system are you running PrismCast on?
+      description: What hardware and operating system are you running ManorCast on?
       placeholder: e.g. macOS Sequoia 15.2, Ubuntu 24.04, Windows 11
     validations:
       required: true
@@ -62,8 +62,8 @@ body:
   - type: textarea
     id: config
     attributes:
-      label: PrismCast Configuration
-      description: Please copy and paste your PrismCast configuration from `~/.prismcast/config.json`. Ensure that you redact any sensitive information. This will be automatically formatted into code, so no need for backticks.
+      label: ManorCast Configuration
+      description: Please copy and paste your ManorCast configuration from `~/.manorcast/config.json`. Ensure that you redact any sensitive information. This will be automatically formatted into code, so no need for backticks.
       placeholder: Paste your config.json contents here. If you haven't customized any settings, you can write "Default configuration" instead.
       render: json
     validations:
@@ -72,8 +72,8 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: PrismCast Log Output
-      description: Please copy and paste relevant log output from PrismCast. Include startup logs and any error messages. You can view logs in the web UI at `http://localhost:5589/#logs` or in `~/.prismcast/prismcast.log`. This will be automatically formatted into code, so no need for backticks.
+      label: ManorCast Log Output
+      description: Please copy and paste relevant log output from ManorCast. Include startup logs and any error messages. You can view logs in the web UI at `http://localhost:5589/#logs` or in `~/.manorcast/prismcast.log`. This will be automatically formatted into code, so no need for backticks.
       placeholder: Paste relevant log entries here. Include the full startup sequence if possible.
       render: shell
     validations:

@@ -363,7 +363,7 @@ function listAttentionRows({ facts, system }: OverviewView): Markup[] {
       className: "overview-attention-update",
       mark: renderGlyph(html("&#8593;"), "accent"),
       sub: escapeHtml("You are running v" + facts.version + "."),
-      title: "PrismCast v" + facts.update + " is available"
+      title: "ManorCast v" + facts.update + " is available"
     }));
   }
 

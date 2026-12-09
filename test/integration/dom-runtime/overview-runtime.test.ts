@@ -66,7 +66,7 @@ describe("the Overview's live cards", () => {
 
     assert.match(rows, /1 saved setting takes effect after a restart/, "the restart-waiting setting has its row");
     assert.match(rows, /Port\./, "naming the setting by its label");
-    assert.match(rows, /PrismCast v1\.1\.0 is available/, "the update has its row");
+    assert.match(rows, /ManorCast v1\.1\.0 is available/, "the update has its row");
     assert.equal(ctx.evaluate("document.querySelectorAll('#login-alert-lines .login-alert-row').length"), 1, "the login has its line");
     assert.match(String(ctx.evaluate("document.getElementById('overview-status').textContent")), /3 things need your attention/, "the status line counts all three");
   });

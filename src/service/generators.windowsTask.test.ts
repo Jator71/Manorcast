@@ -207,7 +207,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
     const registerCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
     assert.deepEqual(registerCall.args, [ ...POWERSHELL_PREFIX,
-      "& { " + REGISTER_SCRIPT_LINES.join("\n") + " } 'PrismCast' 'C:\\ProgramData\\PrismCast\\prismcast-service.ps1' '' ''" ],
+      "& { " + REGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' 'C:\\ProgramData\\PrismCast\\prismcast-service.ps1' '' ''" ],
     "the register call is the register script's lines and its literals, exactly");
   });
 
@@ -225,7 +225,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     assert.ok((launcherRead !== -1) && (launcherWrite !== -1), "the install read the launcher and wrote it");
     assert.ok(launcherRead < launcherWrite, "the installed launcher was read before the new one was written");
-    assert.ok(String(registerCall.args.at(-1)).endsWith(" } 'PrismCast' '" + LAUNCHER_PATH + "' '5200' '5100'"),
+    assert.ok(String(registerCall.args.at(-1)).endsWith(" } 'ManorCast' '" + LAUNCHER_PATH + "' '5200' '5100'"),
       "the register call carries the server's and the launcher's PIDs after the launcher path");
   });
 
@@ -239,7 +239,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
     const psCalls = calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe"));
 
     assert.equal(psCalls.length, 1, "the stop is one PowerShell run");
-    assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'PrismCast' '5200' '5100'" ],
+    assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'ManorCast' '5200' '5100'" ],
       "the stop call is the stop script's lines and its literals, exactly");
   });
 
@@ -251,7 +251,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     const stopCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
-    assert.deepEqual(stopCall.args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'PrismCast' '' ''" ],
+    assert.deepEqual(stopCall.args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'ManorCast' '' ''" ],
       "the stop call is the stop script's lines with empty PIDs, exactly");
   });
 
@@ -267,7 +267,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     assert.equal(psCalls.length, 1, "the uninstall is one PowerShell run");
     assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args,
-      [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'PrismCast' '5200' '5100'" ],
+      [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' '5200' '5100'" ],
       "the unregister call is the unregister script's lines and its literals, exactly");
   });
 
@@ -279,7 +279,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     const unregisterCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
-    assert.deepEqual(unregisterCall.args, [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'PrismCast' '' ''" ],
+    assert.deepEqual(unregisterCall.args, [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' '' ''" ],
       "the unregister call is the unregister script's lines with empty PIDs, exactly");
   });
 

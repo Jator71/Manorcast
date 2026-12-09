@@ -155,7 +155,7 @@ function parseArgs(): ParsedArgs {
     if((arg === "-v") || (arg === "--version")) {
 
       // eslint-disable-next-line no-console
-      console.log("PrismCast v" + getPackageVersion());
+      console.log("ManorCast v" + getPackageVersion());
 
       process.exit(0);
     }

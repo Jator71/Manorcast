@@ -230,8 +230,8 @@ describe("buildServiceDefinition", () => {
     process.env["PRISMCAST_DATA_DIR"] = "/shell/data";
 
     assert.equal(buildServiceDefinition({ PRISMCAST_DATA_DIR: "/saved/data" }).logsDir, "/saved/data");
-    assert.equal(buildServiceDefinition({}).logsDir, path.join(os.homedir(), ".prismcast"), "an environment naming no data directory takes the default");
-    assert.equal(buildServiceDefinition({ PRISMCAST_DATA_DIR: "" }).logsDir, path.join(os.homedir(), ".prismcast"), "an empty value reads as unset, as at startup");
+    assert.equal(buildServiceDefinition({}).logsDir, path.join(os.homedir(), ".manorcast"), "an environment naming no data directory takes the default");
+    assert.equal(buildServiceDefinition({ PRISMCAST_DATA_DIR: "" }).logsDir, path.join(os.homedir(), ".manorcast"), "an empty value reads as unset, as at startup");
   });
 
   test("collects the shell's environment and its data directory when given none", () => {

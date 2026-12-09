@@ -94,12 +94,12 @@ describe("initializeDataDir", () => {
     });
   });
 
-  test("falls back to ~/.prismcast when neither CLI nor env var is set", () => {
+  test("falls back to ~/.manorcast when neither CLI nor env var is set", () => {
 
     initializeDataDir();
 
     // Locking the suffix is enough; the home dir varies per platform/CI and we don't want to hardcode it.
-    assert.match(getDataDir(), /\.prismcast$/, "default path ends with .prismcast");
+    assert.match(getDataDir(), /\.manorcast$/, "default path ends with .manorcast");
   });
 
   test("CLI flag of empty string falls through to env var (truthy check)", async () => {
