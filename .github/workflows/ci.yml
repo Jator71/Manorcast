@@ -50,6 +50,24 @@ jobs:
       - name: Unit tests.
         run: npm test
 
+  # Build the Docker image on every pull request without pushing it, so a broken Dockerfile shows up before a release.
+  docker-build:
+    name: "Build Docker image"
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout the repository.
+        uses: actions/checkout@v6
+
+      - name: Build the Docker image.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+
   # Build and publish the Docker image to GitHub Container Registry on a published release, or on a manual run.
   publish-docker:
     name: "Publish Docker image"
