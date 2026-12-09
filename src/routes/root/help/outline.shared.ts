@@ -25,7 +25,7 @@ export const HELP_SECTIONS = [
       { pieces: [ "turn-channels-on-or-off", "add-your-own-channel", "give-a-channel-sources", "replace-a-predefined-channel", "number-channels", "tag-playlists" ],
         title: "Channels" },
       { pieces: [ "rank-services", "log-in-to-a-service", "turn-on-automatic-login", "tv-everywhere-login", "rank-sources" ], title: "Services and logins" },
-      { pieces: [ "build-a-profile", "find-a-channel-selector", "share-service-packs" ], title: "Sites PrismCast does not know" },
+      { pieces: [ "build-a-profile", "find-a-channel-selector", "share-service-packs" ], title: "Sites ManorCast does not know" },
       { pieces: [ "choose-a-quality-preset", "update-prismcast", "back-up-or-move", "read-the-logs" ], title: "Quality and upkeep" }
     ],
     id: "guides",

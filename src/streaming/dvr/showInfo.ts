@@ -598,7 +598,7 @@ export async function getDeviceMappings(host: string, port: number, now: number)
       continue;
     }
 
-    LOG.debug("streaming:showinfo", "Matched M3U device %s as PrismCast source (%d channels, %d%% overlap).",
+    LOG.debug("streaming:showinfo", "Matched M3U device %s as ManorCast source (%d channels, %d%% overlap).",
       device.DeviceID, device.Channels.length, Math.round(overlap.overlapRatio * 100));
 
     // Build guide number -> channel ID map for this device and extract logo URLs. Logo URLs are cached by station ID (resolved from the channel key via

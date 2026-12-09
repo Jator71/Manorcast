@@ -248,14 +248,14 @@ describe("validateProfile", () => {
     // A profile with no extends reports that rule alone, so the unknown flag beside it draws no item of its own.
     const errors = validateProfile("test", { bogusFlag: true } as unknown as SiteProfile);
 
-    assert.deepEqual(errors, ["Profile 'test': A custom profile must extend one of PrismCast's builtin profiles."]);
+    assert.deepEqual(errors, ["Profile 'test': A custom profile must extend one of ManorCast's builtin profiles."]);
   });
 
   test("rejects extends pointing to a non-existent builtin profile", () => {
 
     const errors = validateProfile("test", { extends: "not-a-real-profile" });
 
-    assert.deepEqual(errors, ["Profile 'test': A custom profile must extend one of PrismCast's builtin profiles."]);
+    assert.deepEqual(errors, ["Profile 'test': A custom profile must extend one of ManorCast's builtin profiles."]);
   });
 
   test("accepts valid profile extending a general builtin", () => {
@@ -346,8 +346,8 @@ describe("validateProfile", () => {
     const errors = validateProfile("test", profile);
 
     assert.deepEqual(errors, [
-      "Profile 'test', flag 'bogusFlag': A flag must be one of the site profile flags PrismCast supports.",
-      "Profile 'test', flag 'otherFlag': A flag must be one of the site profile flags PrismCast supports."
+      "Profile 'test', flag 'bogusFlag': A flag must be one of the site profile flags ManorCast supports.",
+      "Profile 'test', flag 'otherFlag': A flag must be one of the site profile flags ManorCast supports."
     ]);
   });
 
@@ -368,14 +368,14 @@ describe("validateProfile", () => {
     assert.equal(errors.length, 0);
   });
 
-  test("refuses each retired fullscreen flag as a flag PrismCast does not support", () => {
+  test("refuses each retired fullscreen flag as a flag ManorCast does not support", () => {
 
     // The retired flags are dropped wherever a stored, imported or posted profile enters, so the refusal is what any path that skipped the drop would meet.
     const profile = { extends: "standard", fullscreenKey: "f", useRequestFullscreen: true } as unknown as SiteProfile;
 
     assert.deepEqual(validateProfile("test", profile), [
-      "Profile 'test', flag 'fullscreenKey': A flag must be one of the site profile flags PrismCast supports.",
-      "Profile 'test', flag 'useRequestFullscreen': A flag must be one of the site profile flags PrismCast supports."
+      "Profile 'test', flag 'fullscreenKey': A flag must be one of the site profile flags ManorCast supports.",
+      "Profile 'test', flag 'useRequestFullscreen': A flag must be one of the site profile flags ManorCast supports."
     ]);
   });
 
@@ -427,7 +427,7 @@ describe("validateDomain", () => {
     // The refusal names the service PrismCast maps the domain to, because the clash is with PrismCast's own entry rather than anything the user sent.
     const errors = validateDomain("hulu.com", {}, noKnownProfiles);
 
-    assert.deepEqual(errors, ["Domain 'hulu.com': PrismCast already maps this domain to Hulu, so a custom profile reaches it through each channel's profile field."]);
+    assert.deepEqual(errors, ["Domain 'hulu.com': ManorCast already maps this domain to Hulu, so a custom profile reaches it through each channel's profile field."]);
   });
 
   test("rejects a builtin full-hostname key, which is as exact a collision as a builtin root", () => {
@@ -436,7 +436,7 @@ describe("validateDomain", () => {
     // refusal applies - the rule is about exact keys, not about how many labels a hostname has.
     const errors = validateDomain("tv.youtube.com", {}, noKnownProfiles);
 
-    assert.deepEqual(errors, ["Domain 'tv.youtube.com': PrismCast already maps this domain to YouTube TV, so a custom profile reaches it through each channel's " +
+    assert.deepEqual(errors, ["Domain 'tv.youtube.com': ManorCast already maps this domain to YouTube TV, so a custom profile reaches it through each channel's " +
       "profile field."], "an exact builtin full-hostname key is refused");
   });
 
@@ -651,7 +651,7 @@ describe("validateImportedProfiles", () => {
     assert.equal(result.valid, false, "any error makes the batch invalid");
     assert.ok(result.profiles["good"], "valid entries are still included so partial imports are possible");
     assert.equal(result.profiles["bad"], undefined, "invalid entry is excluded");
-    assert.deepEqual(result.errors, ["Profile 'bad': A custom profile must extend one of PrismCast's builtin profiles."]);
+    assert.deepEqual(result.errors, ["Profile 'bad': A custom profile must extend one of ManorCast's builtin profiles."]);
   });
 
   test("an imported profile whose key a builtin profile already uses is refused naming the profile once", () => {
@@ -780,7 +780,7 @@ describe("validateImportedProfiles field-type guards", () => {
     assert.ok(result.profiles["goodOne"], "first valid sibling collected");
     assert.ok(result.profiles["goodTwo"], "second valid sibling collected past the bad entry");
     assert.equal(result.profiles["bad"], undefined, "the failing profile is skipped, not collected");
-    assert.deepEqual(result.errors, ["Profile 'bad': A custom profile must extend one of PrismCast's builtin profiles."],
+    assert.deepEqual(result.errors, ["Profile 'bad': A custom profile must extend one of ManorCast's builtin profiles."],
       "the skipped profile's validateProfile error is reported");
   });
 });
@@ -814,7 +814,7 @@ describe("readProfiles (temporary data directory)", () => {
     assert.deepEqual(Object.keys(result.profiles), ["kept"], "every other profile is kept");
     assert.equal(Object.getPrototypeOf(result.profiles), Object.prototype, "the map keeps Object.prototype");
     assert.equal(warn.mock.callCount(), 1, "the loader warns once");
-    assert.equal(warn.mock.calls[0]?.arguments[0], "PrismCast skips the %s named __proto__ in the profiles file, because that name cannot be a %s key.");
+    assert.equal(warn.mock.calls[0]?.arguments[0], "ManorCast skips the %s named __proto__ in the profiles file, because that name cannot be a %s key.");
     assert.deepEqual(warn.mock.calls[0].arguments.slice(1), [ "profile", "profile" ], "the warning names the profile store's entries");
   });
 

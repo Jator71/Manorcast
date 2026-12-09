@@ -125,7 +125,7 @@ describe("pageStaleness: in-flight mark convergence", () => {
   });
 });
 
-describe("pageStaleness: pages PrismCast did not create", () => {
+describe("pageStaleness: pages ManorCast did not create", () => {
 
   test("unmanaged pages are never tracked or closed, and count only toward the budget", () => {
 

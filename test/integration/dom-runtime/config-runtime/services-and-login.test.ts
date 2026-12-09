@@ -377,7 +377,7 @@ describe("services/saveQueue: the service list's saves through the Services tab"
       await ctx.flushAsync();
 
       assert.deepEqual(settled(ctx).toasts.filter((toast) => toast.type === "warning"),
-        [{ text: "Warned Service is not on your list, so PrismCast does not use it for this channel until you add it.", type: "warning" }]);
+        [{ text: "Warned Service is not on your list, so ManorCast does not use it for this channel until you add it.", type: "warning" }]);
       assert.equal(ctx.evaluate(WARNING_ACTION + ".textContent"), "Add Warned Service", "the warning offers to add the service");
 
       ctx.evaluate(WARNING_ACTION + ".click();");
@@ -406,7 +406,7 @@ describe("services/saveQueue: the service list's saves through the Services tab"
 
     assert.equal(ctx.evaluate("document.getElementById('edit-channel-form-abc') !== null"), false, "the save closes the editor");
     assert.deepEqual(settled(ctx).toasts.filter((toast) => toast.type === "warning"),
-      [{ text: "Warned Service is not on your list, so PrismCast does not use it for this channel until you add it.", type: "warning" }]);
+      [{ text: "Warned Service is not on your list, so ManorCast does not use it for this channel until you add it.", type: "warning" }]);
     assert.equal(ctx.evaluate(WARNING_ACTION + ".textContent"), "Add Warned Service", "the warning offers to add the service");
   });
 
@@ -875,7 +875,7 @@ describe("channels/browse: Browse Channels and the service warning", () => {
 
     assert.deepEqual(calls.map((call) => call.url), ["/config/channels/modify"], "precondition: the apply sends its channels");
     assert.deepEqual(settled(ctx).toasts.filter((toast) => toast.type === "warning"),
-      [{ text: "Warned Service is not on your list, so PrismCast does not use it for this channel until you add it.", type: "warning" }],
+      [{ text: "Warned Service is not on your list, so ManorCast does not use it for this channel until you add it.", type: "warning" }],
       "the page should show the warning for the service the answer names");
     assert.equal(ctx.evaluate(WARNING_ACTION + ".textContent"), "Add Warned Service", "the warning should offer to add the service");
   });

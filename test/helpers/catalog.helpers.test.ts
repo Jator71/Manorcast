@@ -85,6 +85,6 @@ describe("checkPageTestCatalogRows", () => {
 
     const html = [ ...PAGE_TEST_CHANNEL_KEYS, "extra" ].map(displayRow).join("");
 
-    assert.throws(() => checkPageTestCatalogRows(html), /imports every PrismCast module dynamically after usePageTestCatalog\(\)/);
+    assert.throws(() => checkPageTestCatalogRows(html), /imports every ManorCast module dynamically after usePageTestCatalog\(\)/);
   });
 });

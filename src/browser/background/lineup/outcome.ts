@@ -72,7 +72,7 @@ export function warnOfUnreadMarkers(signIn: SignIn, url: string, { last, reading
 
   const { name } = signIn;
 
-  LOG.warn("PrismCast found none of %s's sign-in markers and no sign-in control on %s, so %s may have changed the markers that show whether it is signed in.",
+  LOG.warn("ManorCast found none of %s's sign-in markers and no sign-in control on %s, so %s may have changed the markers that show whether it is signed in.",
     name, last.host + last.path, name);
 }
 
@@ -138,7 +138,7 @@ export async function recordDiscoveryOutcome(provider: ProviderModule, walk: Gui
 
       case "consentOverlay": {
 
-        LOG.warn("%s returned no channels while a consent overlay was present on the page. Open the channel in PrismCast's Chrome from the channel table's " +
+        LOG.warn("%s returned no channels while a consent overlay was present on the page. Open the channel in ManorCast's Chrome from the channel table's " +
           "login icon to dismiss it.", provider.label);
 
         return "unconfirmed";
@@ -267,7 +267,7 @@ async function answerByGuidePage(provider: ProviderModule, page: Page, deps: Pre
 
       if(getSignInState(subject) === null) {
 
-        LOG.debug("precache", "%s's guide read found it signed out, which marks nothing while PrismCast holds no login state for it.", name);
+        LOG.debug("precache", "%s's guide read found it signed out, which marks nothing while ManorCast holds no login state for it.", name);
 
         break;
       }

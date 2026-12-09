@@ -423,7 +423,7 @@ describe("setupStream - capture-infrastructure classification across each establ
     const lapse = error.cause as Error;
 
     assert.equal(error.statusCode, 503, "the give-up backs the client off");
-    assert.ok(lapse instanceof TimeLimitError, "through the navigate lapse, a time limit of PrismCast's own");
+    assert.ok(lapse instanceof TimeLimitError, "through the navigate lapse, a time limit of ManorCast's own");
     assert.equal(lapse.message, formatError(lapse.cause) + ".", "stating the page wait's give-up alone, which names the limit its wait held");
     assert.ok(isPageWaitError(lapse.cause) && (lapse.cause.kind === "stalled"), "carrying the page wait's give-up as its cause");
     assert.deepEqual(handedOff, [lapse], "the lapse was handed to the capture verdict once");

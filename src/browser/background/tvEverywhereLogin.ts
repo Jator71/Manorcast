@@ -792,7 +792,7 @@ export function retryTvEverywhereLogins(deps: TvEverywhereLoginDeps = defaultTvE
     lifted = true;
 
     LOG.debug("browser:tvEverywhereLogin", "Retrying the TV Everywhere login of %s in %ds: %s.", subjectName(subject), ARM_DELAY_MS / 1000,
-      (retry === "version") ? "its end was written by another version of PrismCast" :
+      (retry === "version") ? "its end was written by another version of ManorCast" :
         (ahead ? "its end was stamped ahead of the clock" : "the " + formatDuration(waitMs) + " wait after its end ran out"));
   }
 
@@ -835,7 +835,7 @@ function writeStop({ at, evidence, name, stop, subject }: { readonly at: number;
 
   endTvEverywhereLogin(subject, stop, at);
 
-  LOG.warn("PrismCast couldn't finish linking %s to your TV provider automatically (%s). Log in to %s from the alert at the top of PrismCast's web page.", name,
+  LOG.warn("ManorCast couldn't finish linking %s to your TV provider automatically (%s). Log in to %s from the alert at the top of ManorCast's web page.", name,
     evidence, name);
 
   tellStopObserver();
@@ -982,7 +982,7 @@ async function runTvEverywhereLogin(subject: SignInSubject, deps: TvEverywhereLo
    */
   if(deps.isGracefulShutdown()) {
 
-    drop("PrismCast is shutting down");
+    drop("ManorCast is shutting down");
 
     return;
   }
@@ -1005,7 +1005,7 @@ async function runTvEverywhereLogin(subject: SignInSubject, deps: TvEverywhereLo
 
   if(target === null) {
 
-    drop((subject.kind === "site") ? "no channel lists it as a channel website" : "PrismCast does not count it as in use");
+    drop((subject.kind === "site") ? "no channel lists it as a channel website" : "ManorCast does not count it as in use");
 
     return;
   }

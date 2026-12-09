@@ -100,7 +100,7 @@ describe("setupServicesEndpoint - GET /services/:slug/channels (unknown slug)", 
     const res = await fetch(urlFor(serviceChannelsPath("madeUpSlug")));
     const body = await res.json() as { error: string };
 
-    assert.equal(body.error, "The service must be one PrismCast can discover channels from.");
+    assert.equal(body.error, "The service must be one ManorCast can discover channels from.");
   });
 
   test("emits Content-Type application/json for the 404 response", async () => {
@@ -409,7 +409,7 @@ describe("setupServicesEndpoint - GET /services/:slug/channels (a refresh whose 
   }
 
   // The sentence a read the shutdown declined carries, as formatError renders it in a log line.
-  const SHUTDOWN_FAILURE = "PrismCast is shutting down, so the channel list for Stub Refresh was not read";
+  const SHUTDOWN_FAILURE = "ManorCast is shutting down, so the channel list for Stub Refresh was not read";
 
   test("a refresh during a graceful shutdown opens no page and answers the held lineup, marked incomplete, logging at debug", async (t) => {
 

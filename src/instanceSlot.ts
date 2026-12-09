@@ -33,7 +33,7 @@ export function claimInstanceSlot(): void {
   const conflict = result.conflict;
 
   // eslint-disable-next-line no-console
-  console.error("Error: another PrismCast instance is already running (PID " + String(conflict.pid) + ", version " + conflict.version + ", started " +
+  console.error("Error: another ManorCast instance is already running (PID " + String(conflict.pid) + ", version " + conflict.version + ", started " +
     conflict.startedAt + "). Stop it before starting a new one.");
 
   process.exit(1);

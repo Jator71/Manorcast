@@ -312,7 +312,7 @@ describe("handleStartupFailure", () => {
 
     handleStartupFailure(new Error("The boot failed."), { exit, isGracefulShutdown: () => false });
 
-    assert.deepEqual(error.mock.calls.map((call) => call.arguments), [[ "PrismCast could not start: %s.", "The boot failed" ]],
+    assert.deepEqual(error.mock.calls.map((call) => call.arguments), [[ "ManorCast could not start: %s.", "The boot failed" ]],
       "the fatal error was logged at error level with the error in the sentence");
     assert.deepEqual(exit.mock.calls.map((call) => call.arguments), [[1]], "the process exited once with a failure code");
   });

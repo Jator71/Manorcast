@@ -107,7 +107,7 @@ describe("the prompt's render", () => {
       const html = generateUpgradePromptModal();
 
       for(const words of [ "Set Your Service Order",
-        "A channel is often on several services. Rank the ones you have, and PrismCast tunes each channel from the first one that works, moving down the list when a " +
+        "A channel is often on several services. Rank the ones you have, and ManorCast tunes each channel from the first one that works, moving down the list when a " +
         "source fails.",
         "Any service choices you had set for individual channels were reset so you can set this up with the new order in view.",
         "These are the services you had selected, with Channel Website first and the rest alphabetical.",
@@ -248,12 +248,12 @@ describe("the prompt's answers", () => {
 
     await withPrompt(LIST, async (ctx) => {
 
-      routeFetch(ctx, { "/config/service-order": { body: { error: "Each service on the list must be one PrismCast offers.", success: false }, ok: false } });
+      routeFetch(ctx, { "/config/service-order": { body: { error: "Each service on the list must be one ManorCast offers.", success: false }, ok: false } });
       ctx.evaluate("document.querySelector('" + SAVE + "').click();");
       await ctx.flushAsync();
 
       assert.equal(dialogOpen(ctx, PROMPT), true, "the prompt stays");
-      assert.equal(promptError(ctx), "Each service on the list must be one PrismCast offers.");
+      assert.equal(promptError(ctx), "Each service on the list must be one ManorCast offers.");
       assert.deepEqual(settled(ctx).toasts, [], "the reason shows where the user answers");
 
       routeFetch(ctx, { "/config/service-order": { body: { services: LIST, success: true } } });
@@ -272,7 +272,7 @@ describe("the prompt's answers", () => {
         // What has been spoken on the prompt's error line, in order.
         const spoken = (): { priority: string; words: string }[] => readAnnouncements(ctx, { key: "id", selector: ".wizard-error" })
           .filter(({ on }) => on === (PROMPT + "-error")).map(({ priority, words }) => ({ priority, words }));
-        const refusal = { priority: "high", words: "Each service on the list must be one PrismCast offers." };
+        const refusal = { priority: "high", words: "Each service on the list must be one ManorCast offers." };
 
         routeFetch(ctx, { "/config/service-order": { body: { error: refusal.words, success: false }, ok: false } });
         ctx.evaluate("document.querySelector('" + SAVE + "').click();");

@@ -178,7 +178,7 @@ describe("buildLaunchOptions", () => {
     assert.equal(options.waitForInitialPage, false, "waitForInitialPage: false");
   });
 
-  test("turns off the launcher's own SIGHUP, SIGINT, and SIGTERM listeners so PrismCast owns process signals", () => {
+  test("turns off the launcher's own SIGHUP, SIGINT, and SIGTERM listeners so ManorCast owns process signals", () => {
 
     /* All three are asserted because a launch that carried only two would still let the launcher end Chrome's process group with SIGKILL on the third signal,
      * preempting the graceful path PrismCast runs for each of them. Asserting false rather than the keys' absence is the point: the launcher defaults every one of

@@ -48,7 +48,7 @@ export const HDHR_FIRMWARE_NAME = "hdhomeruntc_atsc";
  * Copyright string returned by the UDP control plane for /sys/copyright queries and matching the prose tools like hdhomerun_config print when probing a
  * device. Sentence form so the value reads cleanly when surfaced in a status display.
  */
-export const HDHR_COPYRIGHT = "Copyright(C) HJD - PrismCast HDHomeRun emulation.";
+export const HDHR_COPYRIGHT = "Copyright(C) HJD - ManorCast HDHomeRun emulation.";
 
 /**
  * UDP discovery protocol uses a 4-byte device-type tag to classify the device. The single tuner-class value is 0x00000001; PrismCast advertises itself as a

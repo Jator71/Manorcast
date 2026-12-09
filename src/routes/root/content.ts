@@ -64,7 +64,7 @@ function generateBackupPanel(): Markup {
 
     // Panel description, whose links open the Help pieces on what a backup holds and on moving to a new machine.
     html("<p class=\"settings-panel-description\">Export and import settings and channel data. Help says <a href=\"", escapeHtml(helpAddress("backup-contents")),
-      "\">what a backup holds</a> and <a href=\"", escapeHtml(helpAddress("back-up-or-move")), "\">how to move PrismCast to a new machine</a>.</p>"),
+      "\">what a backup holds</a> and <a href=\"", escapeHtml(helpAddress("back-up-or-move")), "\">how to move ManorCast to a new machine</a>.</p>"),
     "<div class=\"backup-cards\">",
 
     // Settings backup card.
@@ -138,7 +138,7 @@ export function generateChannelsTabContent(): Markup {
     generateWizardModal({
 
       body: joinMarkup([
-        html("<p id=\"test-modal-status\">A Chrome window has been opened on the PrismCast server. Navigate to the site and verify that your profile works.</p>"),
+        html("<p id=\"test-modal-status\">A Chrome window has been opened on the ManorCast server. Navigate to the site and verify that your profile works.</p>"),
         html("<button type=\"button\" class=\"btn btn-tinted\" id=\"", PROFILE_DIALOG_IDS.test.check, "\" ", actionAttribute("click", ACTIONS.checkSelectors),
           ">Check Selectors</button>"),
         html("<div id=\"", PROFILE_DIALOG_IDS.test.results, "\" hidden></div>") ], "\n"),

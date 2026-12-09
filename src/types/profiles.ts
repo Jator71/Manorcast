@@ -131,12 +131,12 @@ export interface ProfileCategoryInfo {
 export const PROFILE_CATEGORIES = [
   {
 
-    description: "For single-channel sites whose video plays in the page itself. PrismCast starts the video and styles it to fill the picture.", key: "standard",
+    description: "For single-channel sites whose video plays in the page itself. ManorCast starts the video and styles it to fill the picture.", key: "standard",
     requiresSelector: false, title: "Standard"
   },
   {
 
-    description: "For single-channel sites whose player is embedded in an iframe. PrismCast finds the video inside the frame and styles it to fill the picture.",
+    description: "For single-channel sites whose player is embedded in an iframe. ManorCast finds the video inside the frame and styles it to fill the picture.",
     key: "embedded", requiresSelector: false, title: "Embedded"
   },
   {

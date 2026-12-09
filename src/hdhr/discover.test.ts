@@ -386,7 +386,7 @@ describe("setupHdhrEndpoints - GET /status.json", () => {
     }
   });
 
-  test("an active capture stream carries its capture surface under PrismCast's own key, and a native stream carries none", async () => {
+  test("an active capture stream carries its capture surface under ManorCast's own key, and a native stream carries none", async () => {
 
     // The surface is the one the stream's entry carries, a fitted size no preset has, so a key read off the preset could not produce it. The native entry
     // encodes nothing locally, so its slot sends no surface at all rather than an empty value.

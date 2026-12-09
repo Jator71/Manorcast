@@ -50,7 +50,7 @@ const API_GROUPS = [
   { id: "api-services", index: "Channel discovery, the service list, and channel source orders.",
     intro: "Channel discovery, the service list, and channel source orders.", title: "Services" },
   { id: "api-profiles", index: "Custom site profiles and service packs.", intro: "Custom site profiles and service pack distribution. Profiles define how " +
-    "PrismCast interacts with a streaming site. Service packs bundle profiles, domain mappings, and optional channels for sharing across instances.",
+    "ManorCast interacts with a streaming site. Service packs bundle profiles, domain mappings, and optional channels for sharing across instances.",
   title: "Profiles" },
   { id: "api-auth", index: "TV provider login sessions.", intro: null, title: "Login" },
   { id: "api-management", index: "List channels, view and control active streams.", intro: null, title: "Management" },
@@ -94,9 +94,9 @@ export function apiRoutes(): readonly ApiRoute[] {
       method: "GET", path: "/stream/:name" },
 
     // Playlist.
-    { description: html("M3U playlist of all channels in Channels DVR format. Use this URL when adding PrismCast as a custom channel source. ",
+    { description: html("M3U playlist of all channels in Channels DVR format. Use this URL when adding ManorCast as a custom channel source. ",
       "Optional query parameters: ",
-      "<code>?service=</code> keeps the channels whose first source in your order is one of these services, ahead of any source PrismCast tries last because it ",
+      "<code>?service=</code> keeps the channels whose first source in your order is one of these services, ahead of any source ManorCast tries last because it ",
       "cannot play right now. On its own, it does not change which service a tune uses. ",
       "Examples: <code>?service=yttv</code>, <code>?service=yttv", PLAYLIST_FILTER.separator, "sling</code>, <code>?service=", PLAYLIST_FILTER.excludeMark,
       "hulu</code>. ",
@@ -128,11 +128,11 @@ export function apiRoutes(): readonly ApiRoute[] {
     { description: html("Remove a predefined channel's changes, keeping every source you added."), group: "api-channels", method: "POST",
       path: "/config/channels/:key/revert" },
     { description: html("Undo a change to the channels. A channel's delete or revert, the M3U import, the bulk channel numbers, the bulk HDHomeRun lineup, the bulk ",
-      "tags and a tag's delete return the change they made in <code>previous</code>, signed text that only this run of PrismCast accepts. Body: ",
+      "tags and a tag's delete return the change they made in <code>previous</code>, signed text that only this run of ManorCast accepts. Body: ",
       "<code>{ \"previous\": \"...\" }</code>. Each entry returns while nothing has taken its place since, and the answer counts what was restored and what was ",
       "passed over."), group: "api-channels", method: "POST", path: "/config/channels/restore" },
     { description: html("Undo a change a Quick Actions box made. <code>POST /config/channels/bulk-toggle-predefined</code>, which the boxes send, returns the ",
-      "channels it turned off and on in <code>previous</code>, signed text that only this run of PrismCast accepts. Body: <code>{ \"previous\": \"...\" }</code>. ",
+      "channels it turned off and on in <code>previous</code>, signed text that only this run of ManorCast accepts. Body: <code>{ \"previous\": \"...\" }</code>. ",
       "Each of those channels goes back to how it stood before, over whatever a later change left, and one already standing so is passed over; the answer counts ",
       "what went back and what was passed over."), group: "api-channels", method: "POST", path: "/config/channels/restore-predefined" },
     { description: html("Export the channels you added, your changes to predefined channels, and each channel's source order, switches and anchors as a JSON file ",
@@ -162,7 +162,7 @@ export function apiRoutes(): readonly ApiRoute[] {
       "Add <code>?refresh=true</code> to ask for a fresh read of the guide rather than the cached lineup; ",
       "the cached lineup is kept until a read succeeds and replaces it. ",
       "When a refresh's walk finds nothing, reads short of the whole lineup or fails, the background read it shares fails, the other page of the service stays open ",
-      "past that wait, or PrismCast is shutting down, the refresh answers the cached lineup when there is one, with the response header ",
+      "past that wait, or ManorCast is shutting down, the refresh answers the cached lineup when there is one, with the response header ",
       "<code>X-PrismCast-Refresh: incomplete</code>. ",
       "While a service is marked as needing a login, nothing is cached and no read of it is running, a read without <code>refresh=true</code> answers an empty list ",
       "at once without walking the guide, and a read that reaches the service's login page answers the same way; each carries the response header ",
@@ -179,7 +179,7 @@ export function apiRoutes(): readonly ApiRoute[] {
       "\"service\": \"hulu\" }</code>. An anchored service's sources keep the place your order gives them under automatic ranking. Refused until your service order ",
       "is saved. Returns a channel table patch of every row whose order moved."), group: "api-services", method: "POST", path: "/config/service-anchors" },
     { description: html("Turn one service's automatic login on or off. Body: <code>{ \"enabled\": true, \"service\": \"hulu\" }</code>. The service is one whose row ",
-      "on the Services tab shows an Automatic login or Automatic TV Everywhere login switch: a service PrismCast can log back in with the password Chrome saved, ",
+      "on the Services tab shows an Automatic login or Automatic TV Everywhere login switch: a service ManorCast can log back in with the password Chrome saved, ",
       "Channel Website, Fox One or Discovery Networks. Off by default for every service. Returns the Services panel."), group: "api-services", method: "POST",
     path: "/config/automatic-login" },
     { description: html("Returns the Services panel."), group: "api-services", method: "GET", path: "/config/services-panel" },
@@ -217,7 +217,7 @@ export function apiRoutes(): readonly ApiRoute[] {
     // Login.
     { description: html("Start login mode for a channel, a service or a URL. Body: <code>{ \"channel\": \"name\" }</code>, <code>{ \"service\": \"tag\" }</code> or ",
       "<code>{ \"url\": \"...\" }</code>"), group: "api-auth", method: "POST", path: "/auth/login" },
-    { description: html("End login mode and close Chrome's login tab. PrismCast then checks the service's login with a fresh read of its guide or its page and ",
+    { description: html("End login mode and close Chrome's login tab. ManorCast then checks the service's login with a fresh read of its guide or its page and ",
       "shows the result on the page."), group: "api-auth", method: "POST", path: "/auth/done" },
     { description: html("Dismiss a service's login alert. Body: <code>{ \"service\": \"tag\" }</code>, or <code>{ \"domain\": \"domain\" }</code> for a site no ",
       "provider owns, such as a channel website. A service's row showing that automatic login stopped stays until a login is confirmed, because a dismissal ",
@@ -373,7 +373,7 @@ export function generateApiReferenceBlocks(): ApiReferenceBlock[] {
   const index = joinMarkup([
 
     "<div class=\"section\">",
-    html("<p>PrismCast provides a RESTful HTTP API for streaming, management, and diagnostics. Request bodies are JSON of up to ",
+    html("<p>ManorCast provides a RESTful HTTP API for streaming, management, and diagnostics. Request bodies are JSON of up to ",
       REQUEST_BODY_LIMIT_BYTES / BYTES_PER_MEGABYTE, " MB, and a route that reads a body refuses a request without one with status 400.</p>"),
     "<div class=\"api-index\">",
     ...API_GROUPS.map((group) => joinMarkup([

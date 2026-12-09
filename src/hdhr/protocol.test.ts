@@ -80,7 +80,7 @@ describe("parsePacket", () => {
     assert.deepEqual(parsed, { name: "/tuner0/channel", type: "set", value: "auto:5" });
   });
 
-  test("returns unsupported for packet types PrismCast does not handle", () => {
+  test("returns unsupported for packet types ManorCast does not handle", () => {
 
     const upgrade = sealPacket(PACKET_UPGRADE_REQUEST, Buffer.alloc(0));
     const parsed = parsePacket(upgrade);

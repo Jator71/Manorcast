@@ -121,9 +121,9 @@ export function renderUsage(): string {
     "Usage: manorcast [command] [options]",
     "",
     "Commands:",
-    "  service                         Manage PrismCast as a system service",
+    "  service                         Manage ManorCast as a system service",
     "                                  Run 'manorcast service --help' for details",
-    "  upgrade                         Upgrade PrismCast to the latest version",
+    "  upgrade                         Upgrade ManorCast to the latest version",
     "                                  Run 'manorcast upgrade --help' for details",
     "",
     "Options:",
@@ -137,7 +137,7 @@ export function renderUsage(): string {
     "  --list-env                      List all environment variables",
     "  --log-file <path>               Set log file path (default: " + defaultOf("paths.logFile") + ")",
     "",
-    "If no command is specified, starts the PrismCast server.",
+    "If no command is specified, starts the ManorCast server.",
     "",
     "Common Environment Variables:",
     ...COMMON_VARIABLES.map((name) => "  " + name.padEnd(DESCRIPTION_COLUMN - 2) + (summaries.get(name) ?? "")),
@@ -154,7 +154,7 @@ export function renderUsage(): string {
  */
 export function renderEnvironmentVariables(): string {
 
-  const lines = [ "PrismCast Environment Variables", "", "All settings can also be configured on the web interface's Settings tab or in config.json.",
+  const lines = [ "ManorCast Environment Variables", "", "All settings can also be configured on the web interface's Settings tab or in config.json.",
     "Priority: CLI flags > environment variables > config.json > defaults." ];
 
   // Renders one section: its heading, then each variable's name, summary and default, with a blank line between variables.

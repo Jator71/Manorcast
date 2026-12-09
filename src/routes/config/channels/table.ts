@@ -306,7 +306,7 @@ function generateProfileReference(profiles: ProfileInfo[]): Markup {
     html("<h3>Profile Reference</h3>"),
     html("<button type=\"button\" class=\"profile-reference-close\" aria-label=\"Close\" ", actionAttribute("click", ACTIONS.toggleProfileReference), ">\u2715</button>"),
     html("</div>"),
-    html("<p class=\"reference-intro\">Profiles configure how PrismCast interacts with different video players. Autodetect uses predefined ",
+    html("<p class=\"reference-intro\">Profiles configure how ManorCast interacts with different video players. Autodetect uses predefined ",
       "profiles for known sites. If the video doesn't play or doesn't fill the picture, use this reference to experiment with different profiles.</p>"),
     generateProfileGroups(profiles),
     html("</div>")
@@ -373,12 +373,12 @@ export function generateProfileGroups(profiles: ProfileInfo[]): Markup {
       lines.push(html("<dt>huluLive (channel name)</dt>"));
       lines.push(html("<dd>Inspect a channel entry in the guide \u2192 find the <code>data-testid</code> attribute starting with ",
         "<code>live-guide-channel-kyber-</code> \u2192 use the portion after that prefix. The name may differ from the logo shown ",
-        "(e.g., the full name rather than an abbreviation). For local affiliates (ABC, CBS, FOX, NBC), use the network name \u2014 PrismCast ",
+        "(e.g., the full name rather than an abbreviation). For local affiliates (ABC, CBS, FOX, NBC), use the network name \u2014 ManorCast ",
         "resolves the local station automatically.</dd>"));
       lines.push(html("<dt>slingLive (channel name)</dt>"));
       lines.push(html("<dd>Inspect a channel entry in the guide \u2192 find the <code>data-testid</code> attribute starting with <code>channel-</code> ",
         "\u2192 use the portion after that prefix. The name may differ from the logo shown (e.g., \"FOX Sports 1\" not \"FS1\"). For local ",
-        "affiliates (ABC, CBS, FOX, NBC), use the network name \u2014 PrismCast resolves the local station automatically.</dd>"));
+        "affiliates (ABC, CBS, FOX, NBC), use the network name \u2014 ManorCast resolves the local station automatically.</dd>"));
       lines.push(html("<dt>youtubeTV (channel name)</dt>"));
       lines.push(html("<dd>Use the name shown under the channel's logo in the guide (e.g., CNN). ",
         "For locals, use the network name (e.g., NBC) \u2014 a local affiliate listed as the network name followed by its channel number is resolved ",
@@ -890,7 +890,7 @@ function generateBrowseModal(): Markup {
     ],
     contentId: BROWSE_DIALOG_IDS.content,
     dataBlocks: [ generateDataBlock(BROWSE_SERVICES_DATA, providers), generateDataBlock(BROWSE_GUIDE_URLS_DATA, guideUrls) ],
-    description: "Choose which of a service's channels PrismCast may use. A check adds the service as a source for that channel. Unchecking turns that source off, and " +
+    description: "Choose which of a service's channels ManorCast may use. A check adds the service as a source for that channel. Unchecking turns that source off, and " +
       "deletes a channel you added on only this service.",
     id: BROWSE_DIALOG_IDS.dialog,
     size: "wide",
@@ -1732,7 +1732,7 @@ export function generateChannelsPanel(): Markup {
   // Panel description.
   lines.push(html("<div class=\"settings-panel-description\">"));
   lines.push(html("<p>Define and manage streaming channels for the playlist. Customized channels are highlighted.</p>"));
-  lines.push(html("<p class=\"description-hint\">Tip: Rank the services you have on the <strong>Services</strong> tab. PrismCast tunes each channel from the first ",
+  lines.push(html("<p class=\"description-hint\">Tip: Rank the services you have on the <strong>Services</strong> tab. ManorCast tunes each channel from the first ",
     "one that carries it, and this also controls which channels Channels DVR sees in the playlist. Click a channel's <strong>Sources</strong> to give it an order ",
     "of its own. Click the <strong>edit icon</strong> to customize any channel's name, Gracenote station ID, or other properties.</p>"));
   lines.push(html("</div>"));

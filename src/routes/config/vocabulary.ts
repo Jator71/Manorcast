@@ -31,7 +31,7 @@ export const NEXT_STREAM_SCOPE = "streams that start after the save";
 
 // When a restart-class setting's saved value takes effect. The restart badge's title, the Backup panel's import note and the restart sentence below compose from
 // it, so those promises cannot drift apart. The manual-restart log line and message in scheduleServerRestart are worded on their own and do not read it.
-export const RESTART_TIMING = "after PrismCast restarts";
+export const RESTART_TIMING = "after ManorCast restarts";
 
 // Each reactivity class's badge on a settings field. Keyed by the class union, so a class added later cannot compile until it decides its badge, and each
 // entry's style must be the variant named for its own class, so no class badge can take another's look; live carries none, because a save already

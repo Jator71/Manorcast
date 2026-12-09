@@ -101,7 +101,7 @@ function parseIncludeExcludeFilter(param: string, entityName: string, knownValue
  */
 function parseServiceFilter(param: string): { error: string; validTags: string[] } | { filter: IncludeExcludeFilter } {
 
-  return parseIncludeExcludeFilter(param, "service tag", getAllServiceTags().map((p) => p.tag), "Each service in the playlist URL must be one PrismCast offers.");
+  return parseIncludeExcludeFilter(param, "service tag", getAllServiceTags().map((p) => p.tag), "Each service in the playlist URL must be one ManorCast offers.");
 }
 
 /**

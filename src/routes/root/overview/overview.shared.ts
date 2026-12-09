@@ -72,7 +72,7 @@ export const OVERVIEW_PLACES = {
  * What an upgrade from the page that waits on its restart leaves, the first sentence of Needs attention's row for that restart, which Check says while the
  * restart is owed and the upgrade route refuses a second upgrade with.
  */
-export const UPGRADE_INSTALLED_SENTENCE = "The upgrade is installed, and PrismCast runs the earlier version until it starts again.";
+export const UPGRADE_INSTALLED_SENTENCE = "The upgrade is installed, and ManorCast runs the earlier version until it starts again.";
 
 /**
  * The id of each row of Needs attention the bar's Restart needed chip links to, which takes the focus a followed link hands it.
@@ -153,7 +153,7 @@ export function renderPlexPlayer({ host, port }: { host: string; port: Nullable<
 
   if(port === null) {
 
-    return renderPlayer({ how: html("The HDHomeRun emulation Plex finds PrismCast through is off. Turn it on under Channels DVR and Plex in ",
+    return renderPlayer({ how: html("The HDHomeRun emulation Plex finds ManorCast through is off. Turn it on under Channels DVR and Plex in ",
       "<a href=\"", escapeHtml(SETTINGS_ADDRESS), "\">Settings</a>."), name: "Plex" });
   }
 
@@ -170,7 +170,7 @@ export const STREAMS_COLUMNS = 7;
  * The Streams card's row while no stream plays, which the server renders and the page's stream table writes once the last stream ends.
  */
 export const STREAMS_EMPTY_ROW = html("<tr class=\"empty-row\"><td colspan=\"", STREAMS_COLUMNS, "\" class=\"empty-state\"><p class=\"empty-state-title\">",
-  "No streams are playing</p><p class=\"empty-state-text\">A stream starts when Channels DVR or Plex tunes a PrismCast channel.</p></td></tr>");
+  "No streams are playing</p><p class=\"empty-state-text\">A stream starts when Channels DVR or Plex tunes a ManorCast channel.</p></td></tr>");
 
 // A list of names in English, "A and B" or "A, B, and C", as every other sentence on the page that names several services joins them.
 const NAME_LIST_FORMAT = new Intl.ListFormat("en", { type: "conjunction" });
@@ -245,7 +245,7 @@ export function readChromeState({ browser }: RenderedSystemStatus): HealthState 
 
   if(!browser.connected) {
 
-    return { health: "error", name: "Offline", sentence: "PrismCast has no running Chrome to capture with." };
+    return { health: "error", name: "Offline", sentence: "ManorCast has no running Chrome to capture with." };
   }
 
   return browser.captureImpaired ?
@@ -259,7 +259,7 @@ export function readChromeState({ browser }: RenderedSystemStatus): HealthState 
  */
 export const PAGE_STATES = {
 
-  connecting: { health: "connecting", name: "Connecting", sentence: "This page is connecting to PrismCast." },
+  connecting: { health: "connecting", name: "Connecting", sentence: "This page is connecting to ManorCast." },
   paused: { health: "error", name: "Updates paused", sentence: "This page's live updates have paused." }
 } as const satisfies Record<string, HealthState>;
 
@@ -391,8 +391,8 @@ function listAttentionRows({ facts, system }: OverviewView): Markup[] {
   if(facts.upgradeRestartOwed) {
 
     rows.push(renderRow({ acts: html(), className: "overview-attention-upgrade", id: ATTENTION_ROW_IDS.upgrade, mark: renderGlyph(html("&#8635;"), "accent"),
-      sub: html(UPGRADE_INSTALLED_SENTENCE, " Stop PrismCast and start it the way you usually do."),
-      title: "Restart PrismCast to finish the upgrade" }));
+      sub: html(UPGRADE_INSTALLED_SENTENCE, " Stop ManorCast and start it the way you usually do."),
+      title: "Restart ManorCast to finish the upgrade" }));
   }
 
   // Chrome's rows branch on its one state: the Offline row's line is the state's own sentence, and the relaunch row's title and line say more than the state's.
@@ -464,7 +464,7 @@ export function renderOverviewStatus(view: OverviewView): Markup {
   const { active } = view.system.streams;
   const chrome = readChromeState(view.system);
   const streams = (active === 0) ? "Nothing playing" : (plural(active, "stream") + " playing");
-  const title = (attention === 0) ? "PrismCast is running normally" : (plural(attention, "thing") + agreeing(attention, " needs", " need") + " your attention");
+  const title = (attention === 0) ? "ManorCast is running normally" : (plural(attention, "thing") + agreeing(attention, " needs", " need") + " your attention");
   const mark = (attention === 0) ? renderGlyph(html("&#10003;"), "accent") : renderGlyph(html("!"), "warning");
 
   return html("<div class=\"overview-status", (attention === 0) ? " overview-status-ok" : "", "\">", mark, "<div><h2 class=\"overview-status-title\">",
@@ -587,8 +587,8 @@ export function renderGetStarted(facts: OverviewFacts): Markup {
     sub: escapeHtml(loginStepWords(facts, steps)), title: "Log in to your services" }),
     renderStep({ act: steps.player ? html() : html("<button type=\"button\" class=\"btn btn-tinted btn-sm\" ", actionAttribute("click", ACTIONS.copyOverviewAddress),
       " data-address=\"playlist\">Copy playlist URL</button>"), done: steps.player, number: 3, sub: html("Copy the address from Connect a player. <a href=\"",
-      escapeHtml(helpAddress("add-to-channels-dvr")), "\">Show me how</a>"), title: "Add PrismCast to Channels DVR or Plex" }),
-    renderStep({ act: html(), done: steps.watch, number: 4, sub: html("Tune any PrismCast channel in your player. It appears under Streams while it plays."),
+      escapeHtml(helpAddress("add-to-channels-dvr")), "\">Show me how</a>"), title: "Add ManorCast to Channels DVR or Plex" }),
+    renderStep({ act: html(), done: steps.watch, number: 4, sub: html("Tune any ManorCast channel in your player. It appears under Streams while it plays."),
       title: "Watch a channel" }),
     "</div></section>");
 }

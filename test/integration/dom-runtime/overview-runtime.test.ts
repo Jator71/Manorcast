@@ -116,7 +116,7 @@ describe("the Overview's live cards", () => {
     ctx.evaluate(dispatch("overviewFacts", { ...FIRST_RUN, setupCompleted: true, tunes: { made: true, played: false } }));
 
     assert.match(progress(), /^3 of 4/, "the steps tick as the facts move");
-    assert.deepEqual(done(), [ "Choose your streaming services", "Log in to your services", "Add PrismCast to Channels DVR or Plex" ], "each ticked step is marked");
+    assert.deepEqual(done(), [ "Choose your streaming services", "Log in to your services", "Add ManorCast to Channels DVR or Plex" ], "each ticked step is marked");
 
     ctx.evaluate(dispatch("overviewFacts", { ...FIRST_RUN, getStartedDone: true }));
 
@@ -224,7 +224,7 @@ describe("the Overview's live cards", () => {
     ctx.evaluate(dispatch("overviewFacts", { ...FIRST_RUN, upgradeRestartOwed: true }));
 
     assert.deepEqual(chips(), ["#overview-attention-upgrade"], "an upgrade's owed restart shows the chip, linking to its row");
-    assert.match(String(ctx.evaluate("document.getElementById('overview-attention-upgrade')?.textContent ?? ''")), /Stop PrismCast and start it/,
+    assert.match(String(ctx.evaluate("document.getElementById('overview-attention-upgrade')?.textContent ?? ''")), /Stop ManorCast and start it/,
       "whose row says how to restart");
 
     ctx.evaluate(dispatch("overviewFacts", { ...WAITING, upgradeRestartOwed: true }));
@@ -236,7 +236,7 @@ describe("the Overview's live cards", () => {
     assert.deepEqual(chips(), [], "and the chip leaves once neither holds");
   });
 
-  test("Restart shows on the row of settings waiting on a restart only where PrismCast runs as a service", async () => {
+  test("Restart shows on the row of settings waiting on a restart only where ManorCast runs as a service", async () => {
 
     await using ctx = await openLandingPage();
     const restarts = (): unknown => ctx.evaluate("document.querySelectorAll('#overview-attention-restart [data-click-action=\"restart-from-overview\"]').length");
@@ -244,7 +244,7 @@ describe("the Overview's live cards", () => {
     ctx.evaluate(dispatch("snapshot", { loginChecks: [], overviewFacts: WAITING, streams: [], system: SYSTEM }));
 
     assert.ok(ctx.document.getElementById("overview-attention-restart"), "precondition: the row shows");
-    assert.equal(restarts(), 0, "no Restart outside a service, where nothing would start PrismCast again");
+    assert.equal(restarts(), 0, "no Restart outside a service, where nothing would start ManorCast again");
 
     ctx.evaluate(dispatch("overviewFacts", { ...WAITING, runsAsService: true }));
 
@@ -315,7 +315,7 @@ describe("the Overview's live cards", () => {
       await press();
 
       assert.deepEqual(readQuestion(ctx), { act: "Restart", open: true, sentence: "The active stream count is unavailable. Restarting will interrupt any streams " +
-        "that are running.", title: "Restart PrismCast?", wayOut: "Cancel" }, "the press asks first, naming no number");
+        "that are running.", title: "Restart ManorCast?", wayOut: "Cancel" }, "the press asks first, naming no number");
 
       await answerQuestion(ctx, "wayOut");
 
@@ -375,7 +375,7 @@ describe("the Overview's live cards", () => {
     const figure = (name: string): string => ctx.document.querySelector("#overview-system .overview-" + name)?.textContent ?? "";
 
     assert.match(figure("memory"), /^\d+ MB$/, "the server renders the memory before the first event");
-    assert.match(figure("uptime"), /^(under a minute|\d+ (minute|hour|day)s?)$/, "and how long PrismCast has run");
+    assert.match(figure("uptime"), /^(under a minute|\d+ (minute|hour|day)s?)$/, "and how long ManorCast has run");
 
     ctx.evaluate(dispatch("snapshot", { loginChecks: [], overviewFacts: FIRST_RUN, streams: [], system: SYSTEM }));
     ctx.evaluate("window.harnessControls = Array.from(document.querySelectorAll('#overview-system a, #overview-system button'))");

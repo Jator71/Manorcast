@@ -49,7 +49,7 @@ const SHORTCUTS: readonly { readonly href: string; readonly icon: Markup; readon
   { href: addressOf("channels" satisfies MainTabId), icon: ICON_ADD, sub: "Browse what your services carry", title: "Add channels" },
   { href: subtabAddressOf(CHANNELS_SUBTAB_GROUP, "services"), icon: ICON_LOGIN, sub: "Rank them and log in", title: "Services and logins" },
   { href: subtabAddressOf(CONFIG_SUBTAB_GROUP, "settings"), icon: ICON_TAB_CONFIG, sub: "Preset, bitrate, frame rate", title: "Video quality" },
-  { href: addressOf("logs" satisfies MainTabId), icon: ICON_TAB_LOGS, sub: "See what PrismCast is doing", title: "Logs" }
+  { href: addressOf("logs" satisfies MainTabId), icon: ICON_TAB_LOGS, sub: "See what ManorCast is doing", title: "Logs" }
 ];
 
 /**

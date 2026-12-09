@@ -330,7 +330,7 @@ describe("getNodeFirstEnvironment", () => {
   });
 });
 
-describe("getPrismCastEntryPoint", () => {
+describe("getManorCastEntryPoint", () => {
 
   test("returns index.js in the src directory of the package root", () => {
 
@@ -344,7 +344,7 @@ describe("getPrismCastEntryPoint", () => {
   });
 });
 
-describe("getPrismCastWorkingDirectory", () => {
+describe("getManorCastWorkingDirectory", () => {
 
   test("returns the parent of the parent of the entry point", () => {
 

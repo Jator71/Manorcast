@@ -61,7 +61,7 @@ function printUpgradeUsage(ctx: UpgradeContext): void {
 
   ctx.stdout("Usage: manorcast upgrade [options]");
   ctx.stdout("");
-  ctx.stdout("Upgrade PrismCast to the latest version.");
+  ctx.stdout("Upgrade ManorCast to the latest version.");
   ctx.stdout("");
   ctx.stdout("Options:");
   ctx.stdout("  --check             Show upgrade information without upgrading");
@@ -72,7 +72,7 @@ function printUpgradeUsage(ctx: UpgradeContext): void {
 // Shared between --check mode and the non-upgradeable summary so both surfaces print identical version/install-method/upgrade-command rows.
 function printUpgradeInfo(ctx: UpgradeContext, info: InstallInfo, currentVersion: string, latestVersion: Nullable<string>): void {
 
-  ctx.stdout("PrismCast Upgrade Check");
+  ctx.stdout("ManorCast Upgrade Check");
   ctx.stdout("─".repeat(40));
   ctx.stdout("Current version: v" + currentVersion);
 
@@ -198,7 +198,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   }
 
   // Pre-upgrade announcement so the user knows what is about to run.
-  ctx.stdout("Upgrading PrismCast...");
+  ctx.stdout("Upgrading ManorCast...");
   ctx.stdout("Install method: " + info.displayName);
   ctx.stdout("Running: " + info.upgradeCommand);
   ctx.stdout("");
@@ -219,7 +219,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
     // The strategy's process listing finds a running service, and a registered task that is not running reads the same as no task, so this process cannot know
     // which branch will apply. The two-clause message keeps both audiences correctly informed.
     ctx.stdout("Upgrade is running in the background.");
-    ctx.stdout("If PrismCast is registered as a Windows service, the helper will restart it when the upgrade completes; otherwise, restart PrismCast manually.");
+    ctx.stdout("If ManorCast is registered as a Windows service, the helper will restart it when the upgrade completes; otherwise, restart ManorCast manually.");
     ctx.stdout("Helper log: " + step.logPath);
 
     ctx.exit(0);
@@ -241,12 +241,12 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   // code because its helper owns the restart; only the in-process branch falls through here.
   if(ctx.isService) {
 
-    ctx.stdout("Restarting PrismCast via service manager...");
+    ctx.stdout("Restarting ManorCast via service manager...");
 
     ctx.exit(0);
   }
 
-  ctx.stdout("Please restart PrismCast manually to use the new version.");
+  ctx.stdout("Please restart ManorCast manually to use the new version.");
 
   return 0;
 }

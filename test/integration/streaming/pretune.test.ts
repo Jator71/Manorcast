@@ -1325,7 +1325,7 @@ describe("pretune scheduling state machine", () => {
     assert.equal((options as { channelName: string }).channelName, "pchanctrl", "the single pretune must be for the resolvable-guide job");
   });
 
-  test("a job whose guide number resolves to no PrismCast channel is skipped while a mapped job fires", async () => {
+  test("a job whose guide number resolves to no ManorCast channel is skipped while a mapped job fires", async () => {
 
     /* The unresolved-guide skip: a guide number the device mappings do not know maps to no PrismCast channel, so resolveGuideNumber returns undefined and pretune
      * skips the job. This guards against guide-mapping drift where the DVR references a channel PrismCast no longer serves. The mapped control job proves the poll
@@ -1379,7 +1379,7 @@ describe("pretune scheduling state machine", () => {
     await settle();
     await settle();
 
-    assert.equal(initializeStreamSpy.mock.callCount(), 1, "a job whose guide resolves to no PrismCast channel must be skipped while the mapped job fires");
+    assert.equal(initializeStreamSpy.mock.callCount(), 1, "a job whose guide resolves to no ManorCast channel must be skipped while the mapped job fires");
 
     const call = firstOf(initializeStreamSpy.mock.calls, "initializeStream call");
     const [options] = call.arguments;
@@ -1477,7 +1477,7 @@ describe("the poll reaches the DVR address the running configuration holds", () 
     assert.deepEqual([ latest?.arguments[0], latest?.arguments[1] ], [ "pretune-dvr-b.example.invalid", 19191 ], "the next poll reaches the running host and port");
   });
 
-  describe("the recording's fallback option, read from the playlist URL of each PrismCast source listing its guide number", () => {
+  describe("the recording's fallback option, read from the playlist URL of each ManorCast source listing its guide number", () => {
 
     // A playlist URL as a source in Channels DVR holds it, with the row's query appended.
     const PLAYLIST_URL = "http://prismcast.example.test:5589/playlist";
@@ -1545,7 +1545,7 @@ describe("the poll reaches the DVR address the running configuration holds", () 
       }
     });
 
-    test("a guide number more than one matched PrismCast source lists pretunes the first source alone only when every one of them turns fallback off", async () => {
+    test("a guide number more than one matched ManorCast source lists pretunes the first source alone only when every one of them turns fallback off", async () => {
 
       await using ctx = await createIntegrationContext();
 

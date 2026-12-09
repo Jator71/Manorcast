@@ -621,7 +621,7 @@ export async function loadHealthState(definedSourceKeys: Nullable<ReadonlySet<st
 
   if(!healthStateLoaded) {
 
-    LOG.warn("The health state could not be read, so changes to it stay in memory until PrismCast restarts and health.json is left as it is.");
+    LOG.warn("The health state could not be read, so changes to it stay in memory until ManorCast restarts and health.json is left as it is.");
 
     return;
   }

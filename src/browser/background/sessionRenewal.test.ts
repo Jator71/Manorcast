@@ -384,8 +384,8 @@ function rendered(args: readonly unknown[]): string {
  */
 function loggedOutLine(evidence: string): string {
 
-  return "Stub Renewal is logged out (" + evidence + "), so PrismCast has stopped keeping its session alive. Log in to Stub Renewal from the alert at the top " +
-    "of PrismCast's web page, or from any Stub Renewal channel's login icon in the channel table.";
+  return "Stub Renewal is logged out (" + evidence + "), so ManorCast has stopped keeping its session alive. Log in to Stub Renewal from the alert at the top " +
+    "of ManorCast's web page, or from any Stub Renewal channel's login icon in the channel table.";
 }
 
 beforeEach(async () => {
@@ -619,8 +619,8 @@ describe("session renewal - the lifecycle table", () => {
 
     // The line is read as the logger renders it, so a format argument missing for any mention of the service shows as a raw specifier.
     const [ message, ...args ] = warn.mock.calls[0]?.arguments ?? [];
-    const expected = "Stub Renewal is logged out (its page held no session on www.stub-renewal.test), so PrismCast has stopped keeping its session alive. Log " +
-      "in to Stub Renewal from the alert at the top of PrismCast's web page, or from any Stub Renewal channel's login icon in the channel table.";
+    const expected = "Stub Renewal is logged out (its page held no session on www.stub-renewal.test), so ManorCast has stopped keeping its session alive. Log " +
+      "in to Stub Renewal from the alert at the top of ManorCast's web page, or from any Stub Renewal channel's login icon in the channel table.";
 
     assert.equal(format(message, ...args), expected, "naming the provider and the evidence, and pointing to the login alert and the login icon");
     assert.equal(clock.pending, 0, "the slot stopped, so nothing is armed");
@@ -913,7 +913,7 @@ describe("session renewal - the hold", () => {
     assert.equal(getSignInState(SUBJECT), null, "an expiry still ahead is no sign-out");
     assert.equal(warn.mock.calls.length, 1, "the lapse warned once");
 
-    const expected = "The Stub Renewal site did not renew its session within the " + String(HOLD_MS / 1000) + "s its renewal page was held, so PrismCast " +
+    const expected = "The Stub Renewal site did not renew its session within the " + String(HOLD_MS / 1000) + "s its renewal page was held, so ManorCast " +
       "tries again in " + String(LAPSE_REARM_DELAY_MS / 1000) + "s.";
 
     assert.equal(rendered(warn.mock.calls[0]?.arguments ?? []), expected, "naming the provider, the hold and the retry");
@@ -948,7 +948,7 @@ describe("session renewal - the hold", () => {
     assert.equal(warn.mock.calls.length, 1, "with one warning");
 
     const expected = "The Stub Renewal session renewal failed " + String(MAX_TRANSIENT_REARMS + 1) + " times in a row (the stored expiry did not move within " +
-      String(HOLD_MS / 1000) + "s), so PrismCast resumes it at the next Chrome launch.";
+      String(HOLD_MS / 1000) + "s), so ManorCast resumes it at the next Chrome launch.";
 
     assert.equal(rendered(warn.mock.calls[0]?.arguments ?? []), expected, "naming the provider, the run and the hold that lapsed");
   });

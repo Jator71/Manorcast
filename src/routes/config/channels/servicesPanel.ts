@@ -50,7 +50,7 @@ const SAVE_FIRST_LIST_LABEL = "Save My Order";
 
 // What the automatic-ranking card says of its switch and of the anchor each listed service carries, and what it says in its place while no list is saved, when the
 // switch is disabled because no channel has a walk of more than one source to rank.
-const RANKING_HINT = html("PrismCast orders each channel's sources by how reliably they have played, then by picture quality, and uses your order where they tie. A ",
+const RANKING_HINT = html("ManorCast orders each channel's sources by how reliably they have played, then by picture quality, and uses your order where they tie. A ",
   "channel can turn this on or off for itself in its editor. Anchor a service to keep it where this list puts it on every channel.");
 const RANKING_NEEDS_LIST_HINT = html("Save your order to use automatic ranking.");
 
@@ -66,15 +66,15 @@ const switchName = (label: string, name: string): string => label + " for " + na
 const HOW_IT_WORKS_LABEL = "How it works";
 
 // The note beside a switch that logs back in with the password Chrome saved: what the route does, then the terms box every such login page may show.
-const routeNote = (name: string): string => "When " + name + " logs you out, PrismCast logs back in with the password Chrome saved.";
-const TERMS_BOX_NOTE = "If the login page shows a box for agreeing to its terms, PrismCast ticks it.";
+const routeNote = (name: string): string => "When " + name + " logs you out, ManorCast logs back in with the password Chrome saved.";
+const TERMS_BOX_NOTE = "If the login page shows a box for agreeing to its terms, ManorCast ticks it.";
 
 // What each step a sign-in record declares adds to its note, a step whose entry is null adding no sentence. The notes stay short, so a popup's close and a choice of
 // the password beside other ways in, which automatic login still takes, go unsaid, and the type asks for an entry for every step kind, so a kind added later is
 // decided here.
 const STEP_NOTES: Readonly<Record<keyof SignInSteps, Nullable<(name: string) => string>>> = {
 
-  agree: (name) => "If " + name + " asks you to agree to its terms before you log in, PrismCast agrees.",
+  agree: (name) => "If " + name + " asks you to agree to its terms before you log in, ManorCast agrees.",
   choice: null,
   close: null,
   remember: () => "It also ticks the box that keeps you signed in."
@@ -84,16 +84,16 @@ const STEP_NOTES: Readonly<Record<keyof SignInSteps, Nullable<(name: string) => 
 const CHANNEL_WEBSITE_ASKER = "a channel website";
 
 // The short line under a switch that signs in through a TV provider, naming who asks.
-const tvProviderLine = (asker: string): string => "When " + asker + " asks you to sign in with your TV provider, PrismCast does it for you.";
+const tvProviderLine = (asker: string): string => "When " + asker + " asks you to sign in with your TV provider, ManorCast does it for you.";
 
 // The note beside a switch that signs in through a TV provider, naming who asks and the site that shows a terms prompt, and the sentences Channel Website's note
 // adds on how PrismCast finds a channel website's lapsed link: its daily check while nothing plays, and on a site that check cannot read, the tune that reaches it.
 const tvProviderNote = (asker: string, site: string): string => "When " + asker + " asks you to sign in with your TV provider, whether for the first time or " +
-  "after its link lapses, PrismCast does it for you through a service you are logged in to. It uses no password, and the only thing it types is your TV " +
-  "provider's name. If " + site + " shows a terms prompt, PrismCast agrees to it the way you would, and with YouTube TV it chooses your Google account when " +
+  "after its link lapses, ManorCast does it for you through a service you are logged in to. It uses no password, and the only thing it types is your TV " +
+  "provider's name. If " + site + " shows a terms prompt, ManorCast agrees to it the way you would, and with YouTube TV it chooses your Google account when " +
   "Google shows only one and continues past Google's request to share it with " + site + ".";
-const CHANNEL_WEBSITE_LAPSE_NOTE = "PrismCast checks about once a day while nothing is playing. On sites it cannot check, it finds out only when a tune reaches " +
-  "the site, so that tune uses another source or fails, and PrismCast then tries to sign you in for the next one.";
+const CHANNEL_WEBSITE_LAPSE_NOTE = "ManorCast checks about once a day while nothing is playing. On sites it cannot check, it finds out only when a tune reaches " +
+  "the site, so that tune uses another source or fails, and ManorCast then tries to sign you in for the next one.";
 
 // The line under the switch of a sign-in record whose automatic login asks Chrome for its saved login, the same under each.
 const SAVED_LOGIN_RISK_NOTE = "While this is on, any page of a site whose login Chrome saved can ask Chrome for that login without a prompt. It may not start " +
@@ -568,7 +568,7 @@ export function generateUpgradePromptModal(): Markup {
     // The body sits in the Services tab's own column, so the prompt's paragraphs and list take the tab's spacing rather than running together in the modal.
     body: joinMarkup([
       html("<div class=\"services-panel-main\">"),
-      html("<p class=\"services-intro\">A channel is often on several services. Rank the ones you have, and PrismCast tunes each channel from the first one that ",
+      html("<p class=\"services-intro\">A channel is often on several services. Rank the ones you have, and ManorCast tunes each channel from the first one that ",
         "works, moving down the list when a source fails.</p>"),
       html("<p class=\"services-intro\">Any service choices you had set for individual channels were reset so you can set this up with the new order in view.</p>"),
       html("<p class=\"service-list-hint\">", chosen ? "These are the services you had selected, with Channel Website first and the rest alphabetical." :
@@ -614,7 +614,7 @@ export function generateServicesPanel(): Markup {
     html("<div class=\"services-panel\" data-service-order=\"", escapeHtml(JSON.stringify(saved)), "\">"),
     html("<div class=\"services-panel-main\">"),
     html("<h2>Your Services</h2>"),
-    html("<p class=\"services-intro\">PrismCast tunes each channel from the first service on this list that carries it, and moves down the list when a source fails. ",
+    html("<p class=\"services-intro\">ManorCast tunes each channel from the first service on this list that carries it, and moves down the list when a source fails. ",
       "Drag a service by its grip, or focus the grip and press Up or Down, to change the order.</p>"),
     ...(notSaved ? [
       html("<div class=\"card services-unsaved\">"),

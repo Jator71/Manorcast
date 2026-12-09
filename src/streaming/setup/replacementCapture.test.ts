@@ -740,7 +740,7 @@ describe("createTabReplacementHandler: a limit screen the fresh tab meets is lea
     const handler = makeHandler(async (): Promise<CreatePageWithCaptureResult> => { throw limit; });
 
     await assert.rejects(handler(), (error: unknown) => error === limit, "the replacement throws the limit, so its round makes no retry");
-    assert.equal(readStreamLimit(DOMAIN), "full", "and the service's learned limit is the one stream the stuck tab holds, which PrismCast still holds");
+    assert.equal(readStreamLimit(DOMAIN), "full", "and the service's learned limit is the one stream the stuck tab holds, which ManorCast still holds");
     assert.equal(attempt.note.ownSlotLimit, false, "the note reading no own-slot limit");
   });
 
@@ -758,7 +758,7 @@ describe("createTabReplacementHandler: a limit screen the fresh tab meets is lea
     const handler = makeHandler(async (): Promise<CreatePageWithCaptureResult> => { throw limit; }, { closeFirst: true });
 
     await assert.rejects(handler(), (error: unknown) => error === limit, "the replacement throws the limit, so its round makes no retry");
-    assert.equal(readStreamLimit(DOMAIN), "full", "the service's learned limit is the one other stream, which PrismCast still holds");
+    assert.equal(readStreamLimit(DOMAIN), "full", "the service's learned limit is the one other stream, which ManorCast still holds");
     assert.deepEqual(readDemotionKeys().domains, [DOMAIN], "the memory holding the limit it learned");
     assert.equal(attempt.note.ownSlotLimit, false, "and the note reading no own-slot limit");
   });

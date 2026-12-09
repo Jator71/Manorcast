@@ -100,7 +100,7 @@ const PLATFORM_HOSTS = [ "default.tve-amer.prd.api.bolt.foodnetwork.com", "defau
 const CATEGORY = "browser:tvEverywhereLogin";
 
 // The stop line's format.
-const STOP_LINE = "PrismCast couldn't finish linking %s to your TV provider automatically (%s). Log in to %s from the alert at the top of PrismCast's web page.";
+const STOP_LINE = "ManorCast couldn't finish linking %s to your TV provider automatically (%s). Log in to %s from the alert at the top of ManorCast's web page.";
 
 // The opening of the debug line every unfinished end logs.
 const UNFINISHED_DEBUG = "The TV Everywhere login of %s ended unfinished";
@@ -883,7 +883,7 @@ describe("TV Everywhere login - the fire's gates", () => {
 
   // Each gate that drops the slot, the condition a row sets for it, and the reason its skip line gives, in the gates' order.
   const DROPS: readonly (readonly [ string, () => void, string ])[] = [
-    [ "a shutdown", (): void => { shuttingDown = true; }, "PrismCast is shutting down" ],
+    [ "a shutdown", (): void => { shuttingDown = true; }, "ManorCast is shutting down" ],
     [ "no browser", (): void => { browserConnected = false; }, "no browser is running" ],
     [ "the switch off", (): void => { enabled = new Set<string>(); }, "its automatic TV Everywhere login is off" ],
     [ "a site no channel lists", (): void => { listed.delete(SITE_DOMAIN); }, "no channel lists it as a channel website" ],
@@ -1073,7 +1073,7 @@ describe("TV Everywhere login - the walk of the retries", () => {
     assert.equal(tabs.length, 5, "each retry opened the site's page once");
   });
 
-  test("an end another PrismCast version wrote is retried at once and restarts the count", async (t) => {
+  test("an end another ManorCast version wrote is retried at once and restarts the count", async (t) => {
 
     const { debug } = mockLog(t);
 
@@ -1091,7 +1091,7 @@ describe("TV Everywhere login - the walk of the retries", () => {
     retryTvEverywhereLogins(deps);
 
     assert.equal(getLinkEntry(SITE), null, "the end is lifted with no wait, and the count restarts");
-    assert.equal(retryReasons(debug).at(-1), "its end was written by another version of PrismCast", "the retry line names the version");
+    assert.equal(retryReasons(debug).at(-1), "its end was written by another version of ManorCast", "the retry line names the version");
 
     await step(ARM_DELAY_MS);
     await settle(SETTLE_TURNS);
@@ -4326,7 +4326,7 @@ describe("TV Everywhere login - Fox One", () => {
 
   // Each gate that reads Fox One's record, the condition a row sets for it, whether it re-arms, and the reason its line gives.
   const GATES: readonly (readonly [ string, () => void, boolean, string ])[] = [
-    [ "Fox One not in use", (): void => { setServiceOrder(["hulu"]); }, false, "PrismCast does not count it as in use" ],
+    [ "Fox One not in use", (): void => { setServiceOrder(["hulu"]); }, false, "ManorCast does not count it as in use" ],
     [ "a stream on Fox One's domain", (): void => { streams = [makeRegistryEntry({ url: FOX_URL + "/live" })]; }, true, "a stream on it holds its site open" ],
     [ "another page held under Fox One's id", (): void => { heldIds = new Set(["foxone"]); }, true, "another page of its site is open" ]
   ];
@@ -4495,8 +4495,8 @@ describe("TV Everywhere login - Fox One", () => {
 
     assert.equal(getLinkEntry(FOX)?.end, "unrecognized", "precondition: the TV Everywhere login stopped unrecognized");
     assert.equal(views.length, 1, "the stop refreshed the alert once");
-    assert.equal(views[0]?.lines.replaceAll(/<[^>]*>/g, ""), "Fox One needs you to log in. PrismCast couldn't finish linking Fox One to your TV provider " +
-      "automatically. Its page showed something PrismCast didn't recognize.Log in", "Fox One's line carries the link stop's sentence and its reason");
+    assert.equal(views[0]?.lines.replaceAll(/<[^>]*>/g, ""), "Fox One needs you to log in. ManorCast couldn't finish linking Fox One to your TV provider " +
+      "automatically. Its page showed something ManorCast didn't recognize.Log in", "Fox One's line carries the link stop's sentence and its reason");
   });
 
   /* Fox One's TV Everywhere login acts only while automatic login is in effect for it, its switch on and the service list enabling it, so these rows hand the
@@ -5464,12 +5464,12 @@ describe("readTvEverywhereLoginPage", () => {
     }
   });
 
-  test("reads a question whose name is no whole name of the tile's provider as decline, a variant of that provider and one PrismCast does not list among " +
+  test("reads a question whose name is no whole name of the tile's provider as decline, a variant of that provider and one ManorCast does not list among " +
     "them", () => {
 
     for(const [ name, asked, id, tile ] of [
       [ "a variant of the try's provider", "DIRECTV STREAM", "directv", "DIRECTV" ],
-      [ "a provider PrismCast does not list", "Stub Cable", "hulu", "Hulu" ]
+      [ "a provider ManorCast does not list", "Stub Cable", "hulu", "Hulu" ]
     ] as const) {
 
       assert.deepEqual(questionRead("LIST" + QUESTION.replace("<span>Hulu</span>", "<span>" + asked + "</span>"), id),

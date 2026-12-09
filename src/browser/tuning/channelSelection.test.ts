@@ -689,7 +689,7 @@ describe("sessionRenewal registration", () => {
 
 describe("automaticLogin registration", () => {
 
-  test("exactly the sign-in records PrismCast can log in to automatically declare a route, each with the route its sign-in pages need", () => {
+  test("exactly the sign-in records ManorCast can log in to automatically declare a route, each with the route its sign-in pages need", () => {
 
     /* The declaration is the offer: a record declaring a route can have its automatic login turned on, a provider's folder record or a row alike, and the route
      * that asks Chrome makes Chrome's saved-login approval a need while it is on. A route on the wrong record offers a login no run has proved, and a wrong
