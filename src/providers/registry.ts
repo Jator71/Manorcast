@@ -22,6 +22,8 @@ import { hboSignIn } from "./hbomax/signIn.ts";
 import { hboSites } from "./hbomax/sites.ts";
 import { huluSignIn } from "./hulu/signIn.ts";
 import { huluSites } from "./hulu/sites.ts";
+import { philoSignIn } from "./philo/signIn.ts";
+import { philoSites } from "./philo/sites.ts";
 import { slingSignIn } from "./sling/signIn.ts";
 import { slingSites } from "./sling/sites.ts";
 import { spectrumSignIn } from "./spectrum/signIn.ts";
@@ -155,12 +157,13 @@ function checkTvProviders(providers: readonly TvProvider[]): void {
  * entry carries one, because it names selectors on the site's own markup, which is why this table is typed as BuiltinDomainConfig rather than DomainConfig.
  */
 export const DOMAIN_CONFIG: Record<string, BuiltinDomainConfig> = composeSiteTable([ SITE_ROWS, coxSites, directvSites, discoverySites, fiosSites, foxSites,
-  hboSites, huluSites, slingSites, spectrumSites, xfinitySites, yttvSites ]);
+  hboSites, huluSites, philoSites, slingSites, spectrumSites, xfinitySites, yttvSites ]);
 
 // Every sign-in record: each one a provider's folder declares, in the order the channel selection coordinator lists the providers, then each row of the
 // sign-in rows table, in its order. The list is fixed at import, so a record read from it holds for the life of the process.
 export const SIGN_INS: readonly SignIn[] = [
-  coxSignIn, directvSignIn, discoverySignIn, fiosSignIn, foxSignIn, hboSignIn, huluSignIn, slingSignIn, spectrumSignIn, xfinitySignIn, yttvSignIn, ...SIGN_IN_ROWS
+  coxSignIn, directvSignIn, discoverySignIn, fiosSignIn, foxSignIn, hboSignIn, huluSignIn, philoSignIn, slingSignIn, spectrumSignIn, xfinitySignIn, yttvSignIn,
+  ...SIGN_IN_ROWS
 ];
 
 /* Each record with its subject, built once from the list and frozen, and the records by id and by the domain each declares, each index derived once from those

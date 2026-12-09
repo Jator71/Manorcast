@@ -82,6 +82,13 @@ To publish a release: set `version` in `package.json`, add its entry at the top 
 Environment variables keep their `PRISMCAST_` names (`PRISMCAST_DATA_DIR` and so on), and many log lines and help pages still say PrismCast. That is on
 purpose: it keeps merges from PrismCast small.
 
+## Philo
+
+ManorCast adds Philo as a TV service. It is a source on the 42 channels in the list that Philo carries (AXS TV, HGTV, Food Network, Discovery, Hallmark
+and so on), alongside the other services, so failover works as it does for the rest. To use it, turn Philo on under **Channels → Services**, then log in to
+Philo once in the container's Chrome (noVNC). Philo signs in with a code sent by email or text. ManorCast reads your Philo lineup from Philo's own guide, opens
+each channel by its link, and jumps to the live point, since Philo otherwise starts the current program from the beginning.
+
 ## Dedicated-screen tuners
 
 Set `MANORCAST_TUNERS` in `.env` to the number of streams you want to capture on dedicated screens (1 to 8, default 0 = off). Each tuner gets:
