@@ -10,7 +10,9 @@ import type { Nullable } from "../types/index.ts";
 import type { Page } from "puppeteer-core";
 import { buildLaunchOptions } from "../browser/chrome/launchOptions.ts";
 import { existsSync } from "node:fs";
-import { getDataDir } from "../config/paths.ts";
+import { getChromeDataDir, getDataDir } from "../config/paths.ts";
+import { copyLoginProfile, loginStamp } from "./profileCopy.ts";
+import { CONFIG } from "../config/settings/configuration.ts";
 import { getPresetViewportFor } from "../config/settings/presets.ts";
 import { launch } from "puppeteer-core";
 import { launchWithCaptureExtension } from "../capture/index.ts";
@@ -29,11 +31,13 @@ export function getTunerPool(): TunerPool {
 
   pool ??= new TunerPool(readTunerPoolSettings(), {
 
+    copyLogins: (profileDir: string): number => copyLoginProfile(getChromeDataDir(CONFIG), profileDir),
     delay: async (ms: number): Promise<void> => systemClock.delay(ms),
     exists: existsSync,
     launch,
     launchCapture: launchWithCaptureExtension,
     launchOptions: buildLaunchOptions,
+    loginStamp: (): number => loginStamp(getChromeDataDir(CONFIG)),
     mainBrowser: getBrowserInstance,
     platform: process.platform,
     profileRoot: () => path.join(getDataDir(), "tuners"),

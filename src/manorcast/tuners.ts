@@ -126,10 +126,14 @@ export interface TunerPoolPorts {
   // The main Chrome, whose cookies each tuner takes, when one is running.
   readonly mainBrowser: () => Nullable<Browser>;
 
-  // The capture size tuners are created at: the quality preset's.
-
   // The folder each tuner's Chrome profile goes in.
   readonly profileRoot: () => string;
+
+  // Copies the main Chrome's profile into a tuner's profile folder, and answers the login stamp of what it copied.
+  readonly copyLogins: (profileDir: string) => number;
+
+  // When the main Chrome's login state last changed, in epoch milliseconds.
+  readonly loginStamp: () => number;
 
   // Seeds a Chrome profile before its first launch (the developer-mode flag the unpacked capture extension needs).
   readonly seedProfile: (profileDir: string) => void;
@@ -154,6 +158,7 @@ interface Tuner {
   busy: boolean;
   readonly display: number;
   readonly index: number;
+  loginsAt: number;
   size: Nullable<PixelSize>;
   starting: Nullable<Promise<Browser>>;
   xvfb: Nullable<ChildProcess>;
@@ -183,8 +188,8 @@ export class TunerPool {
 
     this.#ports = ports;
     this.#settings = settings;
-    this.#tuners = Array.from({ length: settings.tuners }, (_, index) => ({ browser: null, busy: false, display: settings.displayBase + index, index, size: null,
-      starting: null, xvfb: null }));
+    this.#tuners = Array.from({ length: settings.tuners }, (_, index) => ({ browser: null, busy: false, display: settings.displayBase + index, index, loginsAt: 0,
+      size: null, starting: null, xvfb: null }));
   }
 
   /**
@@ -327,6 +332,13 @@ export class TunerPool {
       await this.#stop(tuner);
     }
 
+    // A login made in the main Chrome since this tuner's profile was copied reaches it through a fresh copy, which needs the tuner's Chrome closed.
+    if(tuner.browser?.connected && (this.#ports.loginStamp() > tuner.loginsAt)) {
+
+      LOG.info("Restarting dedicated-screen tuner %d with the main Chrome's latest logins.", tuner.index + 1);
+      await this.#stop(tuner);
+    }
+
     if(tuner.browser?.connected) {
 
       return tuner.browser;
@@ -365,6 +377,14 @@ export class TunerPool {
     }
 
     const profileDir = path.join(ports.profileRoot(), "tuner-" + String(tuner.index + 1));
+
+    try {
+
+      tuner.loginsAt = ports.copyLogins(profileDir);
+    } catch(error) {
+
+      LOG.warn("Could not copy the main Chrome's logins to dedicated-screen tuner %d: %s.", tuner.index + 1, formatError(error));
+    }
 
     ports.seedProfile(profileDir);
 
