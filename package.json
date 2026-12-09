@@ -1,7 +1,7 @@
 {
   "name": "manorcast",
   "displayName": "ManorCast",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Browser-based live TV capture server for Channels DVR, Plex, and IPTV clients (HLS and MPEG-TS). A fork of PrismCast.",
   "author": {
     "name": "HJD",
