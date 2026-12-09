@@ -102,6 +102,15 @@ A stream on a tuner is the only page on its screen, always in front, so Chrome n
 other streams. When every tuner is busy, or one fails to start, the stream falls back to PrismCast's shared window, so a stream never fails because of the
 pool. Tuners start on first use and stay warm for the next stream. Linux only (that includes the Docker image).
 
+**Which channels use a tuner.** By default every channel is Auto: it takes a tuner when one is free. Two settings under **Settings → Dedicated-screen
+tuners** change that, each a comma-separated list of channel keys where `*` matches the rest of a key:
+
+- **Dedicated-Screen Channels**, for example `espn*, acc*, sec*`: these always take a free tuner, and if none is free the log says so and the channel
+  uses the shared window.
+- **Shared-Window Channels**, for example `cnn, cnbc, fnc, msnow`: these never take a tuner, which keeps the tuners free for the channels that need 60 fps.
+
+The same lists can be set with `MANORCAST_DEDICATED_CHANNELS` and `MANORCAST_SHARED_CHANNELS`. A channel's key is shown in its row on the Channels tab.
+
 Each tuner Chrome uses roughly 300 to 500 MB of memory, so size `MANORCAST_TUNERS` to your machine. The noVNC page shows the main Chrome only: log in there.
 
 ## Adaptive frame rate

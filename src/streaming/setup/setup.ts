@@ -515,6 +515,7 @@ export async function setupStream(options: StreamSetupOptions, onSourceFailed: M
       const attemptOptions: CreatePageWithCaptureOptions = {
 
         bitrateMode,
+        channelKey: channelName ?? null,
         codecString,
         onCaptureAcquired,
         persistResolution,
