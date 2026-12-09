@@ -289,7 +289,8 @@ export const CONFIG_METADATA: Record<string, SettingMetadata[]> = {
     {
 
       description: "Channels that always capture in the shared window and never take a tuner, keeping tuners free for the channels above (e.g. cnn, cnbc, fnc). " +
-        "Same form as Dedicated-Screen Channels. Every channel listed in neither box is Auto: a tuner when one is free, the shared window otherwise.",
+        "Same form as Dedicated-Screen Channels; * alone means every channel. When both boxes match a channel, the more specific entry wins, so * here with espn* " +
+        "above sends all but ESPN to the shared window. Every channel listed in neither box is Auto: a tuner when one is free, the shared window otherwise.",
       envVar: "MANORCAST_SHARED_CHANNELS",
       label: "Shared-Window Channels",
       path: "playback.sharedChannels",

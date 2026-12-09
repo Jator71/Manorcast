@@ -24,7 +24,30 @@ export function parseChannelPatterns(text: string): RegExp[] {
 }
 
 /**
- * Decides how a channel captures from the two settings. A channel both settings name captures in the shared window, and an ad-hoc URL (no channel key) is auto.
+ * Scores how closely a setting names a channel: the literal characters of its most specific matching pattern, or -1 when none matches. "espn*" (4) names espn2
+ * more closely than "*" (0), and an exact key more closely still.
+ * @param channelKey - The channel's key.
+ * @param text - The setting's value.
+ * @returns The best matching pattern's literal length, or -1.
+ */
+function matchStrength(channelKey: string, text: string): number {
+
+  let best = -1;
+
+  for(const entry of text.split(/[,\s]+/).map((item) => item.trim()).filter((item) => item !== "")) {
+
+    if(parseChannelPatterns(entry)[0]?.test(channelKey)) {
+
+      best = Math.max(best, entry.replaceAll("*", "").length);
+    }
+  }
+
+  return best;
+}
+
+/**
+ * Decides how a channel captures from the two settings. When both settings name a channel, the more specific pattern wins, so Shared "*" with Dedicated "espn*"
+ * puts every channel but ESPN's in the shared window; a tie goes to the shared window. An ad-hoc URL (no channel key) is auto.
  * @param channelKey - The channel's key, or null for an ad-hoc URL.
  * @param dedicated - The Dedicated-Screen Channels setting.
  * @param shared - The Shared-Window Channels setting.
@@ -37,15 +60,13 @@ export function captureModeFor(channelKey: Nullable<string>, dedicated: string, 
     return "auto";
   }
 
-  if(parseChannelPatterns(shared).some((pattern) => pattern.test(channelKey))) {
+  const sharedStrength = matchStrength(channelKey, shared);
+  const dedicatedStrength = matchStrength(channelKey, dedicated);
 
-    return "shared";
+  if((sharedStrength < 0) && (dedicatedStrength < 0)) {
+
+    return "auto";
   }
 
-  if(parseChannelPatterns(dedicated).some((pattern) => pattern.test(channelKey))) {
-
-    return "dedicated";
-  }
-
-  return "auto";
+  return (dedicatedStrength > sharedStrength) ? "dedicated" : "shared";
 }

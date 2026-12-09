@@ -109,6 +109,9 @@ tuners** change that, each a comma-separated list of channel keys where `*` matc
   uses the shared window.
 - **Shared-Window Channels**, for example `cnn, cnbc, fnc, msnow`: these never take a tuner, which keeps the tuners free for the channels that need 60 fps.
 
+When both lists match a channel, the more specific entry wins (a tie goes to the shared window). So Dedicated `espn*` with Shared `*` puts every
+ESPN channel, ACC Network (`espnacc`) and SEC Network (`espnsec`) included, on a tuner and everything else in the shared window.
+
 The same lists can be set with `MANORCAST_DEDICATED_CHANNELS` and `MANORCAST_SHARED_CHANNELS`. A channel's key is shown in its row on the Channels tab.
 
 Each tuner Chrome uses roughly 300 to 500 MB of memory, so size `MANORCAST_TUNERS` to your machine. The noVNC page shows the main Chrome only: log in there.
