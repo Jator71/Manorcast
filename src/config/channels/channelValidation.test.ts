@@ -633,6 +633,24 @@ describe("validateImportedChannels", () => {
     assert.equal((result.channels["valid-key"] as { tvgShift?: number }).tvgShift, -3);
   });
 
+  test("keeps the identity fields the edit form writes: logoUrl, guideTitle, tags, hdhrEnabled and forceCapture", () => {
+
+    const result = validateImportedChannels({ "valid-key": { forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false,
+      logoUrl: "https://example.com/logo.png", name: "X", tags: [ "Sports", 7, "" ], url: "https://example.com" } }, isKnownProfile);
+
+    assert.equal(result.valid, true);
+    assert.deepEqual(result.channels["valid-key"], { forceCapture: true, guideTitle: "Lane 1", hdhrEnabled: false, logoUrl: "https://example.com/logo.png",
+      name: "X", tags: ["Sports"], url: "https://example.com" });
+  });
+
+  test("rejects a logoUrl that is not an http or https URL", () => {
+
+    const result = validateImportedChannels({ "valid-key": { logoUrl: "javascript:alert(1)", name: "X", url: "https://example.com" } }, isKnownProfile);
+
+    assert.equal(result.valid, false);
+    assert.match(result.errors[0] ?? "", /logoUrl must be an http or https URL/);
+  });
+
   test("rejects duplicate channelNumber across imported channels", () => {
 
     const result = validateImportedChannels({
