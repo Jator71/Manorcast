@@ -10,7 +10,7 @@ import type { Nullable } from "./types/index.ts";
 import type { ResumeStreamData } from "./streaming/packaging/hlsResume.ts";
 import type { Server } from "node:http";
 import type { StreamRegistryEntry } from "./streaming/registry.ts";
-import { closeBrowser } from "./browser/chrome/browserAccess.ts";
+import { closeTunersAndBrowser } from "./manorcast/tunerPool.ts";
 import { flushHealthStateNow } from "./config/services/health/healthFile.ts";
 import { releaseInstanceSlot } from "./instanceSlot.ts";
 import { saveResumeState } from "./streaming/packaging/hlsResume.ts";
@@ -219,7 +219,9 @@ export interface ExitSequenceDeps {
 export const defaultExitSequenceDeps: ExitSequenceDeps = {
 
   clock: systemClock,
-  closeBrowser,
+
+  // ManorCast: the dedicated-screen tuners' Chromes and displays close beside the main Chrome.
+  closeBrowser: closeTunersAndBrowser,
   closeMainServer,
   disposeBackgroundServices,
   exit: (): void => {

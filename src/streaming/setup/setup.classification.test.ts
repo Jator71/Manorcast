@@ -245,6 +245,7 @@ const deps: CreatePageWithCaptureDeps = {
 
     return makeStubPage();
   },
+  openTunerPage: async (): Promise<null> => null,
   reaffirmCaptureSurface: async (): Promise<void> => { /* A failing establishment never reaches the re-affirmation. */ },
   startOverlayHandling: async (): Promise<void> => { /* No overlay poll matters on a failing establishment. */ },
   syncWindowVisibility: async (): Promise<void> => { /* Window presentation is not what this path measures. */ }

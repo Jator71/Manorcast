@@ -25,6 +25,7 @@ services:
       - SCREEN_WIDTH=${SCREEN_WIDTH:-1920}
       - SCREEN_HEIGHT=${SCREEN_HEIGHT:-1080}
       - SCREEN_DEPTH=${SCREEN_DEPTH:-24}
+      - MANORCAST_TUNERS=${MANORCAST_TUNERS:-0} # Dedicated-screen tuners (0 = off, up to 8). Each tuner is its own display and Chrome, about 0.6-1 GB each.
       - LIBVA_DRIVER_NAME=${LIBVA_DRIVER_NAME:-iHD} # Override below with LIBVA_DRIVER_NAME=i965 for older Intel GPUs (pre-Gen 9 aka Skylake).
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:${PORT:-5589}/health"]

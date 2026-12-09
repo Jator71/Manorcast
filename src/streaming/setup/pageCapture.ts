@@ -38,6 +38,7 @@ import { installManifestInterceptor } from "../../browser/network/manifestInterc
 import { loadDocument } from "../../browser/page/navigation.ts";
 import { navigateToPage } from "../../browser/playback/playback.ts";
 import { openSharedWindowTab } from "../../browser/window/tabs.ts";
+import { openTunerPage } from "../../manorcast/tunerPool.ts";
 import { startOverlayHandling } from "../../browser/page/consent.ts";
 import { watchTuneLink } from "../../browser/signIn/linkReading.ts";
 
@@ -217,14 +218,17 @@ export interface CreatePageWithCaptureDeps {
   readonly installActivationHeal: typeof installActivationHeal;
   readonly installStreamPageLogging: typeof installStreamPageLogging;
   readonly openSharedWindowTab: typeof openSharedWindowTab;
+
+  // ManorCast: the dedicated-screen tuner pool a stream's page is opened in when it is on and has a free tuner. See src/manorcast/tuners.ts.
+  readonly openTunerPage: typeof openTunerPage;
   readonly reaffirmCaptureSurface: typeof reaffirmCaptureSurface;
   readonly startOverlayHandling: typeof startOverlayHandling;
   readonly syncWindowVisibility: typeof syncWindowVisibility;
 }
 
 export const defaultCreatePageWithCaptureDeps: CreatePageWithCaptureDeps = { acquireCaptureStream, awaitCaptureVerdict: noteClassifiedCaptureFailure, clock: systemClock,
-  emulateCaptureSurface, getCurrentBrowser, installActivationHeal, installStreamPageLogging, openSharedWindowTab, reaffirmCaptureSurface, startOverlayHandling,
-  syncWindowVisibility };
+  emulateCaptureSurface, getCurrentBrowser, installActivationHeal, installStreamPageLogging, openSharedWindowTab, openTunerPage, reaffirmCaptureSurface,
+  startOverlayHandling, syncWindowVisibility };
 
 /**
  * Answers the first-tune reload option an establishment hands its tune, without the bound establishChannelPlayback states. A tab replacement takes none, because
@@ -332,7 +336,8 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
 
   options.signal.throwIfAborted();
 
-  const page = await deps.openSharedWindowTab(browser, { deps: SHARED_WINDOW_TOPOLOGY });
+  // ManorCast: a dedicated-screen tuner when the pool is on and one is free, and PrismCast's shared window otherwise.
+  const page = (await deps.openTunerPage(settings.qualityPreset)) ?? await deps.openSharedWindowTab(browser, { deps: SHARED_WINDOW_TOPOLOGY });
 
   // Register the page as held in flight: the registry does not record it against the stream until setup finishes, so the mark is what keeps stale page cleanup
   // from closing it mid-tune.

@@ -3052,6 +3052,7 @@ describe("completeStreamSetup - the walk over the real setup", () => {
       installActivationHeal: async (): Promise<void> => { /* The activation heal is not what this path measures. */ },
       installStreamPageLogging: (): void => { /* The page's event logging is not what this path measures. */ },
       openSharedWindowTab: async (): Promise<Page> => makePage("about:blank"),
+      openTunerPage: async (): Promise<null> => null,
       reaffirmCaptureSurface: async (): Promise<void> => { /* The re-affirmation is not what this path measures. */ },
       startOverlayHandling: async (): Promise<void> => { /* No overlay poll matters here. */ },
       syncWindowVisibility: async (): Promise<void> => { /* Window presentation is not what this path measures. */ }

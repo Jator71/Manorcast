@@ -155,6 +155,7 @@ const deps: CreatePageWithCaptureDeps = {
 
     return makeStubPage();
   },
+  openTunerPage: async (): Promise<null> => null,
   reaffirmCaptureSurface: async (page: Page): Promise<void> => {
 
     depsCalls.push("reaffirmCaptureSurface");
@@ -365,7 +366,8 @@ describe("createPageWithCapture - a stream that ends around its open", () => {
         controller.abort(reason);
 
         return page;
-      }
+      },
+      openTunerPage: async (): Promise<null> => null
     };
 
     await assert.rejects(createPageWithCapture({ bitrateMode: "variable", codecString: "avc1.64002A", profile: makeProfile({ staticCapture: true }),

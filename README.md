@@ -70,18 +70,39 @@ To publish a release: set `version` in `package.json`, add its entry at the top 
 | Update check | new PrismCast release on npm | new ManorCast release on GitHub |
 | MPEG-TS playlist | MPEG-TS only through the HDHomeRun tuner | also `GET /playlist/mpegts`: the same playlist and query parameters as `/playlist`, with each channel at `/stream/<channel>` |
 | Logo | the PrismCast prism | the ManorCast "Roofline M" |
+| Capture screen | every stream is a tab in one shared Chrome window | optional dedicated screen per tuner (`MANORCAST_TUNERS`), see below |
+| Frame rate | one setting for every channel | each channel's source rate is learned, and the channel captures at 30 or 60 fps to match |
 
 Environment variables keep their `PRISMCAST_` names (`PRISMCAST_DATA_DIR` and so on), and many log lines and help pages still say PrismCast. That is on
 purpose: it keeps merges from PrismCast small.
+
+## Dedicated-screen tuners
+
+Set `MANORCAST_TUNERS` in `.env` to the number of streams you want to capture on dedicated screens (1 to 8, default 0 = off). Each tuner gets:
+
+- its own virtual display (Xvfb `:70`, `:71` and so on), sized exactly to the quality preset;
+- its own Chrome, with the capture extension and a profile in `tuners/tuner-N` inside the data folder;
+- the main Chrome's cookies, copied in each time a stream starts on it, so your logins carry over.
+
+A stream on a tuner is the only page on its screen, always in front, so Chrome never throttles it as a background tab and it shares no compositor with
+other streams. When every tuner is busy, or one fails to start, the stream falls back to PrismCast's shared window, so a stream never fails because of the
+pool. Tuners start on first use and stay warm for the next stream. Linux only (that includes the Docker image).
+
+Each tuner Chrome uses roughly 300 to 500 MB of memory, so size `MANORCAST_TUNERS` to your machine. The noVNC page shows the main Chrome only: log in there.
+
+## Adaptive frame rate
+
+ManorCast measures each channel's source video 5 and 90 seconds into a stream, and remembers the result in `manorcast-frame-rates.json` in the data folder.
+The next time the channel plays, it captures at 60 fps if the source runs at 55 fps or more, and at 30 fps otherwise, never above the frame rate set in
+ManorCast's settings. A channel that hasn't been measured yet uses the setting.
 
 ## Roadmap
 
 ManorCast 0.2 is being built in steps. Done so far: the PrismCast 2.0.1 base, the changes above and the Docker image. Next:
 
-1. **Dedicated screen per tuner.** Each tuner gets its own virtual display sized exactly to the capture, its own Chrome and its own audio sink, so a stream
-   is never a background tab and doesn't share a compositor with other streams. The aim is steadier 60 fps with several channels playing.
-2. **Login sync across tuners**, so you log in once and every tuner's Chrome profile follows.
-3. **Adaptive frame rate per source** (30 or 60 fps, learned from the source), carried over from ManorCast 1.
+1. ~~**Dedicated screen per tuner.**~~ Done, see above. Audio comes from each tab's own capture, so no per-tuner audio sink is needed.
+2. **Login sync across tuners.** Cookies already follow; this adds site storage, for services that keep their login there.
+3. ~~**Adaptive frame rate per source.**~~ Done, see above.
 4. **Screen-grab capture as a fallback**, with GPU encoding where the container has one.
 5. **Login health alerts** through ntfy or a webhook, and an **external tuner API** for apps such as FastChannels.
 

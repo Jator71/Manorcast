@@ -155,6 +155,7 @@ const deps: CreatePageWithCaptureDeps = {
 
     return stub.page;
   },
+  openTunerPage: async (): Promise<null> => null,
   reaffirmCaptureSurface: async (): Promise<void> => { /* A tune that never completes never reaches the re-affirmation. */ },
   startOverlayHandling: async (): Promise<void> => { /* No overlay poll matters on a tune that never completes. */ },
   syncWindowVisibility: async (): Promise<void> => { /* Window presentation is not what this path measures. */ }
