@@ -1,0 +1,95 @@
+/* ManorCast addition (not part of PrismCast).
+ *
+ * tunerPool.ts: The running process's one dedicated-screen tuner pool, wired to the real Xvfb, Chrome and main browser. See tuners.ts for what a tuner is.
+ */
+
+import { LOG, formatError } from "../utils/index.ts";
+import { TunerPool, readTunerPoolSettings } from "./tuners.ts";
+import { closeBrowser, getBrowserInstance } from "../browser/chrome/browserAccess.ts";
+import type { Nullable } from "../types/index.ts";
+import type { Page } from "puppeteer-core";
+import { buildLaunchOptions } from "../browser/chrome/launchOptions.ts";
+import { existsSync } from "node:fs";
+import { getDataDir } from "../config/paths.ts";
+import { getPresetViewportFor } from "../config/settings/presets.ts";
+import { launch } from "puppeteer-core";
+import { launchWithCaptureExtension } from "../capture/index.ts";
+import path from "node:path";
+import { seedProfilePreferences } from "../browser/chrome/profileSeed.ts";
+import { spawn } from "node:child_process";
+import { systemClock } from "homebridge-plugin-utils";
+
+let pool: Nullable<TunerPool> = null;
+
+/**
+ * The process's tuner pool, created on first use from the environment.
+ * @returns The pool.
+ */
+export function getTunerPool(): TunerPool {
+
+  pool ??= new TunerPool(readTunerPoolSettings(), {
+
+    delay: async (ms: number): Promise<void> => systemClock.delay(ms),
+    exists: existsSync,
+    launch,
+    launchCapture: launchWithCaptureExtension,
+    launchOptions: buildLaunchOptions,
+    mainBrowser: getBrowserInstance,
+    platform: process.platform,
+    profileRoot: () => path.join(getDataDir(), "tuners"),
+    seedProfile: (profileDir: string): void => {
+
+      seedProfilePreferences(profileDir, false);
+    },
+    spawnXvfb: (args: string[]) => spawn("Xvfb", args, { detached: false, stdio: "ignore" })
+  });
+
+  return pool;
+}
+
+/**
+ * Opens a stream's page on a free dedicated-screen tuner.
+ * @param qualityPreset - The stream's quality preset, from its settings snapshot, which sets the tuner's screen size.
+ * @returns The page, or null when the pool is off or has no free tuner that starts, so the caller opens the page in PrismCast's shared window.
+ */
+export async function openTunerPage(qualityPreset: string): Promise<Nullable<Page>> {
+
+  const tuners = getTunerPool();
+  const lease = await tuners.acquire(getPresetViewportFor(qualityPreset));
+
+  if(!lease) {
+
+    return null;
+  }
+
+  try {
+
+    const page = await tuners.openPage(lease);
+
+    LOG.info("Capturing on dedicated-screen tuner %d.", lease.index + 1);
+
+    return page;
+  } catch(error) {
+
+    LOG.warn("Could not open a page on dedicated-screen tuner %d, so this stream uses the shared window: %s.", lease.index + 1, formatError(error));
+
+    return null;
+  }
+}
+
+/**
+ * Stops the tuner pool, if one was created. Called during shutdown.
+ */
+export async function closeTunerPool(): Promise<void> {
+
+  await pool?.close();
+}
+
+/**
+ * Closes the dedicated-screen tuners and then the main Chrome, the exit sequence's browser close step.
+ */
+export async function closeTunersAndBrowser(): Promise<void> {
+
+  await closeTunerPool();
+  await closeBrowser();
+}

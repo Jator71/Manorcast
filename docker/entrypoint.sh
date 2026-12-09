@@ -81,6 +81,9 @@ if [ "${DISABLE_DRI3}" != "false" ]; then
   VFBCOMMAND=""
 fi
 
+# ManorCast: dedicated-screen tuners (MANORCAST_TUNERS) start their own Xvfb displays with the same GPU backing as the main display.
+export MANORCAST_TUNER_XVFB_ARGS="${MANORCAST_TUNER_XVFB_ARGS:-${VFBCOMMAND}}"
+
 # Ensure the DRI render node is accessible.
 if [ -e /dev/dri/renderD128 ]; then
   chmod g+rw /dev/dri/renderD128 2>/dev/null || true

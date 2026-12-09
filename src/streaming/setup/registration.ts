@@ -19,6 +19,7 @@ import type { Nullable } from "../../types/index.ts";
 import type { Request } from "express";
 import type { StreamTarget } from "../sources/attempt.ts";
 import { armPreroll } from "../packaging/preroll.ts";
+import { captureFrameRateFor } from "../../manorcast/frameRate.ts";
 import { completeStreamSetup } from "./completion.ts";
 import { defaultInitializeStreamDeps } from "./streamDeps.ts";
 import { describeSetupFailure } from "../requests/refusals.ts";
@@ -240,7 +241,10 @@ export function createPendingEntry({ clock = systemClock, ...options }: CreatePe
   // the setup ceiling, the placeholder's settle and the access stamp count from.
   const now = clock.now();
   const startMonotonic = clock.monotonic();
-  const settings = snapshotStreamSettings(CONFIG);
+  const configured = snapshotStreamSettings(CONFIG);
+
+  // ManorCast: the stream captures at the frame rate learned for the source its tune reaches first, at most the Frame Rate setting. See manorcast/frameRate.ts.
+  const settings = Object.freeze({ ...configured, frameRate: captureFrameRateFor(first?.key ?? null, configured.frameRate) });
 
   /* The stream's capture surface is fitted beneath the preset its settings name to the size the source its tune reaches first has delivered, held to that
    * source's domain, and its codec is decided from the allowlist its settings carry. The surface and the codec read the stream's own copy, so a save

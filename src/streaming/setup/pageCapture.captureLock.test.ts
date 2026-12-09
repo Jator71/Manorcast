@@ -79,6 +79,7 @@ const deps: CreatePageWithCaptureDeps = {
 
     return makeClosedStubPage();
   },
+  openTunerPage: async (): Promise<null> => null,
   reaffirmCaptureSurface: async (): Promise<void> => { /* The closed-page path never reaches the establishment's re-affirmation. */ },
   startOverlayHandling: async (): Promise<void> => { /* No overlay poll runs on the closed-page path. */ },
   syncWindowVisibility: async (): Promise<void> => { /* Window presentation is not what this path measures. */ }

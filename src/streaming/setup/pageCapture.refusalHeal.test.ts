@@ -121,6 +121,7 @@ const deps: CreatePageWithCaptureDeps = {
 
     return makeStubPage();
   },
+  openTunerPage: async (): Promise<null> => null,
   reaffirmCaptureSurface: async (): Promise<void> => { /* No compositor to re-affirm against. */ },
   startOverlayHandling: async (): Promise<void> => { /* No overlays on a stub page. */ },
   syncWindowVisibility: async (): Promise<void> => { /* Window presentation is not what these rows measure. */ }

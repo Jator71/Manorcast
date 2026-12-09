@@ -27,7 +27,7 @@ import type { ResolvedEncoder } from "./capture/index.ts";
 import type { ResumeStreamData } from "./streaming/packaging/hlsResume.ts";
 import type { Server } from "node:http";
 import assert from "node:assert/strict";
-import { closeBrowser } from "./browser/chrome/browserAccess.ts";
+import { closeTunersAndBrowser } from "./manorcast/tunerPool.ts";
 import { createServer } from "node:http";
 import { flushHealthStateNow } from "./config/services/health/healthFile.ts";
 import { getAllStreams } from "./streaming/registry.ts";
@@ -670,7 +670,7 @@ describe("defaultExitSequenceDeps", () => {
   test("every default port but the exit and the latch is the function its own module exports", () => {
 
     assert.equal(defaultExitSequenceDeps.clock, systemClock, "the clock is the system clock");
-    assert.equal(defaultExitSequenceDeps.closeBrowser, closeBrowser, "the browser close is the browser module's own");
+    assert.equal(defaultExitSequenceDeps.closeBrowser, closeTunersAndBrowser, "the browser close is ManorCast's, closing the tuners and then the browser");
     assert.equal(defaultExitSequenceDeps.closeMainServer, closeMainServer, "the server close is this module's own");
     assert.equal(defaultExitSequenceDeps.disposeBackgroundServices, disposeBackgroundServices, "the background disposal is this module's own");
     assert.equal(defaultExitSequenceDeps.flushHealthStateNow, flushHealthStateNow, "the health flush is the health module's own");
