@@ -81,6 +81,9 @@ export interface CreatePageWithCaptureOptions {
 
   // The bitrate mode the stream asks its captures for, the one its registry entry carries, so every capture a stream establishes, its tab replacements included,
   // asks for the mode the stream started with.
+  // ManorCast: the key of the channel the stream plays, which decides whether it captures on a dedicated-screen tuner. Omitted for an ad-hoc URL, which is Auto.
+  readonly channelKey?: Nullable<string>;
+
   bitrateMode: VideoBitrateMode;
 
   // The stream's capture codec string, the one its registry entry carries, so every capture a stream establishes, its tab replacements included, encodes in the
@@ -337,7 +340,8 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
   options.signal.throwIfAborted();
 
   // ManorCast: a dedicated-screen tuner when the pool is on and one is free, and PrismCast's shared window otherwise.
-  const page = (await deps.openTunerPage(settings.qualityPreset)) ?? await deps.openSharedWindowTab(browser, { deps: SHARED_WINDOW_TOPOLOGY });
+  const page = (await deps.openTunerPage(settings.qualityPreset, options.channelKey ?? null)) ??
+    await deps.openSharedWindowTab(browser, { deps: SHARED_WINDOW_TOPOLOGY });
 
   // Register the page as held in flight: the registry does not record it against the stream until setup finishes, so the mark is what keeps stale page cleanup
   // from closing it mid-tune.

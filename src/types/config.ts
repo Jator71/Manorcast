@@ -64,6 +64,10 @@ export interface PlaybackConfig {
   // initialization before we begin monitoring playback health.
   channelSwitchDelay: number;
 
+  // ManorCast: the channels that capture on a dedicated-screen tuner whenever one is free, as comma-separated channel keys, each of which may end in * to match
+  // every key starting with it (e.g. "espn*, acc*"). Empty names none.
+  dedicatedChannels: string;
+
   // Time in milliseconds to wait for iframe content to initialize before searching for video elements. When video is embedded in an iframe, the iframe document
   // loads asynchronously after the parent page. Searching too early returns no results.
   iframeInitDelay: number;
@@ -79,6 +83,10 @@ export interface PlaybackConfig {
   // Time window in milliseconds for tracking page reload frequency. Page reloads within this window count toward the maxPageReloads limit. After the window
   // expires, the reload counter resets.
   pageReloadWindow: number;
+
+  // ManorCast: the channels that always capture in the shared window, never on a tuner, in the same form as dedicatedChannels. A channel both lists name
+  // captures in the shared window. Every channel neither names is Auto: a tuner when one is free, the shared window otherwise.
+  sharedChannels: string;
 
   // The longest time in milliseconds to wait after reloading the video source for the reloaded video to become ready to play (readyState 3) before playback
   // restarts and monitoring resumes. Source reloads (resetting video.src and calling load()) require time for the player to reinitialize its internal state and

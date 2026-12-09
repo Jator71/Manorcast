@@ -5,6 +5,7 @@
 
 import { LOG, formatError } from "../utils/index.ts";
 import { TunerPool, readTunerPoolSettings } from "./tuners.ts";
+import { captureModeFor } from "./captureMode.ts";
 import { closeBrowser, getBrowserInstance } from "../browser/chrome/browserAccess.ts";
 import type { Nullable } from "../types/index.ts";
 import type { Page } from "puppeteer-core";
@@ -52,16 +53,36 @@ export function getTunerPool(): TunerPool {
 }
 
 /**
- * Opens a stream's page on a free dedicated-screen tuner.
+ * Opens a stream's page on a free dedicated-screen tuner, unless the channel is set to the shared window.
  * @param qualityPreset - The stream's quality preset, from its settings snapshot, which sets the tuner's screen size.
- * @returns The page, or null when the pool is off or has no free tuner that starts, so the caller opens the page in PrismCast's shared window.
+ * @param channelKey - The channel's key, which the Dedicated-Screen and Shared-Window Channels settings match, or null for an ad-hoc URL.
+ * @returns The page, or null when the channel is set to the shared window, the pool is off, or no free tuner starts, so the caller opens the page in the shared
+ *   window.
  */
-export async function openTunerPage(qualityPreset: string): Promise<Nullable<Page>> {
+export async function openTunerPage(qualityPreset: string, channelKey: Nullable<string> = null): Promise<Nullable<Page>> {
 
   const tuners = getTunerPool();
+  const mode = captureModeFor(channelKey, CONFIG.playback.dedicatedChannels, CONFIG.playback.sharedChannels);
+
+  if(mode === "shared") {
+
+    if(tuners.enabled) {
+
+      LOG.info("%s is set to the shared window, so it does not take a dedicated-screen tuner.", channelKey ?? "This stream");
+    }
+
+    return null;
+  }
+
   const lease = await tuners.acquire(getPresetViewportFor(qualityPreset));
 
   if(!lease) {
+
+    if((mode === "dedicated") && tuners.enabled) {
+
+      LOG.warn("%s is set to a dedicated-screen tuner, but none is free, so it uses the shared window. Set more channels to the shared window, or raise " +
+        "MANORCAST_TUNERS.", channelKey ?? "This stream");
+    }
 
     return null;
   }

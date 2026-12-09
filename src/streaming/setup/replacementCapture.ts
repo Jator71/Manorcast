@@ -319,6 +319,7 @@ export function createTabReplacementHandler(
       captureResult = await deps.createPageWithCapture({
 
         bitrateMode: stream.bitrateMode,
+        channelKey: stream.channelName,
         codecString: stream.codecString,
         profile,
         settings: stream.settings,
