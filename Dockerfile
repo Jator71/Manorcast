@@ -1,5 +1,6 @@
-# PrismCast Docker image. Published to ghcr.io/hjdhjd/prismcast on each release.
-# docker pull ghcr.io/hjdhjd/prismcast:latest
+# ManorCast Docker image (a fork of PrismCast by HJD). Published to ghcr.io/jator71/manorcast on each release, or build it yourself from this folder:
+# docker pull ghcr.io/jator71/manorcast:latest
+# docker build -t manorcast:local .
 FROM lscr.io/linuxserver/xvfb:debiantrixie AS xvfb
 
 FROM debian:trixie-slim
@@ -76,7 +77,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Google Chrome. Chromium is not supported - PrismCast requires Google Chrome for its capture extension.
+# Install Google Chrome. Chromium is not supported - ManorCast (like PrismCast) requires Google Chrome for its capture extension.
 RUN wget -q -O /tmp/google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
     && apt-get update \
     && apt-get install -y /tmp/google-chrome.deb \
@@ -99,10 +100,15 @@ RUN sed -i 's/^Components: main$/Components: main contrib non-free non-free-firm
     vainfo \
     && rm -rf /var/lib/apt/lists/*
 
-# Install PrismCast globally from npm. A release build passes the version its tag names, so the image always holds the version it is tagged with, and a version the
-# registry does not serve fails the build rather than packaging the release before it. A build that passes none installs the latest release.
-ARG PRISMCAST_VERSION=latest
-RUN npm install -g prismcast@${PRISMCAST_VERSION}
+# ManorCast is not published to npm: build this source tree and install the packed result globally.
+COPY . /tmp/manorcast-src
+RUN cd /tmp/manorcast-src \
+    && npm ci --ignore-scripts --no-audit --no-fund \
+    && npm run build \
+    && npm pack --pack-destination /tmp \
+    && npm install -g --no-audit --no-fund /tmp/manorcast-*.tgz \
+    && cd / \
+    && rm -rf /tmp/manorcast-src /tmp/manorcast-*.tgz /root/.npm
 
 # Install the Chrome wrapper that passes --no-sandbox for container environments and enables Intel VA-API hardware video encoding.
 COPY docker/chrome-no-sandbox.sh /usr/local/bin/chrome-no-sandbox
@@ -129,11 +135,11 @@ ENV DISABLE_ZINK=false
 ENV DISABLE_DRI3=false
 
 # Data persistence. Mount a volume at the data directory to preserve configuration, Chrome profile, and logs across container recreations:
-#   docker run -v prismcast-data:/root/.prismcast ...
+#   docker run -v manorcast-data:/root/.manorcast ...
 # Custom directories are supported via PRISMCAST_DATA_DIR, PRISMCAST_CHROME_DATA_DIR, and PRISMCAST_LOG_FILE environment variables.
 
 # Expose the TCP ports the container serves.
-# 5589 - PrismCast web UI and streaming.
+# 5589 - ManorCast web UI and streaming (HLS and MPEG-TS).
 # 5900 - VNC server for direct VNC client access.
 # 6080 - noVNC web interface for browser-based Chrome access.
 # 5004 - HDHomeRun emulation.
@@ -141,9 +147,9 @@ ENV DISABLE_DRI3=false
 # NAT... clients that rely on auto-discovery (Plex, Channels DVR) need host networking for that path to work.
 EXPOSE 5589 5900 6080 5004
 
-# Health check verifies that the PrismCast web server is responding.
+# Health check verifies that the ManorCast web server is responding.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s \
     CMD wget -q --spider http://localhost:5589/health || exit 1
 
-# Use the entrypoint script to start Xvfb, x11vnc, noVNC, and PrismCast.
+# Use the entrypoint script to start Xvfb, x11vnc, noVNC, and ManorCast.
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]

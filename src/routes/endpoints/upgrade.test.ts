@@ -99,9 +99,9 @@ beforeEach(() => {
 
     // Return a fake "latest version" response for the npm registry lookup, leaving everything else to the real fetch (e.g., the test server itself). The init
     // argument carries the method, body, and headers; without forwarding it, POST requests would silently degrade to GET and produce 404 from the test server.
-    if(url.startsWith("https://registry.npmjs.org/")) {
+    if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
 
-      return new Response(JSON.stringify({ "dist-tags": { latest: "99.99.99" } }), {
+      return new Response(JSON.stringify({ "tag_name": "99.99.99" }), {
 
         headers: { "content-type": "application/json" },
         status: 200
@@ -165,9 +165,9 @@ describe("setupUpgradeEndpoint - GET /upgrade/info", () => {
 
       const url = (typeof input === "string") ? input : (input instanceof URL) ? input.toString() : input.url;
 
-      if(url.startsWith("https://registry.npmjs.org/")) {
+      if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
 
-        return new Response(JSON.stringify({ "dist-tags": { latest: "0.0.1" } }), { status: 200 });
+        return new Response(JSON.stringify({ "tag_name": "0.0.1" }), { status: 200 });
       }
 
       return originalFetch(input, init);
@@ -186,7 +186,7 @@ describe("setupUpgradeEndpoint - GET /upgrade/info", () => {
 
       const url = (typeof input === "string") ? input : (input instanceof URL) ? input.toString() : input.url;
 
-      if(url.startsWith("https://registry.npmjs.org/")) {
+      if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
 
         return new Response("server error", { status: 500 });
       }

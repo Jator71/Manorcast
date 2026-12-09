@@ -13,11 +13,11 @@ describe("identity constants", () => {
 
   test("SERVICE_ID is the documented reverse-DNS bundle identifier", () => {
 
-    assert.equal(SERVICE_ID, "com.github.hjdhjd.prismcast");
+    assert.equal(SERVICE_ID, "com.github.jator71.manorcast");
   });
 
   test("SERVICE_NAME is the documented human-readable product name", () => {
 
-    assert.equal(SERVICE_NAME, "PrismCast");
+    assert.equal(SERVICE_NAME, "ManorCast");
   });
 });

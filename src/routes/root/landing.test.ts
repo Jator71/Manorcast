@@ -132,14 +132,14 @@ describe("setupRootEndpoint", () => {
 
   test("registers the GET / route and the response is a complete HTML document", async () => {
 
-    // The landing page is built from generatePageWrapper("PrismCast", ...) which emits a full <!DOCTYPE html> wrapper. The body contains the page-level chrome
+    // The landing page is built from generatePageWrapper("ManorCast", ...) which emits a full <!DOCTYPE html> wrapper. The body contains the page-level chrome
     // the route handler assembles: tab bar, header, status container.
     const res = await fetch(urlFor("/"));
     const body = await res.text();
 
     assert.equal(res.status, 200, "GET / should return 200");
     assert.match(body, /<!DOCTYPE html>/i, "should be a full HTML document");
-    assert.match(body, /<title>[^<]*PrismCast[^<]*<\/title>/, "title should mention PrismCast");
+    assert.match(body, /<title>[^<]*ManorCast[^<]*<\/title>/, "title should mention PrismCast");
   });
 
   test("sends Cache-Control: no-cache, so the page revalidates on every load", async () => {
@@ -159,7 +159,7 @@ describe("setupRootEndpoint", () => {
 
     assert.match(body, /<header class="header">/, "the bar is the page's header element");
     assert.match(body, /<img src="\/logo\.svg"/, "logo img present");
-    assert.match(body, /<span class="brand-name">PrismCast<\/span>/, "the brand's name present");
+    assert.match(body, /<span class="brand-name">ManorCast<\/span>/, "the brand's name present");
     assert.match(body, /class="version-container"/, "version container present");
   });
 

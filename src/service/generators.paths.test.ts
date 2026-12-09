@@ -67,7 +67,7 @@ const FAKE_PLIST = [
   "<plist version=\"1.0\">",
   "<dict>",
   "  <key>Label</key>",
-  "  <string>com.github.hjdhjd.prismcast</string>",
+  "  <string>com.github.jator71.manorcast</string>",
   "  <key>ProgramArguments</key>",
   "  <array>",
   "    <string>/opt/homebrew/bin/node</string>",

@@ -328,7 +328,7 @@ describe("saveConfiguration - a refused save writes nothing and moves nothing", 
     }), { message: "hdhr.friendlyName holds an object, which this setting does not accept.", name: "ConfigurationRejectedError" });
 
     assert.equal(store.writes, writesBefore, "nothing was written");
-    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "PrismCast");
+    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "ManorCast");
   });
 
   test("a list at a setting that takes a single value is refused by name, with nothing written and CONFIG unchanged", async () => {
@@ -341,7 +341,7 @@ describe("saveConfiguration - a refused save writes nothing and moves nothing", 
     }), { message: "hdhr.friendlyName holds a list, which this setting does not accept.", name: "ConfigurationRejectedError" });
 
     assert.equal(store.writes, writesBefore, "nothing was written");
-    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "PrismCast");
+    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "ManorCast");
   });
 
   test("a monitor interval below its floor is refused by name, with nothing written and CONFIG unchanged", async () => {

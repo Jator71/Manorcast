@@ -752,7 +752,7 @@ describe("the pending view of the gap", () => {
       [ { ...settingAt("server.port"), type: "integer" }, "Default: " + (5589).toLocaleString() ],
       [ settingAt("hdhr.enabled"), "Default: on" ],
       [ { ...settingAt("hdhr.enabled"), path: "channels.setupCompleted" }, "Default: off" ],
-      [ { ...settingAt("hdhr.friendlyName"), displayUnit: "seconds" }, "Default: PrismCast seconds" ],
+      [ { ...settingAt("hdhr.friendlyName"), displayUnit: "seconds" }, "Default: ManorCast seconds" ],
       [ settingAt("logging.httpLogLevel"), "Default: errors" ],
       [ settingAt("streaming.qualityPreset"), "Default: " + DEFAULT_PRESET.name ]
     ];

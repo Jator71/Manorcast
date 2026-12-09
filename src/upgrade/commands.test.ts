@@ -142,7 +142,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
     assert.equal(exitCode, 0);
     assert.equal(cap.fetchCalls, 0, "--help must not fetch the registry");
     assert.equal(cap.performUpgradeCalls.length, 0, "--help must not run any upgrade command");
-    assert.match(cap.stdout.join("\n"), /Usage: prismcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
   });
 
   test("-h is an alias for --help", async () => {
@@ -151,7 +151,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
 
     await handleUpgradeCommand(["-h"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Usage: prismcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
     assert.equal(cap.fetchCalls, 0);
   });
 
@@ -161,7 +161,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
 
     await handleUpgradeCommand(["help"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Usage: prismcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
   });
 
   test("usage block lists --check, --force, and --help", async () => {
@@ -473,7 +473,7 @@ describe("handleUpgradeCommand - upgrade execution failure", () => {
 
 describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
-  test("prints 'Run prismcast upgrade' when an upgrade is available", async () => {
+  test("prints 'Run manorcast upgrade' when an upgrade is available", async () => {
 
     const cap = makeUpgradeContext({
 
@@ -485,7 +485,7 @@ describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /Run 'prismcast upgrade' to upgrade/);
+    assert.match(text, /Run 'manorcast upgrade' to upgrade/);
     assert.equal(cap.performUpgradeCalls.length, 0, "--check must never invoke the lifecycle");
   });
 
@@ -512,7 +512,7 @@ describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
     await handleUpgradeCommand(["--check"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Run 'prismcast upgrade --force'/);
+    assert.match(cap.stdout.join("\n"), /Run 'manorcast upgrade --force'/);
   });
 });
 

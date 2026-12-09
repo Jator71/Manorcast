@@ -208,8 +208,8 @@ describe("setupAssetEndpoints - the app icons and the web manifest", () => {
     assert.deepEqual({ cache: first.headers.get("cache-control"), type: first.headers.get("content-type") }, { cache: "no-cache",
       type: "application/manifest+json" }, "the manifest answers as itself, revalidated on each load");
     assert.deepEqual({ background: manifest.background_color, display: manifest.display, name: manifest.name, scope: manifest.scope,
-      shortName: manifest.short_name, startUrl: manifest.start_url, theme: manifest.theme_color }, { background: color, display: "standalone", name: "PrismCast",
-      scope: "/", shortName: "PrismCast", startUrl: "/", theme: color }, "the manifest names the app, opens at the site root and takes the page's color");
+      shortName: manifest.short_name, startUrl: manifest.start_url, theme: manifest.theme_color }, { background: color, display: "standalone", name: "ManorCast",
+      scope: "/", shortName: "ManorCast", startUrl: "/", theme: color }, "the manifest names the app, opens at the site root and takes the page's color");
     assert.deepEqual(manifest.icons, [
       { purpose: "any", sizes: "192x192", src: "/icons/favicon-192x192.png", type: "image/png" },
       { purpose: "any", sizes: "512x512", src: "/icons/favicon-512x512.png", type: "image/png" },

@@ -107,6 +107,9 @@ export function apiRoutes(): readonly ApiRoute[] {
       "<code>?direction=</code> overrides sort direction (<code>asc</code> or <code>desc</code>). ",
       "<code>?tag=</code> keeps the channels with any of the listed tags, or leaves them out when each starts with <code>", PLAYLIST_FILTER.excludeMark, "</code>. ",
       "All parameters are optional and can be combined."), group: "api-playlist", linked: true, method: "GET", path: "/playlist" },
+    { description: html("The same playlist with each channel pointing at its MPEG-TS stream (<code>/stream/:name</code>) instead of HLS, for IPTV clients that ",
+      "handle a continuous transport stream better, such as Jellyfin, Dispatcharr or VLC. Takes the same query parameters as <code>/playlist</code>; ",
+      "<code>?fallback=off</code> applies to HLS streams only. Added by ManorCast."), group: "api-playlist", linked: true, method: "GET", path: "/playlist/mpegts" },
 
     // Channels.
     { description: html("Create a new user channel. Body is the channel object (<code>key</code>, <code>name</code>, <code>url</code>, and optional fields). ",

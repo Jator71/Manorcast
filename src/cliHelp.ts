@@ -118,13 +118,13 @@ export function renderUsage(): string {
 
   return [
 
-    "Usage: prismcast [command] [options]",
+    "Usage: manorcast [command] [options]",
     "",
     "Commands:",
     "  service                         Manage PrismCast as a system service",
-    "                                  Run 'prismcast service --help' for details",
+    "                                  Run 'manorcast service --help' for details",
     "  upgrade                         Upgrade PrismCast to the latest version",
-    "                                  Run 'prismcast upgrade --help' for details",
+    "                                  Run 'manorcast upgrade --help' for details",
     "",
     "Options:",
     "  -c, --console                   Log to console instead of file (for Docker or debugging)",
@@ -142,7 +142,7 @@ export function renderUsage(): string {
     "Common Environment Variables:",
     ...COMMON_VARIABLES.map((name) => "  " + name.padEnd(DESCRIPTION_COLUMN - 2) + (summaries.get(name) ?? "")),
     "",
-    "  Run 'prismcast --list-env' for a complete list of all environment variables."
+    "  Run 'manorcast --list-env' for a complete list of all environment variables."
   ].join("\n");
 }
 

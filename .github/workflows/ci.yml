@@ -3,6 +3,7 @@ name: "Continuous Integration"
 on:
   pull_request:
   push:
+    branches: [ main ]
   release:
     types: [ published ]
   workflow_dispatch:
@@ -12,31 +13,75 @@ on:
         required: false
         default: "dev"
 
-# OIDC-related permissions for trusted publishing to NPMJS and GitHub Container Registry. The reusable workflow scopes id-token to the publish job, but GitHub
-# requires the caller to grant the ceiling of permissions the reusable workflow can claim.
 permissions:
   contents: read
-  id-token: write
-  packages: write
 
 jobs:
 
-  # Build validation and npm publishing are handled by the reusable workflow.
+  # Lint, typecheck, build and unit-test the source tree. ManorCast is not published to npm.
   ci:
-    uses: hjdhjd/github-workflows/.github/workflows/nodejs-ci.yml@main
-    secrets: inherit
+    name: "Build and test"
+    runs-on: ubuntu-latest
 
-  # Publish the Docker image to GitHub Container Registry.
+    steps:
+
+      - name: Checkout the repository.
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js.
+        uses: actions/setup-node@v6
+        with:
+          # The test suite uses `using` declarations, which need Node.js 24 or later. The app itself runs on 22.20 or later.
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies.
+        run: npm ci --ignore-scripts
+
+      - name: Lint.
+        run: npm run lint
+
+      - name: Typecheck.
+        run: npm run typecheck
+
+      - name: Build.
+        run: npm run build
+
+      - name: Unit tests.
+        run: npm test
+
+  # Build the Docker image on every pull request without pushing it, so a broken Dockerfile shows up before a release.
+  docker-build:
+    name: "Build Docker image"
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout the repository.
+        uses: actions/checkout@v6
+
+      - name: Build the Docker image.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+
+  # Build and publish the Docker image to GitHub Container Registry on a published release, or on a manual run.
   publish-docker:
     name: "Publish Docker image"
     needs: ci
 
-    # Publish after CI succeeds on release events, or on manual workflow dispatch.
     if: |
       (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')) ||
       github.event_name == 'workflow_dispatch'
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
 
@@ -50,77 +95,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract version from tag.
-        id: version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+      # Container image names must be lowercase, and the repository is Jator71/Manorcast.
+      - name: Work out the image name and version.
+        id: meta
+        run: |
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "VERSION=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push Docker image.
         uses: docker/build-push-action@v7
         with:
-
-          # A release installs the version its tag names, and a manual build installs the latest release.
-          build-args: |
-            PRISMCAST_VERSION=${{ github.event_name == 'release' && steps.version.outputs.VERSION || 'latest' }}
           context: .
+          platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:${{ inputs.docker_tag || steps.version.outputs.VERSION }}
-            ${{ github.event_name == 'release' && format('ghcr.io/{0}:latest', github.repository) || '' }}
-
-  # Update the Homebrew formula in the tap repository.
-  publish-homebrew:
-    name: "Update Homebrew formula"
-    needs: ci
-
-    # Update only on release events with a version tag.
-    if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v')
-
-    runs-on: ubuntu-latest
-
-    steps:
-
-      - name: Extract version from tag.
-        id: version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
-
-      - name: Download the published tarball and compute sha256.
-        id: npm
-        run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-
-          # The publish job ends only once the registry lists the version, so the tarball is downloaded once, with no polling ahead of it. A download that fails stops
-          # the job rather than being hashed, and the file is held to the checksum the registry publishes for the version before the formula takes its hash.
-          URL=$(npm view "prismcast@${VERSION}" dist.tarball)
-          EXPECTED=$(npm view "prismcast@${VERSION}" dist.shasum)
-
-          curl -fsSL --retry 5 --retry-delay 10 "$URL" -o prismcast.tgz
-          echo "${EXPECTED}  prismcast.tgz" | sha1sum -c -
-
-          SHA256=$(sha256sum prismcast.tgz | cut -d " " -f 1)
-          echo "SHA256=${SHA256}" >> $GITHUB_OUTPUT
-          echo "URL=${URL}" >> $GITHUB_OUTPUT
-
-      - name: Update Homebrew formula.
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-        run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
-          SHA256="${{ steps.npm.outputs.SHA256 }}"
-          URL="${{ steps.npm.outputs.URL }}"
-
-          # Fetch the current formula content and its git sha in a single API call to avoid race conditions.
-          RESPONSE=$(gh api repos/hjdhjd/homebrew-prismcast/contents/Formula/prismcast.rb --jq '{content, sha}')
-          FORMULA=$(echo "$RESPONSE" | jq -r '.content' | base64 -d)
-          FORMULA_SHA=$(echo "$RESPONSE" | jq -r '.sha')
-
-          # Update the url and sha256 lines in the formula.
-          FORMULA=$(echo "$FORMULA" | sed "s|url \"https://registry.npmjs.org/prismcast/-/prismcast-.*\.tgz\"|url \"${URL}\"|")
-          FORMULA=$(echo "$FORMULA" | sed "s|sha256 \".*\"|sha256 \"${SHA256}\"|")
-
-          # Push the updated formula via the GitHub Contents API.
-          ENCODED=$(echo "$FORMULA" | base64 -w 0)
-          gh api repos/hjdhjd/homebrew-prismcast/contents/Formula/prismcast.rb \
-            -X PUT \
-            -f message="Update PrismCast to ${VERSION}." \
-            -f content="${ENCODED}" \
-            -f sha="${FORMULA_SHA}"
+            ${{ steps.meta.outputs.IMAGE }}:${{ inputs.docker_tag || steps.meta.outputs.VERSION }}
+            ${{ github.event_name == 'release' && format('{0}:latest', steps.meta.outputs.IMAGE) || '' }}

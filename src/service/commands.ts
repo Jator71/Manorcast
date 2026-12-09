@@ -81,7 +81,7 @@ export interface ServiceContext {
   readonly stdout: (line: string) => void;
 }
 
-/* These handlers implement the `prismcast service` subcommands for managing PrismCast as a system service. Each handler prints its output through the context's
+/* These handlers implement the `manorcast service` subcommands for managing PrismCast as a system service. Each handler prints its output through the context's
  * stdout/stderr writers and returns an exit code; the dispatcher returns to the CLI bootstrap which calls process.exit.
  */
 
@@ -111,7 +111,7 @@ function printStalePathWarning(ctx: ServiceContext): void {
     ctx.stderr("  Entry point:  " + staleResult.entryPoint + " (not found)");
   }
 
-  ctx.stderr("Run 'prismcast service restart' to update the service file.");
+  ctx.stderr("Run 'manorcast service restart' to update the service file.");
 }
 
 /**
@@ -120,7 +120,7 @@ function printStalePathWarning(ctx: ServiceContext): void {
  */
 export function printServiceUsage(ctx: ServiceContext = createDefaultServiceContext()): void {
 
-  ctx.stdout("Usage: prismcast service <command> [options]");
+  ctx.stdout("Usage: manorcast service <command> [options]");
   ctx.stdout("");
   ctx.stdout("Commands:");
   ctx.stdout("  install [--force]   Install " + SERVICE_NAME + " as a user service");
@@ -159,7 +159,7 @@ export async function handleInstall(force: boolean, ctx: ServiceContext = create
   if(isInstalled && !force) {
 
     ctx.stderr("Error: " + SERVICE_NAME + " service is already installed.");
-    ctx.stderr("Use --force to reinstall, or run 'prismcast service uninstall' first.");
+    ctx.stderr("Use --force to reinstall, or run 'manorcast service uninstall' first.");
 
     return 1;
   }
@@ -200,9 +200,9 @@ export async function handleInstall(force: boolean, ctx: ServiceContext = create
       ctx.stdout("Useful commands:");
       ctx.stdout("  View logs:        tail -f " + path.join(ctx.getDataDir(), "prismcast.log"));
       ctx.stdout("  View service log: tail -f " + path.join(ctx.getDataDir(), "service-stdout.log"));
-      ctx.stdout("  Stop service:     prismcast service stop");
-      ctx.stdout("  Start service:    prismcast service start");
-      ctx.stdout("  Status:           prismcast service status");
+      ctx.stdout("  Stop service:     manorcast service stop");
+      ctx.stdout("  Start service:    manorcast service start");
+      ctx.stdout("  Status:           manorcast service status");
 
       break;
     }
@@ -214,9 +214,9 @@ export async function handleInstall(force: boolean, ctx: ServiceContext = create
       ctx.stdout("Useful commands:");
       ctx.stdout("  View logs:     tail -f " + path.join(ctx.getDataDir(), "prismcast.log"));
       ctx.stdout("  View journal:  journalctl --user -u prismcast -f");
-      ctx.stdout("  Stop service:  prismcast service stop");
-      ctx.stdout("  Start service: prismcast service start");
-      ctx.stdout("  Status:        prismcast service status");
+      ctx.stdout("  Stop service:  manorcast service stop");
+      ctx.stdout("  Start service: manorcast service start");
+      ctx.stdout("  Status:        manorcast service status");
 
       break;
     }
@@ -227,9 +227,9 @@ export async function handleInstall(force: boolean, ctx: ServiceContext = create
       ctx.stdout("");
       ctx.stdout("Useful commands:");
       ctx.stdout("  View logs:     type " + path.join(ctx.getDataDir(), "prismcast.log"));
-      ctx.stdout("  Stop service:  prismcast service stop");
-      ctx.stdout("  Start service: prismcast service start");
-      ctx.stdout("  Status:        prismcast service status");
+      ctx.stdout("  Stop service:  manorcast service stop");
+      ctx.stdout("  Start service: manorcast service start");
+      ctx.stdout("  Status:        manorcast service status");
 
       break;
     }
@@ -402,7 +402,7 @@ export async function handleStart(ctx: ServiceContext = createDefaultServiceCont
   if(!isInstalled) {
 
     ctx.stderr("Error: " + SERVICE_NAME + " service is not installed.");
-    ctx.stderr("Run 'prismcast service install' first.");
+    ctx.stderr("Run 'manorcast service install' first.");
 
     return 1;
   }
@@ -488,7 +488,7 @@ export async function handleRestart(ctx: ServiceContext = createDefaultServiceCo
   if(!isInstalled) {
 
     ctx.stderr("Error: " + SERVICE_NAME + " service is not installed.");
-    ctx.stderr("Run 'prismcast service install' first.");
+    ctx.stderr("Run 'manorcast service install' first.");
 
     return 1;
   }
@@ -590,7 +590,7 @@ export async function handleStatus(ctx: ServiceContext = createDefaultServiceCon
   if(!isInstalled) {
 
     ctx.stdout("");
-    ctx.stdout("Run 'prismcast service install' to install the service.");
+    ctx.stdout("Run 'manorcast service install' to install the service.");
   }
 
   return 0;

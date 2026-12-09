@@ -36,8 +36,8 @@ describe("an upgrade's owed restart", () => {
     // double too. The page's own fetch is happy-dom's, which the double leaves alone.
     const changelog = "## " + LATEST + " (2026-01-02)\n\n* The newer release's change.\n\n## " + running + " (2026-01-01)\n\n* The running release's change.\n";
 
-    mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => String(url).includes("registry.npmjs.org") ?
-      Response.json({ "dist-tags": { latest: LATEST } }) : new Response(changelog));
+    mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => String(url).includes("api.github.com/repos/Jator71/Manorcast/releases") ?
+      Response.json({ "tag_name": LATEST }) : new Response(changelog));
 
     try {
 

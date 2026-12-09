@@ -130,11 +130,11 @@ describe("fetchLatestVersion", () => {
     mock.reset();
   });
 
-  test("returns the normalized 'latest' tag from the npm registry response", async () => {
+  test("returns the normalized 'latest' tag from the GitHub latest-release response", async () => {
 
     mock.method(globalThis, "fetch", async () => {
 
-      return new Response(JSON.stringify({ "dist-tags": { latest: "v9.9.9" } }), { headers: { "Content-Type": "application/json" }, status: 200 });
+      return new Response(JSON.stringify({ "tag_name": "v9.9.9" }), { headers: { "Content-Type": "application/json" }, status: 200 });
     });
 
     const result = await fetchLatestVersion();
@@ -151,7 +151,7 @@ describe("fetchLatestVersion", () => {
     assert.equal(result, null);
   });
 
-  test("returns null when the JSON body is missing dist-tags.latest", async () => {
+  test("returns null when the JSON body is missing tag_name", async () => {
 
     // Negative test: malformed payloads must surface as null, not crash.
     mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ name: "prismcast" }), { headers: { "Content-Type": "application/json" }, status: 200 }));
@@ -189,9 +189,9 @@ describe("getVersionInfo", () => {
 
       const u = String(url);
 
-      if(u.includes("registry.npmjs.org")) {
+      if(u.includes("api.github.com/repos/Jator71/Manorcast/releases")) {
 
-        return new Response(JSON.stringify({ "dist-tags": { latest: "9.9.9" } }), { status: 200 });
+        return new Response(JSON.stringify({ "tag_name": "9.9.9" }), { status: 200 });
       }
 
       return new Response("", { status: 404 });
@@ -210,9 +210,9 @@ describe("getVersionInfo", () => {
     // Negative test: same seeding flow but the current version is at or above the cached latest. The flag must be false.
     mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => {
 
-      if(String(url).includes("registry.npmjs.org")) {
+      if(String(url).includes("api.github.com/repos/Jator71/Manorcast/releases")) {
 
-        return new Response(JSON.stringify({ "dist-tags": { latest: "1.0.0" } }), { status: 200 });
+        return new Response(JSON.stringify({ "tag_name": "1.0.0" }), { status: 200 });
       }
 
       return new Response("", { status: 404 });
@@ -231,7 +231,7 @@ describe("startUpdateChecking and stopUpdateChecking", () => {
   beforeEach(() => {
 
     // Stub the network so the immediate check at start does not fire a real request.
-    mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ "dist-tags": { latest: "1.0.0" } }), { status: 200 }));
+    mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ "tag_name": "1.0.0" }), { status: 200 }));
   });
 
   afterEach(async () => {
@@ -367,7 +367,7 @@ describe("checkForUpdates", () => {
 
       fetchCalls += 1;
 
-      return new Response(JSON.stringify({ "dist-tags": { latest: "5.5.5" } }), { status: 200 });
+      return new Response(JSON.stringify({ "tag_name": "5.5.5" }), { status: 200 });
     });
 
     // Force the first call so the debounce window starts from a known state (not contaminated by prior tests).
@@ -390,7 +390,7 @@ describe("checkForUpdates", () => {
 
       fetchCalls += 1;
 
-      return new Response(JSON.stringify({ "dist-tags": { latest: "5.5.6" } }), { status: 200 });
+      return new Response(JSON.stringify({ "tag_name": "5.5.6" }), { status: 200 });
     });
 
     await checkForUpdates("1.0.0", true);
@@ -414,9 +414,9 @@ describe("checkForUpdates", () => {
 
       mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => {
 
-        if(String(url).includes("registry.npmjs.org")) {
+        if(String(url).includes("api.github.com/repos/Jator71/Manorcast/releases")) {
 
-          return new Response(JSON.stringify({ "dist-tags": { latest: "99.99.99" } }), { status: 200 });
+          return new Response(JSON.stringify({ "tag_name": "99.99.99" }), { status: 200 });
         }
 
         // Changelog refresh path: when isNewUpdate fires, fetchChangelogContent is called. Return an empty body; the test doesn't assert on the changelog itself.
@@ -528,7 +528,7 @@ describe("the update checker on an injected clock", () => {
 
       fetchCalls += 1;
 
-      return new Response(JSON.stringify({ "dist-tags": { latest: "5.5.5" } }), { status: 200 });
+      return new Response(JSON.stringify({ "tag_name": "5.5.5" }), { status: 200 });
     });
 
     return (): number => fetchCalls;
@@ -602,7 +602,7 @@ describe("the update checker on an injected clock", () => {
     const clock = new TestClock(BASE_TIME_MS);
     const successor = new TestClock(BASE_TIME_MS);
 
-    mock.method(globalThis, "fetch", async (): Promise<Response> => new Response(JSON.stringify({ "dist-tags": { latest: "1.0.0" } }), { status: 200 }));
+    mock.method(globalThis, "fetch", async (): Promise<Response> => new Response(JSON.stringify({ "tag_name": "1.0.0" }), { status: 200 }));
 
     // Every reading below is taken before the start's own request can settle, so that request's bound stands beside the periodic check throughout.
     startUpdateChecking("1.0.0", clock);

@@ -1,16 +1,16 @@
 {
-  "name": "prismcast",
-  "displayName": "PrismCast",
+  "name": "manorcast",
+  "displayName": "ManorCast",
   "version": "2.0.1",
-  "description": "Browser-based live TV capture server for Channels DVR, Plex, and other streaming clients.",
+  "description": "Browser-based live TV capture server for Channels DVR, Plex, and IPTV clients (HLS and MPEG-TS). A fork of PrismCast.",
   "author": {
     "name": "HJD",
     "url": "https://github.com/hjdhjd"
   },
-  "homepage": "https://github.com/hjdhjd/prismcast",
+  "homepage": "https://github.com/Jator71/Manorcast",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hjdhjd/prismcast/issues"
+    "url": "https://github.com/Jator71/Manorcast/issues"
   },
   "keywords": [
     "browser-capture",
@@ -47,11 +47,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/hjdhjd/prismcast.git"
+    "url": "git+https://github.com/Jator71/Manorcast.git"
   },
   "type": "module",
   "bin": {
-    "prismcast": "./bin/prismcast"
+    "manorcast": "./bin/manorcast"
   },
   "main": "./dist/index.js",
   "scripts": {
@@ -97,5 +97,12 @@
   },
   "allowScripts": {
     "ffmpeg-for-homebridge": true
-  }
+  },
+  "private": true,
+  "contributors": [
+    {
+      "name": "Jay Simmons",
+      "url": "https://github.com/Jator71"
+    }
+  ]
 }

@@ -180,6 +180,19 @@ describe("generatePlaylistContent", () => {
     }
   });
 
+  test("emits stream URLs under /stream/<key> for the MPEG-TS playlist, without fallback=off, which only the HLS route reads", () => {
+
+    const playlist = generatePlaylistContent("http://example.test:5589", { fallbackOff: true, kind: "mpegts" });
+    const urlLines = playlist.split("\n").filter((line) => line.startsWith("http"));
+
+    assert.ok(urlLines.length > 0, "expected at least one URL line");
+
+    for(const url of urlLines) {
+
+      assert.match(url, /^http:\/\/example\.test:5589\/stream\/[^/?]+$/);
+    }
+  });
+
   test("uses the supplied baseUrl as the URL prefix", () => {
 
     const a = generatePlaylistContent("http://a.test");
@@ -407,5 +420,33 @@ describe("setupPlaylistEndpoint - GET /playlist (validation paths)", () => {
 
       assert.match(urlLines[0]!, new RegExp("^http://" + expectedHost + "/hls/"));
     }
+  });
+});
+
+describe("setupPlaylistEndpoint - GET /playlist/mpegts", () => {
+
+  test("serves the playlist with MPEG-TS stream URLs and takes the same parameters as /playlist", async () => {
+
+    const res = await fetch(urlFor("/playlist/mpegts?sort=name&direction=desc"));
+
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type") ?? "", /audio\/x-mpegurl/);
+
+    const body = await res.text();
+
+    assert.match(body, /^#EXTM3U/);
+    assert.doesNotMatch(body, /\/hls\//);
+
+    for(const url of body.split("\n").filter((line) => line.startsWith("http"))) {
+
+      assert.match(url, /\/stream\/[^/?]+$/);
+    }
+  });
+
+  test("validates its parameters as /playlist does", async () => {
+
+    const res = await fetch(urlFor("/playlist/mpegts?sort=nope"));
+
+    assert.equal(res.status, 400);
   });
 });

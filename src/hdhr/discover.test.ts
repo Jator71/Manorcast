@@ -98,7 +98,7 @@ describe("setupHdhrEndpoints - GET /device.xml", () => {
     assert.match(body, /<\?xml version="1\.0" encoding="UTF-8"\?>/);
     assert.match(body, /<root xmlns="urn:schemas-upnp-org:device-1-0">/);
     assert.match(body, /<deviceType>urn:schemas-upnp-org:device:MediaServer:1<\/deviceType>/);
-    assert.match(body, /<manufacturer>PrismCast<\/manufacturer>/);
+    assert.match(body, /<manufacturer>ManorCast<\/manufacturer>/);
     assert.match(body, /<modelName>HDTC-2US<\/modelName>/);
   });
 
@@ -221,7 +221,7 @@ describe("setupHdhrEndpoints - GET /discover.json", () => {
     const body = await res.json() as Record<string, unknown>;
 
     assert.equal(res.status, 200);
-    assert.equal(body["Manufacturer"], "PrismCast");
+    assert.equal(body["Manufacturer"], "ManorCast");
     assert.equal(body["ModelNumber"], "HDTC-2US");
     assert.equal(body["FirmwareName"], "hdhomeruntc_atsc");
     assert.equal(typeof body["FirmwareVersion"], "string");

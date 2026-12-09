@@ -1,11 +1,11 @@
 services:
-  prismcast:
+  manorcast:
     # 2026.11.25
-    # GitHub home for this project with setup instructions: https://github.com/hjdhjd/prismcast.
-    # Docker container home for this project: https://github.com/hjdhjd/prismcast/pkgs/container/prismcast.
-    image: ghcr.io/hjdhjd/prismcast:${TAG:-latest}
-    container_name: prismcast
-    hostname: prismcast
+    # GitHub home for this project with setup instructions: https://github.com/Jator71/Manorcast.
+    # Docker container home for this project: https://github.com/Jator71/Manorcast/pkgs/container/manorcast.
+    image: ghcr.io/jator71/manorcast:${TAG:-latest}
+    container_name: manorcast
+    hostname: manorcast
     dns_search: ${DOMAIN:-localdomain}
     shm_size: '2gb'
     #devices:
@@ -33,7 +33,7 @@ services:
       retries: 3
       start_period: 30s
     volumes:
-      - prismcast-data:/root/.prismcast
+      - manorcast-data:/root/.manorcast
     restart: unless-stopped
 volumes:
-  prismcast-data:
+  manorcast-data:
