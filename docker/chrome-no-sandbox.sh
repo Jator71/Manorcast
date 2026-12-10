@@ -33,5 +33,11 @@ if [ -n "$SCREEN_WIDTH" ] && [ -n "$SCREEN_HEIGHT" ]; then
   window=("--window-position=0,0" "--window-size=${SCREEN_WIDTH},${SCREEN_HEIGHT}")
 fi
 
-exec /usr/bin/google-chrome-stable --no-sandbox --disable-setuid-sandbox --disable-gpu-sandbox --ignore-gpu-blocklist "--enable-features=${features}" "${window[@]}" \
-  "${args[@]}"
+# mCast: Chrome initializes VA-API only when ANGLE runs on GL-EGL (or Vulkan). On X11 ANGLE defaults to GLX, which leaves chrome://gpu's Video Acceleration
+# Information empty and every capture on the CPU, so the wrapper asks for GL-EGL. MANORCAST_CHROME_GL overrides the pair (for example "--use-angle=vulkan"), and
+# MANORCAST_CHROME_FLAGS appends extra switches, so a GPU fix can be tried by editing the stack instead of waiting for a build.
+read -r -a gl <<< "${MANORCAST_CHROME_GL:---use-gl=angle --use-angle=gl-egl}"
+read -r -a extra <<< "${MANORCAST_CHROME_FLAGS:-}"
+
+exec /usr/bin/google-chrome-stable --no-sandbox --disable-setuid-sandbox --disable-gpu-sandbox --ignore-gpu-blocklist "${gl[@]}" "--enable-features=${features}" \
+  "${window[@]}" "${extra[@]}" "${args[@]}"

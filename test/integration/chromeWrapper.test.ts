@@ -34,7 +34,7 @@ test("Docker Chrome wrapper merges feature switches and preserves other argument
 
       assert.deepEqual(featureArgs, ["--enable-features=" + [ ...requiredFeatures, ...entry.expected ].join(",")]);
       assert.deepEqual(args.filter(arg => !arg.startsWith("--enable-features=")), [
-        "--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu-sandbox", "--ignore-gpu-blocklist", ...passthrough
+        "--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu-sandbox", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=gl-egl", ...passthrough
       ]);
     }
   } finally {
@@ -55,6 +55,25 @@ test("Docker Chrome wrapper sizes the window to the virtual display", () => {
     assert.ok(args.includes("--window-position=0,0"), "the window is placed at the display's origin");
     assert.ok(args.includes("--window-size=2560,1440"), "the window fills the configured virtual display");
     assert.ok(args.indexOf("--window-size=2560,1440") < args.indexOf("--window-size=800,600"), "a caller's own window size comes later and takes precedence");
+  } finally {
+
+    rmSync(directory, { force: true, recursive: true });
+  }
+});
+
+test("Docker Chrome wrapper takes its GL backend and extra switches from the environment", () => {
+
+  const directory = mkdtempSync(join(tmpdir(), "prismcast-chrome-wrapper-"));
+
+  try {
+
+    const wrapper = writeWrapper(directory);
+    const args = execFileSync("/bin/bash", [ wrapper, "--x" ], { env: { ...process.env, MANORCAST_CHROME_FLAGS: "--a --b=1",
+      MANORCAST_CHROME_GL: "--use-angle=vulkan" } }).toString().split("\0").slice(0, -1);
+
+    assert.ok(args.includes("--use-angle=vulkan") && !args.includes("--use-angle=gl-egl"), "the GL override replaces the default pair");
+    assert.ok(args.indexOf("--b=1") < args.indexOf("--x"), "the extra switches come before the caller's own");
+    assert.ok(args.includes("--a"));
   } finally {
 
     rmSync(directory, { force: true, recursive: true });
@@ -89,6 +108,9 @@ function runWrapper(wrapper: string, args: string[], screen: { SCREEN_HEIGHT?: s
 
     delete env.SCREEN_HEIGHT;
   }
+
+  delete env.MANORCAST_CHROME_GL;
+  delete env.MANORCAST_CHROME_FLAGS;
 
   return execFileSync("/bin/bash", [ wrapper, ...args ], { env }).toString().split("\0").slice(0, -1);
 }
