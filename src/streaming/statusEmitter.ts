@@ -85,6 +85,7 @@ export function createInitialStreamStatus(options: {
   sourceAttempts?: readonly SourceAttemptStatus[];
   startTime: number;
   streamingMode?: StreamingMode;
+  tuner?: Nullable<number>;
   url: string;
 }): StreamStatus {
 
@@ -125,6 +126,7 @@ export function createInitialStreamStatus(options: {
     sourceResolution: null,
     startTime: new Date(options.startTime).toISOString(),
     streamingMode: options.streamingMode ?? "capture",
+    tuner: options.tuner ?? null,
     url: options.url
   };
 }

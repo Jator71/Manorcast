@@ -3,6 +3,7 @@
  * monitor.ts: Playback health monitoring for PrismCast.
  */
 
+import { readPageTuner } from "../../manorcast/pageTuner.ts";
 import { BYTES_PER_MEGABYTE, EvaluateTimeoutError, LOG, capitalize, formatError, formatMegabytes, formatProseDuration, formatResolution, getAbortSignal,
   isCategoryEnabled, isPageDeathError, isSessionClosedError, runWithStreamContext, startTimer, withDisposingBound, withEvaluateBound } from "../../utils/index.ts";
 import type { CircuitBreakerState, DeliveredSizeObservation, MonitorHandle, RecoveryMetrics, ResolutionPeak, TabReplacementResult } from "./recovery.ts";
@@ -936,6 +937,7 @@ export function monitorPlaybackHealth(
       sourceResolution: null,
       startTime: new Date(streamInfo.startTime).toISOString(),
       streamingMode: identity.mode,
+      tuner: null,
       url
     };
 
@@ -1257,6 +1259,7 @@ export function monitorPlaybackHealth(
       sourceResolution,
       startTime: new Date(streamInfo.startTime).toISOString(),
       streamingMode: identity?.mode ?? "capture",
+      tuner: (identity?.mode === "native") ? null : readPageTuner(entry?.page),
       url
     };
 

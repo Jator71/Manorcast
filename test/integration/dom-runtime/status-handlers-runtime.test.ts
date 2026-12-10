@@ -1821,21 +1821,19 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
 
       handlers.renderStreamsTable(harness.ctx);
 
-      const icon = ctx.document.querySelector(".stream-row[data-id=\"channel\"] .stream-info .stream-via img");
+      const pill = ctx.document.querySelector(".stream-row[data-id=\"channel\"] .stream-info .stream-via.source-pill");
 
-      assert.ok(icon, "the source plays as its icon");
-      assert.equal(icon.getAttribute("title"), "via YouTube TV", "the via words its hover title");
-      assert.equal(icon.getAttribute("alt"), "via YouTube TV", "and its alternative text");
-      assert.equal(icon.getAttribute("data-domain"), SOURCE_ICON.domain, "drawn from the service display the attempt carries");
-      assert.equal(icon.getAttribute("loading"), null, "and loaded at once, so a redraw of the table does not blink it");
+      assert.ok(pill, "the source plays as a capsule naming it");
+      assert.equal(pill.textContent, "YTTV", "the capsule names the source by its short name");
+      assert.equal(pill.getAttribute("title"), "via YouTube TV", "the via words its hover title");
       assert.equal(ctx.document.querySelectorAll(".stream-row[data-id=\"adhoc\"] .stream-via").length, 0,
         "a site with no saved icon shows none, since a guess could fail");
 
-      const site = ctx.document.querySelector(".stream-row[data-id=\"mapped\"] .stream-via img");
+      const site = ctx.document.querySelector(".stream-row[data-id=\"mapped\"] .stream-via");
 
-      assert.ok(site, "a site with a saved icon shows it");
+      assert.ok(site, "a site with a saved icon shows its capsule");
       assert.equal(site.getAttribute("title"), "via Flighty", "titled by the stream's service name");
-      assert.equal(site.getAttribute("data-icon-url"), "https://flighty.example/icon.png", "from the icon its site declares");
+      assert.equal(site.textContent, "Flighty", "naming the site");
     })();
   });
 
@@ -1873,7 +1871,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
       const fallback = ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-fallback");
       const sources = ctx.document.querySelector(".stream-details[data-id=\"x\"] .details-sources");
 
-      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via img")?.getAttribute("title"),
+      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via")?.getAttribute("title"),
         "via YouTube TV", "the cell names the source that played");
       assert.equal(fallback?.textContent, "Fell back from Hulu, which is at its stream limit.", "and the one it fell back from, with why");
       assert.equal(fallback.getAttribute("title"), "Fell back from Hulu, which is at its stream limit.", "its title holding the whole sentence");
@@ -1899,7 +1897,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
 
       handlers.renderStreamsTable(harness.ctx);
 
-      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via img")?.getAttribute("title"), "via ABC.com", "the cell names the source playing");
+      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via")?.getAttribute("title"), "via ABC.com", "the cell names the source playing");
       assert.equal(ctx.document.querySelectorAll(".stream-fallback").length, 0, "and draws no fallback line for the candidate that failed");
       const rows = Array.from(ctx.document.querySelectorAll(".details-source")).map((row) => row.textContent);
 
@@ -1928,7 +1926,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
       const line = ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-fallback");
       const rows = Array.from(ctx.document.querySelectorAll(".details-source")).map((row) => row.textContent);
 
-      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via img")?.getAttribute("title"), "via Hulu", "the cell names the source playing");
+      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via")?.getAttribute("title"), "via Hulu", "the cell names the source playing");
       assert.equal(line?.textContent, "Switched from ABC.com, which stayed stuck through its tab replacements.", "and the source it switched from, with why");
       assert.equal(line.getAttribute("title"), "Switched from ABC.com, which stayed stuck through its tab replacements.", "its title holding the whole sentence");
       assert.equal(ctx.document.querySelectorAll(".stream-fallback").length, 1, "in place of the fallback line");
@@ -1952,7 +1950,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
 
       handlers.renderStreamsTable(harness.ctx);
 
-      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via img")?.getAttribute("title"),
+      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via")?.getAttribute("title"),
         "via YouTube TV", "the cell names the source playing");
       assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-fallback")?.textContent, "Switched from Hulu, which is at its stream limit.",
         "and the source its latest switch left");
@@ -1977,7 +1975,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
       const html = ctx.document.getElementById("streams-tbody")?.innerHTML ?? "";
 
       assert.equal(ctx.document.querySelectorAll("b, i").length, 0, "no markup a label or phrase carries reaches the page");
-      assert.equal(ctx.document.querySelector(".stream-via img")?.getAttribute("title"), "via " + hostile, "the source icon's title reads the label as text");
+      assert.equal(ctx.document.querySelector(".stream-via")?.getAttribute("title"), "via " + hostile, "the source icon's title reads the label as text");
       assert.equal(ctx.document.querySelector(".stream-fallback")?.getAttribute("title"), "Fell back from " + hostile + ", which needs <i>login</i>.",
         "and so does the title");
       assert.match(html, /&lt;b&gt;Hulu&lt;\/b&gt; &amp;/, "the markup is drawn escaped");
@@ -2016,7 +2014,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
       handlers.renderStreamsTable(harness.ctx);
       handlers.handleStreamHealthChanged({ ...original, sourceAttempts: fellBackAttempts() }, harness.ctx);
 
-      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via img")?.getAttribute("title"),
+      assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-via")?.getAttribute("title"),
         "via YouTube TV", "the cell names the source the event does");
       assert.equal(ctx.document.querySelector(".stream-row[data-id=\"x\"] .stream-fallback")?.textContent, "Fell back from Hulu, which is at its stream limit.");
     })();
@@ -3634,6 +3632,7 @@ describe("status/handlers: module export inventory", () => {
     "handleStreamHealthChanged",
     "handleStreamRemoved",
     "handleSystemStatusChanged",
+    "handleTuneHistory",
     "handleVisibilityChange",
     "reconcileLoginChecks",
     "renderDetailCodec",

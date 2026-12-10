@@ -35,7 +35,7 @@ const store = createFileStore<TuneHistoryFile>({
 
     const parsed = JSON.parse(raw) as Partial<TuneHistoryFile>;
 
-    return { entries: Array.isArray(parsed.entries) ? parsed.entries.filter(isEntry).slice(0, TUNE_HISTORY_LIMIT) : [] };
+    return { entries: Array.isArray(parsed.entries) ? trim(parsed.entries.filter(isEntry)) : [] };
   },
   path: getTuneHistoryFilePath
 });
@@ -81,6 +81,18 @@ function publish(): void {
 
     LOG.warn("Failed to save the tune history: %s.", formatError(error));
   });
+}
+
+/**
+ * Trims the history to the tunes still playing and the last TUNE_HISTORY_LIMIT that ended, so the card always has its full count of ended tunes to list.
+ * @param list - The history, newest first.
+ * @returns The trimmed history.
+ */
+function trim(list: readonly TuneHistoryEntry[]): TuneHistoryEntry[] {
+
+  let ended = 0;
+
+  return list.filter((entry) => (entry.endedAt === null) || (++ended <= TUNE_HISTORY_LIMIT));
 }
 
 /**
@@ -135,7 +147,7 @@ export function recordTuneStarted({ channel, name, serviceName, startedAt, strea
   const newest = entries.at(0);
   const isRetune = (newest?.channel === channel) && (newest.endedAt !== null) && ((startedAt - newest.endedAt) < RETUNE_WINDOW_MS);
 
-  entries = [ entry, ...(isRetune ? entries.slice(1) : entries) ].slice(0, TUNE_HISTORY_LIMIT);
+  entries = trim([ entry, ...(isRetune ? entries.slice(1) : entries) ]);
   publish();
 }
 

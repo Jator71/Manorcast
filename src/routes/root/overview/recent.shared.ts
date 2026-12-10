@@ -6,9 +6,11 @@
 
 import { escapeHtml, html, joinMarkup } from "../../../utils/rules/markup.shared.ts";
 import type { Markup } from "../../../utils/rules/markup.shared.ts";
+import { TUNE_HISTORY_LIMIT } from "../../../streaming/tuneHistory.shared.ts";
 import type { TuneHistoryEntry } from "../../../streaming/tuneHistory.shared.ts";
 import { formatDuration } from "../../../utils/rules/words.shared.ts";
 import { markedImage } from "../../kit/components.shared.ts";
+import { renderSourcePill } from "../../kit/sourcePill.shared.ts";
 import { safeUrl } from "../../../utils/rules/webUrl.shared.ts";
 
 /**
@@ -63,39 +65,40 @@ function monogram(name: string): string {
 
 /**
  * Renders one tune: the channel's own logo, or its monogram where its configuration sets none, its name, the service it played from, the show it last reported,
- * and how long it played and when it ended, or when it started while it still plays.
+ * and how long it played and when it ended.
  * @param entry - The tune.
  * @param now - The current time, in epoch milliseconds.
  * @returns The tune's row.
  */
-function renderTune(entry: TuneHistoryEntry, now: number): Markup {
+function renderTune(entry: TuneHistoryEntry & { readonly endedAt: number }, now: number): Markup {
 
   const name = escapeHtml(entry.name);
   const logo = entry.logoUrl ? markedImage({ alt: html(), imageClass: html("recent-logo-image"), src: escapeHtml(safeUrl(entry.logoUrl)), title: name }) :
     html("<span class=\"recent-monogram\">", escapeHtml(monogram(entry.name)), "</span>");
-  const playing = entry.endedAt === null;
-  const when = (entry.endedAt === null) ? html("<span class=\"recent-live\">Playing</span> · started ", escapeHtml(formatTuneTime(entry.startedAt, now))) :
-    html("Watched ", escapeHtml(formatDuration(Math.max(0, entry.endedAt - entry.startedAt))), " · ended ", escapeHtml(formatTuneTime(entry.endedAt, now)));
+  const when = html("Watched ", escapeHtml(formatDuration(Math.max(0, entry.endedAt - entry.startedAt))), " · ended ", escapeHtml(formatTuneTime(entry.endedAt, now)));
   const show = entry.showName ? html("<span class=\"recent-show\">", escapeHtml(entry.showName), "</span>") : html();
-  const service = entry.serviceName ? html("<span class=\"recent-service\">", escapeHtml(entry.serviceName), "</span>") : html();
+  const service = entry.serviceName ? renderSourcePill(entry.serviceName) : html();
 
-  return html("<li class=\"recent-item", playing ? " recent-playing" : "", "\"><span class=\"recent-logo\"", entry.logoUrl ? html() : html(" aria-hidden=\"true\""), ">",
+  return html("<li class=\"recent-item\"><span class=\"recent-logo\"", entry.logoUrl ? html() : html(" aria-hidden=\"true\""), ">",
     logo, "</span><span class=\"recent-text\"><span class=\"recent-title\"><span class=\"recent-name\">", name, "</span>", service, "</span>", show,
     "<span class=\"recent-when\">", when, "</span></span></li>");
 }
 
 /**
- * Renders the Recently tuned card: the last tunes, newest first, or a line saying none has played yet.
+ * Renders the Recently tuned card: the last tunes that have ended, newest first, or a line saying none has ended yet.
  * @param entries - The tune history, newest first.
  * @param now - The current time, in epoch milliseconds.
  * @returns The card's contents.
  */
 export function renderRecentTunes(entries: readonly TuneHistoryEntry[], now: number): Markup {
 
-  if(entries.length === 0) {
+  // A tune still playing stands in Current streams, so the card lists only the tunes that have ended.
+  const ended = entries.filter((entry): entry is TuneHistoryEntry & { readonly endedAt: number } => entry.endedAt !== null).slice(0, TUNE_HISTORY_LIMIT);
 
-    return html("<p class=\"recent-empty\">No channels tuned yet. The last five channels you watch show up here.</p>");
+  if(ended.length === 0) {
+
+    return html("<p class=\"recent-empty\">Nothing has finished playing yet. A channel shows up here once it stops.</p>");
   }
 
-  return html("<ul class=\"recent-list\">", joinMarkup(entries.map((entry) => renderTune(entry, now))), "</ul>");
+  return html("<ul class=\"recent-list\">", joinMarkup(ended.map((entry) => renderTune(entry, now))), "</ul>");
 }

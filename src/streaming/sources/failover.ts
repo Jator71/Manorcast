@@ -3,6 +3,7 @@
  * failover.ts: The mid-stream failover of a stream to its channel's next source.
  */
 
+import { readPageTuner } from "../../manorcast/pageTuner.ts";
 import type { AttemptEnd, SourceOwner, TuneAttempt, WalkStop } from "./attempt.ts";
 import type { FixableEnding, StreamEndKind } from "../recovery/monitor/endings.ts";
 import { LOG, extractDomain } from "../../utils/index.ts";
@@ -644,7 +645,7 @@ function emitSwitchedStatus({ nowMonotonic, setup, stream }: { readonly nowMonot
   emitStreamHealthChanged({ ...status, captureBitrate: stream.settings.videoBitsPerSecond, captureBitrateMode: encoder?.bitrateMode ?? null,
     captureCodec: stream.identity.captureCodec, duration: streamDurationAt(stream.startMonotonic, nowMonotonic), hardwareAccelerated: encoder?.hardware ?? false,
     nativeBandwidth: 0, nativeResolution: null, serviceName: setup.serviceName, siteIcon: projectSiteIcon(setup.url),
-    sourceAttempts: projectSourceAttempts(stream.sourceAttempts), streamingMode: "capture", url: setup.url });
+    sourceAttempts: projectSourceAttempts(stream.sourceAttempts), streamingMode: "capture", tuner: readPageTuner(stream.page), url: setup.url });
 }
 
 // The phrase that follows the label of a source the stream moves off when a tab of the channel's next source brought video first while the source's tab

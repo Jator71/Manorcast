@@ -60,6 +60,9 @@ const BRAND_HUES = { amber: 75, azure: 254, indigo: 285, jade: 165 };
 
 // The status hues: success at Jade, warning at Amber and info at Azure, the attention orange between Amber and the brand's Rose, and danger at a classic red, because
 // the brand's Rose reads pink beside the other status colors.
+// The source capsules' hues, by the color names the capsule builder reads.
+const SOURCE_HUES: Readonly<Record<string, number>> = { amber: 75, blue: 250, green: 150, indigo: 280, orange: 45, pink: 350, purple: 305, red: 25, teal: 195 };
+
 const STATUS_HUES = { danger: 25, info: BRAND_HUES.azure, orange: 50, success: BRAND_HUES.jade, warning: BRAND_HUES.amber };
 
 // The accent's chroma, and the tint strength of the greys.
@@ -303,6 +306,12 @@ export const THEME_COLORS: ReadonlyMap<string, ThemeColor> = new Map<string, The
   // such an icon stands on, which the unit suite's contrast row holds.
   [ "--icon-healthy", pair(color(0.5, 0.14, STATUS_HUES.success), color(0.76, 0.15, STATUS_HUES.success)) ],
   [ "--icon-attention", pair(color(0.57, 0.17, STATUS_HUES.orange), color(0.75, 0.17, STATUS_HUES.orange)) ],
+
+  // The edges of the Dashboard's section title chips, Florida orange (#fa4616) in both themes, after Jay's own dashboard.
+  [ "--dashboard-bracket", pair(color(0.653, 0.223, 34.4), color(0.653, 0.223, 34.4)) ],
+
+  // The source capsules' colors, one hue each, read as text and outline over the card and its hover in both themes, which the unit suite's contrast row holds.
+  ...Object.entries(SOURCE_HUES).map(([ name, hue ]): [ string, ThemeColor ] => [ "--source-" + name, pair(color(0.46, 0.17, hue), color(0.76, 0.14, hue)) ]),
 
   // Stream row tint colors - subtle background tints of each health indicator, stronger on the dark surfaces.
   [ "--stream-tint-buffering", tint("--stream-buffering", 10, 16) ],

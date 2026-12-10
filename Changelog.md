@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.6 (2026-12-10)
+  * Change: Dashboard section titles are title chips: Florida-orange (#fa4616) edges, 20px bold, with a thin rule beneath.
+  * Change: **Recently tuned** lists only channels that have stopped. A channel still playing shows in **Current streams** instead.
+  * Change: sources are now rounded capsules in one color per source (YTTV red, ESPN orange, Philo purple, Discovery blue, Hulu green, Sling teal, DirecTV indigo, and so on) on the Channels page Sources column, in Current streams and in Recently tuned.
+  * Change: shorter source names in the capsules: YouTube TV is **YTTV**, DirecTV Stream is **DirecTV**, USA Network is **USA**, and Discovery Networks is **Discovery**. Hovering a capsule shows the full name.
+  * Change: the Shortcuts section is gone from the Dashboard.
+  * New: each captured stream in **Current streams** shows where it plays: **Tuner N** for a dedicated-screen tuner or **Shared** for the shared window. When `MANORCAST_TUNERS` is set, the header also counts the tuners in use, for example "3 of 10 playing · tuners 2 of 2 busy".
+
 ## 0.2.5 (2026-12-10)
   * New: **Browser Identity** (Settings → Chrome, or `MANORCAST_BROWSER_IDENTITY`). mCast's Chrome can present itself as Windows Chrome, consistently across the User-Agent, the Sec-CH-UA client hints, `navigator.userAgentData` and `navigator.platform`, at the real Chrome version, in the main Chrome and every dedicated-screen tuner. For players that stall on Linux, such as the Verizon Fios TV web login.
   * The default, **auto**, presents Windows only on the **Windows Identity Sites** (`MANORCAST_WINDOWS_IDENTITY_SITES`, default `verizon.com`) and keeps Chrome's own identity everywhere else, so channels that work today are unchanged. **windows** presents Windows on every site; **native** never changes it.

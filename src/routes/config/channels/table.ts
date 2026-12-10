@@ -3,6 +3,7 @@
  * table.ts: Channel table rendering for the PrismCast configuration interface.
  */
 
+import { renderSourcePill } from "../../kit/sourcePill.shared.ts";
 import { ACTIONS, ACTION_ATTRIBUTES, PREVENT_DEFAULT_ATTRIBUTES, actionAttribute } from "../../kit/clientActions.shared.ts";
 import { BROWSE_DIALOG_IDS, CHANNEL_ACT_ATTRIBUTE, CHANNEL_EDITOR_IDS, CHANNEL_MENU_IDS, PREDEFINED_SCOPES, QUICK_ACTION_IDS, SETUP_COMPLETED_FLAG, SETUP_DIALOG_IDS,
   SHOW_DISABLED, TAG_FILTER_TOGGLE, TAG_MANAGER_IDS } from "./menus.shared.ts";
@@ -19,7 +20,7 @@ import { NO_SOURCES_LABEL, NO_SOURCES_SENTENCE } from "./editor.shared.ts";
 import { TAG_NAME_MAX_LENGTH, TAG_NAME_PATTERN, joinTagList, splitTagField } from "../../../config/channels/userChannels.shared.ts";
 import { categorizeProfiles, getProfileForChannel, getProfiles } from "../../../config/profiles/profiles.ts";
 import { countOwnOrders, getAllServiceTags, getChannelAvailability, getChannelServiceLabel, getChannelSource, getPredefinedDomainMap, getServiceMeta,
-  getServiceTagForChannel, getSourceLabel, hasOwnOrder, listChannelSources, readTuneWalk, resolvePredefinedVariant, resolveSourceIcon,
+  getSourceLabel, hasOwnOrder, listChannelSources, readTuneWalk, resolvePredefinedVariant,
   resolveSourceRead } from "../../../config/services/services.ts";
 import { describeSourceLogin, generateServiceList, generateServicesLink, generateSourcePanelShell, offeredServiceOrder } from "./servicesPanel.ts";
 import { escapeHtml, formatTimeAgo, html, joinMarkup, serializeAttrs } from "../../../utils/index.ts";
@@ -1084,23 +1085,23 @@ function generateCellButton({ action, content, field, name, value }: { readonly 
     (action === undefined) ? "" : html(" ", actionAttribute("click", action), " aria-expanded=\"false\""), ">", content, "</button>");
 }
 
+// The joiner between two sources of the Sources cell, which the button's label leaves unspoken.
+const SOURCE_JOINER = html("<span class=\"sources-cell-more\" aria-hidden=\"true\">&rsaquo;</span>");
+
 /**
- * Generates a channel's Sources cell: one button opening the channel's sources, naming the source its next tune tries by icon and name, showing each source that follows
- * it as its service's icon, and carrying the badge of a channel holding an order of its own and the badge of a channel whose walk automatic ranking ordered. A source's
- * icon reads its service's, a source no service's domain speaks for, a channel website or a URL the user entered, draws its own URL's domain and the icon its site's
- * row declares, and a service carrying a domain and no icon takes the site's icon, as resolveSourceIcon resolves them. A channel with nothing to walk says so in the
- * first source's place.
+ * Generates a channel's Sources cell: one button opening the channel's sources, naming each source its next tune walks, in order, as a capsule of its label in
+ * the source's own color, and carrying the badge of a channel holding an order of its own and the badge of a channel whose walk automatic ranking ordered. A
+ * channel with nothing to walk says so in the first source's place.
  * @param options - The cell's options.
  * @param options.channel - The channel as the listing resolves it, which names a channel with no group's one source.
  * @param options.key - The channel key.
  * @param options.ranked - Whether automatic ranking ordered the walk.
  * @param options.safeName - The channel's name, HTML-escaped.
- * @param options.serviceMeta - What the service list knows of each service.
  * @param options.walk - The sources the next tune walks.
  * @returns The cell's button.
  */
-function generateSourcesCell({ channel, key, ranked, safeName, serviceMeta, walk }: { readonly channel: ResolvedChannel;
-  readonly key: string; readonly ranked: boolean; readonly safeName: Markup; readonly serviceMeta: ServiceMeta; readonly walk: readonly string[];
+function generateSourcesCell({ channel, key, ranked, safeName, walk }: { readonly channel: ResolvedChannel;
+  readonly key: string; readonly ranked: boolean; readonly safeName: Markup; readonly walk: readonly string[];
 }): Markup {
 
   const named = walk.map((sourceKey) => ({ key: sourceKey, label: getSourceLabel(sourceKey) ?? getChannelServiceLabel(channel) }));
@@ -1110,28 +1111,21 @@ function generateSourcesCell({ channel, key, ranked, safeName, serviceMeta, walk
 
   if(first) {
 
-    const icon = resolveSourceIcon(first.key, serviceMeta.get(getServiceTagForChannel(first.key)));
-
-    parts.push(serviceDisplaySpan(first.label, icon.domain, icon.iconUrl));
+    parts.push(renderSourcePill(first.label));
   } else {
 
     parts.push(html("<em class=\"no-provider-label\">", escapeHtml(NO_SOURCES_LABEL), "</em>"));
   }
 
-  // Every source after the first shows as its service's icon alone, read as the first source's is, in walk order behind a joiner the button's label leaves unspoken.
-  // Past the run's length the rest are counted, their names in the count's title, and the label names every source whatever the cell shows.
+  // Every source after the first shows as a capsule of its own, in walk order, each behind a joiner the button's label leaves unspoken. Past the run's length the
+  // rest are counted, their names in the count's title, and the label names every source whatever the cell shows.
   if(rest.length > 0) {
 
-    const icons = rest.slice(0, SOURCE_ICON_COUNT).map(({ key: sourceKey, label }) => {
-
-      const icon = resolveSourceIcon(sourceKey, serviceMeta.get(getServiceTagForChannel(sourceKey)));
-
-      return serviceDisplaySpan(label, icon.domain, icon.iconUrl, false, true);
-    });
+    const pills = rest.slice(0, SOURCE_ICON_COUNT).map(({ label }) => html(SOURCE_JOINER, renderSourcePill(label)));
     const hidden = rest.slice(SOURCE_ICON_COUNT).map(({ label }) => label);
     const count = (hidden.length > 0) ? html("<span class=\"sources-cell-more\" title=\"", escapeHtml(hidden.join(", ")), "\">+", hidden.length, "</span>") : "";
 
-    parts.push(html("<span class=\"sources-cell-more\" aria-hidden=\"true\">&rsaquo;</span><span class=\"sources-cell-icons\">", joinMarkup(icons), count, "</span>"));
+    parts.push(html("<span class=\"sources-cell-pills\">", joinMarkup(pills), count, "</span>"));
   }
 
   if(hasOwnOrder(getChannelSource(key))) {
@@ -1154,10 +1148,10 @@ function generateSourcesCell({ channel, key, ranked, safeName, serviceMeta, walk
  * available as a fallback. A caller rendering several rows passes one service map, because building it walks the catalog.
  * @param key - The channel key.
  * @param entry - Optional pre-resolved listing entry. When omitted, looked up from getChannelListing().
- * @param serviceMeta - What the service list knows of each service.
+ * @param _serviceMeta - What the service list knows of each service, which the row no longer reads now its Sources cell draws capsules.
  * @returns The display row HTML, or an empty string for a key the listing lacks.
  */
-export function generateChannelRowHtml(key: string, entry?: ChannelListingEntry, serviceMeta: ServiceMeta = getServiceMeta()): Markup {
+export function generateChannelRowHtml(key: string, entry?: ChannelListingEntry, _serviceMeta: ServiceMeta = getServiceMeta()): Markup {
 
   const inputs = resolveChannelRowInputs(key, entry);
 
@@ -1227,7 +1221,7 @@ export function generateChannelRowHtml(key: string, entry?: ChannelListingEntry,
   // Sources column: what the next tune tries, in the button that opens the channel's sources. The sort value is the label of the head of the channel's rank, the row's
   // own read, so the row ranks once, and a channel with nothing to walk hands none.
   displayLines.push(html("<td data-sort-value=\"", escapeHtml(getSourcesSortKey(channel, (walk.length > 0) ? first : undefined)), "\">",
-    generateSourcesCell({ channel, key, ranked, safeName, serviceMeta, walk }), "</td>"));
+    generateSourcesCell({ channel, key, ranked, safeName, walk }), "</td>"));
 
   // Optional columns: Number, HDHR, Station ID, Profile, Selector - every optional column except Tags is rendered here individually; Tags is rendered
   // separately below because its button opens the tag menu. All are always rendered here; visibility is controlled by CSS classes on the table element. The
