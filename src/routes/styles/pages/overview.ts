@@ -244,7 +244,7 @@ export function generateOverviewStyles(): string {
       "font-size: 0.6875rem; font-weight: 600; }",
     ".recent-show { overflow: hidden; color: var(--text-primary); font-size: var(--type-control); text-overflow: ellipsis; white-space: nowrap; }",
     ".recent-when { color: var(--text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }",
-    ".recent-live { color: var(--stream-healthy); font-weight: 600; }",
+    ".recent-live { color: var(--status-success-text); font-weight: 600; }",
     ".recent-empty { margin: 0; padding: 18px; color: var(--text-secondary); }"
   ].join("\n");
 }

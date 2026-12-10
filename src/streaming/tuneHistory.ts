@@ -42,6 +42,10 @@ const store = createFileStore<TuneHistoryFile>({
 
 let entries: TuneHistoryEntry[] = [];
 
+// Whether the history was loaded from disk, which arms its writes. The app loads it at startup, so a test that tunes without loading it writes no file into the
+// data directory it removes afterwards.
+let loaded = false;
+
 /**
  * Reports whether a value read from the file has an entry's shape.
  * @param value - The value.
@@ -67,6 +71,11 @@ function publish(): void {
   const snapshot = entries;
 
   emitTuneHistory(snapshot);
+
+  if(!loaded) {
+
+    return;
+  }
 
   store.mutate((data) => { data.entries = [...snapshot]; }).catch((error: unknown) => {
 
@@ -94,10 +103,12 @@ export async function loadTuneHistory(now: number = systemClock.now()): Promise<
     const result = await store.read();
 
     entries = result.data.entries.map((entry) => ((entry.endedAt === null) ? { ...entry, endedAt: now } : entry));
+    loaded = true;
   } catch(error) {
 
     LOG.warn("Failed to load the tune history: %s.", formatError(error));
     entries = [];
+    loaded = true;
   }
 }
 
@@ -192,4 +203,5 @@ export function installTuneHistory(): () => void {
 export function resetTuneHistoryForTests(): void {
 
   entries = [];
+  loaded = false;
 }
