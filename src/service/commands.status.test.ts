@@ -25,7 +25,7 @@ describe("handleStatus (literal context)", () => {
 
     const text = stdout.join("\n");
 
-    assert.match(text, /ManorCast Service Status/);
+    assert.match(text, /mCast Service Status/);
     assert.match(text, /Installed:\s+No/);
     assert.match(text, /Running:\s+No/);
     assert.match(text, /service install.*to install the service/);
@@ -119,7 +119,7 @@ describe("handleStatus (literal context)", () => {
     const errorText = stderr.join("\n");
 
     assert.match(errorText, /Service file contains stale paths/);
-    assert.match(errorText, /Run 'manorcast service restart'/);
+    assert.match(errorText, /Run 'mcast service restart'/);
   });
 
   test("falls back to URL hostname when channel field is missing on a stream", async () => {

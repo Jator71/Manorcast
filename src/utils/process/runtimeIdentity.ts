@@ -72,7 +72,7 @@ const FINGERPRINT_PATTERN = /^[0-9a-f]{64}$/;
 
 // A path ending in the package's entry point, or one whose last segment is the package's bin, followed by a quote, whitespace or the end of the line, so a
 // sibling such as /opt/prismcast-old never reads as the package. The path matches without regard to case, the way Windows and macOS read a path by default.
-const PRISMCAST_SERVER_PATH = /\/(?:prismcast|manorcast)(?:\/dist\/index\.js)?(?=["\s]|$)/i;
+const PRISMCAST_SERVER_PATH = /\/(?:prismcast|manorcast|mcast)(?:\/dist\/index\.js)?(?=["\s]|$)/i;
 
 /**
  * The structured identity record persisted to disk.

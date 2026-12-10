@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
  *
- * manorcast: CLI entry point for ManorCast, a fork of PrismCast.
+ * manorcast: legacy CLI name for mCast (the old ManorCast name), kept so existing scripts and services keep working.
  */
 import "../dist/index.js";

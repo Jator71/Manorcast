@@ -100,7 +100,7 @@ function onSupervisorStateChange({ clock, next, previous }: { readonly clock: Cl
     // a re-check's clear, a relaunch, a readiness loss - so the alarm fires once per mark too, and it says what an operator watching a stalled tune needs: the
     // running captures are unaffected, new requests back off, and the cure arrives on its own, by a re-check that captures or by the relaunch.
     LOG.error("Chrome could not start a capture (%s). Streams already running continue, and new stream requests are refused with a 503 until it " +
-      "recovers. ManorCast re-checks it periodically and relaunches it as soon as nothing is using it.", next.impairment.reason);
+      "recovers. mCast re-checks it periodically and relaunches it as soon as nothing is using it.", next.impairment.reason);
   } else if((next.kind === "ready") && (next.impairment === null) && (previous.kind === "ready") && (previous.impairment !== null)) {
 
     // A re-check started a capture on the marked browser and cleared the mark in place. The alarm told the operator tunes were refused, so the clear tells them

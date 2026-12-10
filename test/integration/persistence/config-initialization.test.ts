@@ -246,8 +246,8 @@ describe("initializeConfiguration: page wait cap", () => {
    * VIDEO_TIMEOUT supplies it, and the file is written with the limit only when the value is its own. Each row holds the warning's sentence as an operator reads
    * it. A quoted or fractional wait is no whole number to lower, so it reaches the startup validation as it is and is refused there.
    */
-  const FILE_WARNING = "%s was set to %s seconds, above its %s second limit. ManorCast changed it to %s seconds.";
-  const ENV_WARNING = "%s is set to %s seconds, above %s's %s second limit. ManorCast uses %s seconds. Set %s to %s or less to stop this warning.";
+  const FILE_WARNING = "%s was set to %s seconds, above its %s second limit. mCast changed it to %s seconds.";
+  const ENV_WARNING = "%s is set to %s seconds, above %s's %s second limit. mCast uses %s seconds. Set %s to %s or less to stop this warning.";
   const ENV_VARS = [ "NAV_TIMEOUT", "VIDEO_TIMEOUT" ] as const;
   const originalEnv = new Map(ENV_VARS.map((name) => [ name, process.env[name] ]));
   let warnSpy: ReturnType<typeof mock.method>;
@@ -309,7 +309,7 @@ describe("initializeConfiguration: page wait cap", () => {
     await initializeConfiguration();
 
     assert.equal(CONFIG.streaming.videoTimeout, PAGE_WAIT_LIMIT_MS, "the running wait is the limit");
-    assert.deepEqual(waitWarnings(), ["Video Timeout was set to 120 seconds, above its 50 second limit. ManorCast changed it to 50 seconds."],
+    assert.deepEqual(waitWarnings(), ["Video Timeout was set to 120 seconds, above its 50 second limit. mCast changed it to 50 seconds."],
       "exactly one warning fired, in the file's words");
     assert.equal(await readStoredVideoTimeout(ctx), PAGE_WAIT_LIMIT_MS, "the file holds the limit");
   });
@@ -325,7 +325,7 @@ describe("initializeConfiguration: page wait cap", () => {
     await initializeConfiguration();
 
     assert.equal(CONFIG.streaming.videoTimeout, PAGE_WAIT_LIMIT_MS, "the running wait is the limit");
-    assert.deepEqual(waitWarnings(), ["VIDEO_TIMEOUT is set to 120 seconds, above Video Timeout's 50 second limit. ManorCast uses 50 seconds. " +
+    assert.deepEqual(waitWarnings(), ["VIDEO_TIMEOUT is set to 120 seconds, above Video Timeout's 50 second limit. mCast uses 50 seconds. " +
       "Set VIDEO_TIMEOUT to 50000 or less to stop this warning."], "exactly one warning fired, in the environment's words");
     assert.equal(await readStoredVideoTimeout(ctx), undefined, "an environment value is never written to the file");
   });
@@ -341,7 +341,7 @@ describe("initializeConfiguration: page wait cap", () => {
     await initializeConfiguration();
 
     assert.equal(CONFIG.streaming.navigationTimeout, PAGE_WAIT_LIMIT_MS, "the running wait is the limit");
-    assert.deepEqual(waitWarnings(), ["NAV_TIMEOUT is set to 50.001 seconds, above Navigation Timeout's 50 second limit. ManorCast uses 50 seconds. " +
+    assert.deepEqual(waitWarnings(), ["NAV_TIMEOUT is set to 50.001 seconds, above Navigation Timeout's 50 second limit. mCast uses 50 seconds. " +
       "Set NAV_TIMEOUT to 50000 or less to stop this warning."], "the value takes the decimals that tell it from the limit");
   });
 

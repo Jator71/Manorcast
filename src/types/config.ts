@@ -64,7 +64,7 @@ export interface PlaybackConfig {
   // initialization before we begin monitoring playback health.
   channelSwitchDelay: number;
 
-  // ManorCast: the channels that try a dedicated-screen tuner first, beside those whose Use dedicated tuner box is checked, as comma-separated channel keys in
+  // mCast: the channels that try a dedicated-screen tuner first, beside those whose Use dedicated tuner box is checked, as comma-separated channel keys in
   // which * matches any run of characters (e.g. "espn*"). Every other channel captures in the shared window. Empty names none.
   dedicatedChannels: string;
 

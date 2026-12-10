@@ -99,7 +99,7 @@ beforeEach(() => {
 
     // Return a fake "latest version" response for the npm registry lookup, leaving everything else to the real fetch (e.g., the test server itself). The init
     // argument carries the method, body, and headers; without forwarding it, POST requests would silently degrade to GET and produce 404 from the test server.
-    if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
+    if(url.startsWith("https://api.github.com/repos/Jator71/mCast/releases/")) {
 
       return new Response(JSON.stringify({ "tag_name": "99.99.99" }), {
 
@@ -165,7 +165,7 @@ describe("setupUpgradeEndpoint - GET /upgrade/info", () => {
 
       const url = (typeof input === "string") ? input : (input instanceof URL) ? input.toString() : input.url;
 
-      if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
+      if(url.startsWith("https://api.github.com/repos/Jator71/mCast/releases/")) {
 
         return new Response(JSON.stringify({ "tag_name": "0.0.1" }), { status: 200 });
       }
@@ -186,7 +186,7 @@ describe("setupUpgradeEndpoint - GET /upgrade/info", () => {
 
       const url = (typeof input === "string") ? input : (input instanceof URL) ? input.toString() : input.url;
 
-      if(url.startsWith("https://api.github.com/repos/Jator71/Manorcast/releases/")) {
+      if(url.startsWith("https://api.github.com/repos/Jator71/mCast/releases/")) {
 
         return new Response("server error", { status: 500 });
       }
@@ -351,11 +351,11 @@ describe("setupUpgradeEndpoint - POST /upgrade against injected deps", () => {
     assert.equal(body.logPath, "C:\\Users\\jp\\.prismcast\\upgrade.log");
     assert.equal(body.willRestart, false);
     assert.match(body.message ?? "", /running in the background/);
-    assert.match(body.message ?? "", /otherwise, restart ManorCast manually/);
+    assert.match(body.message ?? "", /otherwise, restart mCast manually/);
     assert.equal(mockUpgrade.shutdowns, 1);
   });
 
-  test("a handed-off outcome shuts down even when ManorCast is registered as a service", async () => {
+  test("a handed-off outcome shuts down even when mCast is registered as a service", async () => {
 
     // The exit is unconditional for this outcome, in both directions: the helper cannot begin until we are gone, whether or not a service task will bring us
     // back. A regression that reused the in-process branch's isRunningAsService gate would strand the helper waiting on a process that never exits.
@@ -491,7 +491,7 @@ describe("scheduleShutdownAfterUpgrade", () => {
     assert.deepEqual(rig.calls, ["sequence Exiting to complete the upgrade."], "one sequence call, with the upgrade message");
   });
 
-  test("asks the exit sequence for no relaunch step, because the upgrade's own helper or its service manager brings ManorCast back", async () => {
+  test("asks the exit sequence for no relaunch step, because the upgrade's own helper or its service manager brings mCast back", async () => {
 
     const rig = makeExitRig();
 

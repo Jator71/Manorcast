@@ -736,7 +736,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     const failure = unplayed();
     const { error } = await tune([{ answer: failure, during: (): void => { setGracefulShutdown(true); } }]);
 
-    assert.equal(handed.length, 1, "no second source is tried while ManorCast shuts down");
+    assert.equal(handed.length, 1, "no second source is tried while mCast shuts down");
     assert.equal(error, failure);
   });
 
@@ -1457,7 +1457,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     return AHEAD_OF_DIRECTV.map(() => unplayed());
   }
 
-  test("a DirecTV-first tune beside an idle DirecTV stream starts on Hulu, since ManorCast holds DirecTV's one stream, and ends no stream", async (t) => {
+  test("a DirecTV-first tune beside an idle DirecTV stream starts on Hulu, since mCast holds DirecTV's one stream, and ends no stream", async (t) => {
 
     const info = t.mock.method(LOG, "info", () => undefined);
 
@@ -1508,7 +1508,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     await tune([ unplayed(), atLimit(), unplayed(), failedWith(new StreamLimitError("Hulu"), 503) ]);
 
     assert.deepEqual(handed.map(({ sourceKey }) => sourceKey), [ "abc", "abc-directv", "abc-directv", "abc-hulu" ], "precondition: Hulu's limit follows the reclaim");
-    assert.equal(readStreamLimit(extractDomain("https://www.hulu.com/live")), "heldNone", "Hulu, holding no stream of ManorCast's, is tried last for its window");
+    assert.equal(readStreamLimit(extractDomain("https://www.hulu.com/live")), "heldNone", "Hulu, holding no stream of mCast's, is tried last for its window");
     assert.equal(readStreamLimit(DIRECTV_DOMAIN), null, "while DirecTV, whose limit the reclaim answered, records nothing");
   });
 
@@ -1537,7 +1537,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     }
   });
 
-  test("a limit on a one-stream service ends ManorCast's own idle stream there and tries the same source again, with no fallback line", async (t) => {
+  test("a limit on a one-stream service ends mCast's own idle stream there and tries the same source again, with no fallback line", async (t) => {
 
     const info = t.mock.method(LOG, "info", () => undefined);
     const warn = t.mock.method(LOG, "warn", () => undefined);
@@ -1597,7 +1597,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     assert.deepEqual(readDemotionKeys().domains, [], "and the memory holds nothing for it");
   });
 
-  test("a limit met beside a stream with its client records the one stream ManorCast held there as the service's learned limit", async (t) => {
+  test("a limit met beside a stream with its client records the one stream mCast held there as the service's learned limit", async (t) => {
 
     t.mock.method(LOG, "warn", () => undefined);
     rankDirecTVFirst();
@@ -1608,7 +1608,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
 
     assert.deepEqual(handed.map(({ sourceKey }) => sourceKey), [ ...AHEAD_OF_DIRECTV, "abc-directv" ], "precondition: DirecTV, tried last, meets its limit");
     assert.ok(getStream(peer.id), "and the stream with its client runs on");
-    assert.equal(readStreamLimit(DIRECTV_DOMAIN), "full", "the one stream ManorCast holds there reaches the limit it learned");
+    assert.equal(readStreamLimit(DIRECTV_DOMAIN), "full", "the one stream mCast holds there reaches the limit it learned");
 
     terminateStream(peer.id, "test-peer", "test stop");
 
@@ -1624,7 +1624,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
    */
   for(const [ direction, stepMs ] of [ [ "forward", 3600000 ], [ "back", -3600000 ] ] as const) {
 
-    test("a limit on a one-stream service ends ManorCast's idle stream there at its no-client window and keeps it short of the window when the time of day " +
+    test("a limit on a one-stream service ends mCast's idle stream there at its no-client window and keeps it short of the window when the time of day " +
       "steps " + direction + " an hour", async (t) => {
 
       t.mock.method(LOG, "info", () => undefined);
@@ -2127,7 +2127,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
       await outcome;
     });
 
-    test("a head start due once ManorCast begins shutting down opens none, the walk's boundaries read as it falls due", async () => {
+    test("a head start due once mCast begins shutting down opens none, the walk's boundaries read as it falls due", async () => {
 
       const outcome = startTune(makeHeadStartDeps());
 
@@ -2288,7 +2288,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
       return { outcome, peer };
     }
 
-    test("a limit a slow attempt meets beside a head start ends ManorCast's idle stream there once the head start fails, and tries the source again", async (t) => {
+    test("a limit a slow attempt meets beside a head start ends mCast's idle stream there once the head start fails, and tries the source again", async (t) => {
 
       const info = t.mock.method(LOG, "info", () => undefined);
       const warn = t.mock.method(LOG, "warn", () => undefined);
@@ -2353,7 +2353,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
 
       assert.ok(getStream(peer.id), "the stream with its client again runs on");
       assert.deepEqual(reclaimLines(info), [], "with no reclaim line");
-      assert.equal(readStreamLimit(DIRECTV_DOMAIN), "full", "the limit is learned as the head start fails, with the one stream ManorCast holds there");
+      assert.equal(readStreamLimit(DIRECTV_DOMAIN), "full", "the limit is learned as the head start fails, with the one stream mCast holds there");
       assert.equal(tunes[2]?.options.sourceKey, CHANNEL, "and the walk resumes at its next untried source");
       assert.deepEqual(fallbackLines(warn).map((line) => line[1]), [ "Hulu", "ABC.com" ], "naming it in its fallback line");
 
@@ -2362,7 +2362,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
     });
 
     // The debug line a walk writes when it tries a source again once PrismCast's idle stream there has ended on its own.
-    const RETRY_AFTER_END = "The tune for %s tries %s again, ManorCast's idle stream there having ended.";
+    const RETRY_AFTER_END = "The tune for %s tries %s again, mCast's idle stream there having ended.";
 
     test("a limit a slow attempt meets beside a head start whose idle stream ends while the head start tunes tries the source again once the head start fails, " +
       "ending no stream and learning nothing", async (t) => {
@@ -2452,7 +2452,7 @@ describe("completeStreamSetup - the walk over a channel's sources", () => {
 
       terminateStream(peer.id, peer.info.storeKey, "test stop");
 
-      assert.equal(readStreamLimit(DIRECTV_DOMAIN), null, "with the one stream ManorCast held there as its count, so with that stream ended DirecTV reads below it");
+      assert.equal(readStreamLimit(DIRECTV_DOMAIN), null, "with the one stream mCast held there as its count, so with that stream ended DirecTV reads below it");
 
       tunes[2]?.play();
       await outcome;

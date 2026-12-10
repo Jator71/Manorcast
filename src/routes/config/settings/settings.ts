@@ -838,7 +838,7 @@ function validateSettingValue(setting: SettingMetadata, value: unknown): string 
 
         if(!validValues.has(entry)) {
 
-          return setting.label + " must hold only values ManorCast supports.";
+          return setting.label + " must hold only values mCast supports.";
         }
       }
 
@@ -1316,7 +1316,7 @@ export function setupSettingsRoutes(app: Express): void {
        */
       if(!Object.keys(DEFAULTS).some((category) => Object.hasOwn(importedConfig, category))) {
 
-        sendValidationError(res, "This file holds no ManorCast settings.");
+        sendValidationError(res, "This file holds no mCast settings.");
 
         return;
       }

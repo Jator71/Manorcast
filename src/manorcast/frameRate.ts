@@ -1,4 +1,4 @@
-/* ManorCast addition (not part of PrismCast).
+/* mCast addition (not part of PrismCast).
  *
  * frameRate.ts: Adaptive capture frame rate. Each channel source is captured at 30 or 60 fps, whichever its video was measured at on an earlier tune.
  */
@@ -13,7 +13,7 @@ import { systemClock } from "homebridge-plugin-utils";
 
 /* Why. PrismCast captures every stream at the Frame Rate setting. Capturing a 30 fps source at 60 duplicates every frame and spends bitrate on nothing, and
  * capturing a 60 fps source (most sports) at 30 throws half its motion away. Chrome fixes a capture's frame rate when the capture starts and a stream keeps it
- * for its whole life, failover and tab replacements included, so ManorCast learns on one tune and applies what it learned on the next:
+ * for its whole life, failover and tab replacements included, so mCast learns on one tune and applies what it learned on the next:
  *
  * 1. A stream captures at the rate measured for the source its tune reaches first, or at 30 for a source never measured, and never above the Frame Rate
  *    setting, which becomes a ceiling: leave it at 60 to let 60 fps sources capture at 60.
@@ -254,10 +254,10 @@ export function captureFrameRateFor(sourceKey: Nullable<string>, configured: num
     LOG.info("Capturing %s at %d fps: the Frame Rate setting is below the %d fps it calls for.", sourceKey, rate, learned ?? BASE_FRAME_RATE);
   } else if(learned !== undefined) {
 
-    LOG.info("Capturing %s at %d fps, the rate ManorCast measured for it.", sourceKey, rate);
+    LOG.info("Capturing %s at %d fps, the rate mCast measured for it.", sourceKey, rate);
   } else {
 
-    LOG.info("Capturing %s at %d fps until ManorCast has measured it.", sourceKey, rate);
+    LOG.info("Capturing %s at %d fps until mCast has measured it.", sourceKey, rate);
   }
 
   return rate;
@@ -310,7 +310,7 @@ export async function measureSourceFrameRate(context: Frame | Page, key: string,
 
   if((measured === null) || (snapped === null)) {
 
-    LOG.info("No steady video to measure; the frame rate ManorCast uses for %s is unchanged.", key);
+    LOG.info("No steady video to measure; the frame rate mCast uses for %s is unchanged.", key);
 
     return true;
   }

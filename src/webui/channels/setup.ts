@@ -168,7 +168,7 @@ function renderSetupStep(step: number): void {
 
     case 1: {
 
-      placeMarkup(content, html("<p class=\"wizard-hint\">Check the streaming services you have and put them in the order you want. ManorCast tunes each channel ",
+      placeMarkup(content, html("<p class=\"wizard-hint\">Check the streaming services you have and put them in the order you want. mCast tunes each channel ",
         "from the first one that carries it.</p>"));
 
       break;
@@ -178,7 +178,7 @@ function renderSetupStep(step: number): void {
 
       const { authIndex, selectedServices } = openState();
 
-      placeMarkup(content, html("<p class=\"wizard-hint\">Log in to each service in the Chrome browser window. ManorCast uses your login session to access live ",
+      placeMarkup(content, html("<p class=\"wizard-hint\">Log in to each service in the Chrome browser window. mCast uses your login session to access live ",
         "streams.</p><div class=\"wizard-step-centered\"><p class=\"wizard-step-provider-name\">", escapeHtml(currentService().label), "</p>",
         "<p class=\"wizard-step-provider-count\">Service ", authIndex + 1, " of ", selectedServices.length, "</p>",
         "<button type=\"button\" class=\"btn btn-primary\" ", actionAttribute("click", ACTIONS.authStart), ">Log in</button> ",

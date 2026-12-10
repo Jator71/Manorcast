@@ -276,7 +276,7 @@ export function showPendingRestartDialog(streamCount: number, settle: RestartSet
  */
 export async function askToInterrupt(act: string, sentence: string, opener: Nullable<HTMLElement>): Promise<boolean> {
 
-  return askQuestion({ act, opener, sentence, title: act + " ManorCast?", variant: "success", wayOut: "Cancel" }).answer;
+  return askQuestion({ act, opener, sentence, title: act + " mCast?", variant: "success", wayOut: "Cancel" }).answer;
 }
 
 /**

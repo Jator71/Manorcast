@@ -342,9 +342,9 @@ const EXCLUDED_ENDPOINTS: readonly ExclusionSpec[] = [
    * `webSocketDebuggerUrl` and `Browser`. Each returns 404 (no body) when the cdp debug category is disabled and the upstream CDP-shaped JSON otherwise; in
    * neither case does the PrismCast validation envelope apply.
    */
-  { method: "GET", reason: "Chrome DevTools Protocol discovery (CDP-shaped JSON or 404). Not a ManorCast-envelope endpoint.", registeredPath: "/cdp/json" },
-  { method: "GET", reason: "Chrome DevTools Protocol discovery (alias of /cdp/json). Not a ManorCast-envelope endpoint.", registeredPath: "/cdp/json/list" },
-  { method: "GET", reason: "Chrome DevTools Protocol version (CDP-shaped JSON or 404). Not a ManorCast-envelope endpoint.", registeredPath: "/cdp/json/version" }
+  { method: "GET", reason: "Chrome DevTools Protocol discovery (CDP-shaped JSON or 404). Not an mCast-envelope endpoint.", registeredPath: "/cdp/json" },
+  { method: "GET", reason: "Chrome DevTools Protocol discovery (alias of /cdp/json). Not an mCast-envelope endpoint.", registeredPath: "/cdp/json/list" },
+  { method: "GET", reason: "Chrome DevTools Protocol version (CDP-shaped JSON or 404). Not an mCast-envelope endpoint.", registeredPath: "/cdp/json/version" }
 ];
 
 /* The drift check reads the booted app's router stack through registeredRoutes with no path-prefix filter: the sweep covers the entire endpoint surface (GET and

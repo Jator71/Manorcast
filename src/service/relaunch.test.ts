@@ -101,7 +101,7 @@ function makeRelaunchRig({ platform, service }: { platform: NodeJS.Platform; ser
       parentPid: (): number => PARENT_PID,
       platform: (): NodeJS.Platform => platform,
       restartLogPath: (): string => LOG_PATH,
-      serviceTaskName: (): string => "ManorCast",
+      serviceTaskName: (): string => "mCast",
       spawnDetached: (command: string, args: readonly string[]): void => {
 
         spawns.push({ args, command });
@@ -126,7 +126,7 @@ describe("scheduleRelaunch", () => {
     assert.deepEqual(rig.spawns, [{
 
       args: [ "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-Command",
-        "& { " + RESTART_SCRIPT_LINES.join("\n") + " } '4242' 'ManorCast' 'C:\\Users\\jp\\.prismcast\\restart.log'" ],
+        "& { " + RESTART_SCRIPT_LINES.join("\n") + " } '4242' 'mCast' 'C:\\Users\\jp\\.prismcast\\restart.log'" ],
       command: "powershell.exe"
     }], "one spawn of the helper, exactly");
   });

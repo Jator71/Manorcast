@@ -54,7 +54,7 @@ describe("scheduleServerRestart", () => {
     assert.equal(result.willRestart, false, "manual-restart path");
     assert.equal(result.deferred, false, "no deferral when not a service");
     assert.equal(result.activeStreams, 0, "no active stream tracking on manual path");
-    assert.equal(result.message, "Settings saved. Restart ManorCast for the settings marked Restart to take effect.",
+    assert.equal(result.message, "Settings saved. Restart mCast for the settings marked Restart to take effect.",
       "the message asks for a restart of the settings marked Restart");
   });
 

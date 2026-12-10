@@ -23,7 +23,7 @@ import { tagsMatch } from "../../config/channels/tags.ts";
  * their stream URLs dynamically constructed from the request host header so the playlist works regardless of how the server is accessed.
  */
 
-// The MPEG-TS playlist route ManorCast adds beside /playlist.
+// The MPEG-TS playlist route mCast adds beside /playlist.
 export const MPEGTS_PLAYLIST_PATH = "/playlist/mpegts";
 
 // Include/Exclude Filter.
@@ -101,7 +101,7 @@ function parseIncludeExcludeFilter(param: string, entityName: string, knownValue
  */
 function parseServiceFilter(param: string): { error: string; validTags: string[] } | { filter: IncludeExcludeFilter } {
 
-  return parseIncludeExcludeFilter(param, "service tag", getAllServiceTags().map((p) => p.tag), "Each service in the playlist URL must be one ManorCast offers.");
+  return parseIncludeExcludeFilter(param, "service tag", getAllServiceTags().map((p) => p.tag), "Each service in the playlist URL must be one mCast offers.");
 }
 
 /**
@@ -159,7 +159,7 @@ interface PlaylistOptions {
   readonly fallbackOff?: boolean;
 
   // The stream format each channel's URL points at: HLS (/hls/<key>/stream.m3u8, the default, for Channels DVR) or MPEG-TS (/stream/<key>, for IPTV clients such
-  // as Jellyfin, Dispatcharr and VLC). ManorCast addition.
+  // as Jellyfin, Dispatcharr and VLC). mCast addition.
   readonly kind?: StreamPathKind;
 
   // The service filter, read against each channel's first source. In include mode only a channel whose first source matches a tag is listed, and in exclude mode
@@ -306,7 +306,7 @@ export function setupPlaylistEndpoint(app: Express): void {
 
   // GET /playlist - Returns the M3U playlist file. Supports optional query parameters: ?service= for filtering by streaming service, ?tag= for filtering by
   // organizational tags, ?sort= for sort field override, ?direction= for sort direction override, and ?fallback=off for tuning each channel's first source alone.
-  // ManorCast: /playlist/mpegts serves the same playlist, with the same query parameters, pointing each channel at its MPEG-TS stream.
+  // mCast: /playlist/mpegts serves the same playlist, with the same query parameters, pointing each channel at its MPEG-TS stream.
   app.get([ "/playlist", MPEGTS_PLAYLIST_PATH ], (req: Request, res: Response): void => {
 
     const kind: StreamPathKind = (req.path === MPEGTS_PLAYLIST_PATH) ? "mpegts" : "hls";

@@ -1215,7 +1215,7 @@ describe("status/handlers: updateSystemStatus (DOM mutator)", () => {
   // Overview names the same states.
   for(const { browser, health, name, sentence } of [
     { browser: { captureImpaired: false, connected: true }, health: "healthy", name: "Ready", sentence: "Chrome is connected and ready to capture." },
-    { browser: { captureImpaired: false, connected: false }, health: "error", name: "Offline", sentence: "ManorCast has no running Chrome to capture with." },
+    { browser: { captureImpaired: false, connected: false }, health: "error", name: "Offline", sentence: "mCast has no running Chrome to capture with." },
     { browser: { captureImpaired: true, connected: true }, health: "recovering", name: "Relaunch pending",
       sentence: "Chrome could not start a capture, and new tunes are refused until it relaunches." }
   ]) {
@@ -3236,7 +3236,7 @@ describe("status/handlers: what a screen reader hears of the status", () => {
   const RELAUNCH_PENDING: SnapshotView["system"] = { browser: { captureImpaired: true, connected: true }, memory: 0, streams: { active: 0, limit: 5 } };
 
   // The line the health panel shows for each, after its dot.
-  const OFFLINE_LINE = "Offline. ManorCast has no running Chrome to capture with.";
+  const OFFLINE_LINE = "Offline. mCast has no running Chrome to capture with.";
   const READY_LINE = "Ready. Chrome is connected and ready to capture.";
   const RELAUNCH_PENDING_LINE = "Relaunch pending. Chrome could not start a capture, and new tunes are refused until it relaunches.";
 

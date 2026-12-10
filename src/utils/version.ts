@@ -12,8 +12,8 @@ import packageJson from "../../package.json" with { type: "json" };
 import { tellObserver } from "./observer.ts";
 import { timeoutSignal } from "./waits/delay.ts";
 
-// ManorCast publishes its releases on GitHub rather than npm, so the update check reads the repository's latest release.
-const LATEST_RELEASE_URL = "https://api.github.com/repos/Jator71/Manorcast/releases/latest";
+// mCast publishes its releases on GitHub rather than npm, so the update check reads the repository's latest release.
+const LATEST_RELEASE_URL = "https://api.github.com/repos/Jator71/mCast/releases/latest";
 
 /**
  * Gets the current package version from package.json. Resolved at module load via the JSON import attribute, so the value is structurally guaranteed and the
@@ -26,7 +26,7 @@ export function getPackageVersion(): string {
 }
 
 // GitHub raw URL for fetching changelog.
-const CHANGELOG_URL = "https://raw.githubusercontent.com/Jator71/Manorcast/main/Changelog.md";
+const CHANGELOG_URL = "https://raw.githubusercontent.com/Jator71/mCast/main/Changelog.md";
 
 // How often to check for updates (2 hours in milliseconds).
 const UPDATE_CHECK_INTERVAL = 2 * 60 * 60 * 1000;
@@ -140,7 +140,7 @@ async function fetchWithTimeout(url: string, timeoutMs: number, failureLogTempla
 }
 
 /**
- * Fetches the latest ManorCast release version from GitHub.
+ * Fetches the latest mCast release version from GitHub.
  * @returns The latest version string, or null if the fetch failed or no release has been published.
  */
 export async function fetchLatestVersion(): Promise<Nullable<string>> {

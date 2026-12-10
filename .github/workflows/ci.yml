@@ -18,7 +18,7 @@ permissions:
 
 jobs:
 
-  # Lint, typecheck, build and unit-test the source tree. ManorCast is not published to npm.
+  # Lint, typecheck, build and unit-test the source tree. mCast is not published to npm.
   ci:
     name: "Build and test"
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Container image names must be lowercase, and the repository is Jator71/Manorcast.
+      # Container image names must be lowercase, and the repository is Jator71/mCast.
       - name: Work out the image name and version.
         id: meta
         run: |

@@ -121,7 +121,7 @@ export async function startUpgrade(opener: Nullable<HTMLElement> = null): Promis
   }
 
   closeChangelogModal();
-  upgrading = showToast("Upgrading ManorCast...", { busy: true, type: "info" });
+  upgrading = showToast("Upgrading mCast...", { busy: true, type: "info" });
 
   await requestOutcome<UpgradeOutcome>(async () => sendBodiless("POST", "/upgrade"), {
 
@@ -135,7 +135,7 @@ export async function startUpgrade(opener: Nullable<HTMLElement> = null): Promis
         return;
       }
 
-      const message = landedMessage(outcome, "Upgrade complete. Please restart ManorCast manually.") + (outcome.logPath ? " Helper log: " + outcome.logPath : "");
+      const message = landedMessage(outcome, "Upgrade complete. Please restart mCast manually.") + (outcome.logPath ? " Helper log: " + outcome.logPath : "");
 
       if(upgrading && !outcome.logPath) {
 

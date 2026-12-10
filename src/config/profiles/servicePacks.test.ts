@@ -497,7 +497,7 @@ describe("parseServicePack", () => {
       version: 1
     });
 
-    assert.deepEqual(result.errors, ["Profile 'p': A custom profile must extend one of ManorCast's builtin profiles."]);
+    assert.deepEqual(result.errors, ["Profile 'p': A custom profile must extend one of mCast's builtin profiles."]);
   });
 
   test("refuses a pack whose channel key is __proto__ or falls outside the channel key rule, naming the key rule", () => {

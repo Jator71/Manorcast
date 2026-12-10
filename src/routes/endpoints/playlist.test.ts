@@ -259,7 +259,7 @@ describe("setupPlaylistEndpoint - GET /playlist (validation paths)", () => {
 
     const body = await res.json() as { error: string; validTags: string[] };
 
-    assert.equal(body.error, "Each service in the playlist URL must be one ManorCast offers.");
+    assert.equal(body.error, "Each service in the playlist URL must be one mCast offers.");
     assert.ok(Array.isArray(body.validTags), "validTags should be an array of accepted values");
   });
 

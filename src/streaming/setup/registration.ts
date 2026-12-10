@@ -243,7 +243,7 @@ export function createPendingEntry({ clock = systemClock, ...options }: CreatePe
   const startMonotonic = clock.monotonic();
   const configured = snapshotStreamSettings(CONFIG);
 
-  // ManorCast: the stream captures at the frame rate learned for the source its tune reaches first, at most the Frame Rate setting. See manorcast/frameRate.ts.
+  // mCast: the stream captures at the frame rate learned for the source its tune reaches first, at most the Frame Rate setting. See manorcast/frameRate.ts.
   const settings = Object.freeze({ ...configured, frameRate: captureFrameRateFor(first?.key ?? null, configured.frameRate) });
 
   /* The stream's capture surface is fitted beneath the preset its settings name to the size the source its tune reaches first has delivered, held to that

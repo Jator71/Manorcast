@@ -114,7 +114,7 @@ function generateHeaderStatusHtml(view: LoginAlertView, facts: OverviewFacts): M
     // panel is named by the button. The server renders the Connecting state in the indicator and the line, and the panel opens on a tap or a click, since a
     // touch screen shows no hover text.
     "<div class=\"dropdown health-popover\">",
-    html("<button type=\"button\" id=\"health-popover-toggle\" aria-label=\"ManorCast Chrome browser health\" aria-describedby=\"health-popover-state\" ",
+    html("<button type=\"button\" id=\"health-popover-toggle\" aria-label=\"mCast Chrome browser health\" aria-describedby=\"health-popover-state\" ",
       "popovertarget=\"health-popover-menu\"><span id=\"system-health\">", generateStatusDot(connecting.health), " ", escapeHtml(connecting.name), "...</span></button>"),
     html("<div class=\"dropdown-menu\" id=\"health-popover-menu\" ", menuAttributes("health-popover-toggle"), ">"),
     "<div class=\"health-popover-row health-popover-title\">Chrome browser</div>",
@@ -146,8 +146,8 @@ function generateHeaderStatusHtml(view: LoginAlertView, facts: OverviewFacts): M
  */
 function generateFooterHtml(version: string): Markup {
 
-  return html("<footer class=\"page-footer\">", escapeHtml("ManorCast v" + version), " &middot; ",
-    "<a href=\"https://github.com/Jator71/Manorcast\" target=\"_blank\" rel=\"noopener\">GitHub</a> &middot; Built on ",
+  return html("<footer class=\"page-footer\">", escapeHtml("mCast v" + version), " &middot; ",
+    "<a href=\"https://github.com/Jator71/mCast\" target=\"_blank\" rel=\"noopener\">GitHub</a> &middot; Built on ",
     "<a href=\"https://github.com/hjdhjd/prismcast\" target=\"_blank\" rel=\"noopener\">PrismCast</a> by ",
     "<a href=\"https://github.com/hjdhjd\" target=\"_blank\" rel=\"noopener\">HJD</a></footer>");
 }
@@ -268,7 +268,7 @@ export function setupRootEndpoint(app: Express): void {
      */
     const header = joinMarkup([
       "<header class=\"header\">",
-      "<div class=\"brand\"><img src=\"/logo.svg\" alt=\"ManorCast\" class=\"logo\"><span class=\"brand-name\">ManorCast</span></div>",
+      "<div class=\"brand\"><img src=\"/logo.svg\" alt=\"mCast\" class=\"logo\"><span class=\"brand-name\">mCast</span></div>",
       tabBar,
       generateHeaderStatusHtml(loginAlert, facts),
       "</header>"
@@ -298,9 +298,9 @@ export function setupRootEndpoint(app: Express): void {
     const loginModal = generateWizardModal({
 
       body: joinMarkup([
-        html("<p id=\"login-modal-message\">Finish logging in through the Chrome window on the ManorCast server, then click Done.</p>"),
-        html("<p>A Chrome window has been opened on the machine running ManorCast. ",
-          "If ManorCast is running on a remote server or headless system, you'll need screen sharing ",
+        html("<p id=\"login-modal-message\">Finish logging in through the Chrome window on the mCast server, then click Done.</p>"),
+        html("<p>A Chrome window has been opened on the machine running mCast. ",
+          "If mCast is running on a remote server or headless system, you'll need screen sharing ",
           "(VNC, Screen Sharing, etc.) to access it. Log in with your TV provider credentials in that window. ",
           "This login session will automatically close after 15 minutes.</p>"),
         html("<p>", escapeHtml(formatNewStreamsWarning(["Done"])), "</p>")
@@ -333,7 +333,7 @@ export function setupRootEndpoint(app: Express): void {
      * shows it: the tab selection removes it once it has recorded the main tab, and a healthy load never paints it, because the entry holds the first paint until
      * it has run.
      */
-    const loadNotice = html("<p class=\"", LOAD_NOTICE_CLASS, "\" hidden>The ManorCast webUI didn't finish loading. Reload the page to try again. If that doesn't ",
+    const loadNotice = html("<p class=\"", LOAD_NOTICE_CLASS, "\" hidden>The mCast webUI didn't finish loading. Reload the page to try again. If that doesn't ",
       "help, check your browser...the webUI needs ", MINIMUM_BROWSERS, ".</p>");
 
     // The settings data block ends the body. The toast container is a manual popover, which the page shows in the top layer above the dialog it serves.
@@ -348,7 +348,7 @@ export function setupRootEndpoint(app: Express): void {
 
     // Build and send the complete page. The page revalidates on every load, so a browser never holds a copy naming page module addresses the server has stopped
     // serving.
-    const markup = generatePageWrapper("ManorCast", stylesheetAddress("landing"), bodyContent, headTags);
+    const markup = generatePageWrapper("mCast", stylesheetAddress("landing"), bodyContent, headTags);
 
     res.setHeader("Cache-Control", "no-cache");
     res.send(markup);

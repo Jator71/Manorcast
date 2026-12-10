@@ -159,34 +159,34 @@ const LINE_WORDS = html(" <span class=\"login-alert-words\">needs you to log in.
 
 // The words a line and a logged-out pop-up say for a service whose needs-login entry carries an ask: the login is unfinished, and its page asks for something
 // PrismCast cannot give. The line's words open with the same space and span as a login's.
-const ASK_SENTENCE = "Its page is asking for something ManorCast can't complete on its own.";
+const ASK_SENTENCE = "Its page is asking for something mCast can't complete on its own.";
 const ASK_LINE_WORDS = html(" <span class=\"login-alert-words\">needs you to finish logging in. ", ASK_SENTENCE, "</span>");
 
 // The reason a line gives for each stop of an automatic login, after the words saying PrismCast couldn't finish logging in to the service automatically.
 const STOP_REASONS: Readonly<Record<LoginAttemptStop, Markup>> = {
 
-  needsPerson: html("Its login page asked for something ManorCast can't complete on its own."),
+  needsPerson: html("Its login page asked for something mCast can't complete on its own."),
   stayedSlow: html("Its login page stayed too slow to load."),
-  unrecognized: html("Its login page showed something ManorCast didn't recognize.")
+  unrecognized: html("Its login page showed something mCast didn't recognize.")
 };
 
 // The reason a line gives for each stop of a TV Everywhere login, after the words saying PrismCast couldn't finish linking the subject to your TV provider automatically.
 const TV_EVERYWHERE_LOGIN_STOP_REASONS: Readonly<Record<TvEverywhereLoginStop, Markup>> = {
 
-  needsPerson: html("Its page asked for something ManorCast can't complete on its own."),
+  needsPerson: html("Its page asked for something mCast can't complete on its own."),
   noAnswer: html("It ran out of time before the link was confirmed."),
   noService: html("None of the services you are logged in to could link it."),
-  unrecognized: html("Its page showed something ManorCast didn't recognize.")
+  unrecognized: html("Its page showed something mCast didn't recognize.")
 };
 
 // The reason a line gives for a service whose automatic login has met a login page too slow to load on enough tries in a row, after the same words a stop's
 // line opens with, saying the automatic login goes on trying.
-const TOO_SLOW_REASON = html("Its login page is too slow to load right now, and ManorCast will try again later.");
+const TOO_SLOW_REASON = html("Its login page is too slow to load right now, and mCast will try again later.");
 
 // What a line says PrismCast couldn't finish, around the subject's name, which stopLineWords escapes: an automatic login's login, stopped or too slow, and the
 // linking of the subject through its TV provider.
-const loginStopSentence = (name: Markup): Markup => html("ManorCast couldn't finish logging in to ", name, " automatically.");
-const linkStopSentence = (name: Markup): Markup => html("ManorCast couldn't finish linking ", name, " to your TV provider automatically.");
+const loginStopSentence = (name: Markup): Markup => html("mCast couldn't finish logging in to ", name, " automatically.");
+const linkStopSentence = (name: Markup): Markup => html("mCast couldn't finish linking ", name, " to your TV provider automatically.");
 
 // The words of a line's link to the switch its subject could use, in the form linksThroughTvProvider places for the switch: a service's, and Channel Website's
 // and a record's that links through a TV provider.
@@ -605,7 +605,7 @@ export function renderLoginCheck({ service, state }: LoginCheck, serviceOf: (tag
 
     case "unconfirmed": {
 
-      return { message: "ManorCast couldn't confirm your " + name + " login.", service, state, type: "warning" };
+      return { message: "mCast couldn't confirm your " + name + " login.", service, state, type: "warning" };
     }
 
     default: {

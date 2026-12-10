@@ -267,7 +267,7 @@ describe("printServiceUsage (literal context)", () => {
 
     const text = stdout.join("\n");
 
-    assert.match(text, /^Usage: manorcast service/);
+    assert.match(text, /^Usage: mcast service/);
 
     for(const cmd of [ "install", "uninstall", "start", "stop", "restart", "status" ]) {
 
@@ -309,6 +309,6 @@ describe("handleServiceCommand (literal context)", () => {
     const { context, stdout } = makeContextHarness({ generator });
 
     await handleServiceCommand(["status"], context);
-    assert.match(stdout.join("\n"), /ManorCast Service Status/, "status routed through ctx.stdout");
+    assert.match(stdout.join("\n"), /mCast Service Status/, "status routed through ctx.stdout");
   });
 });

@@ -25,20 +25,20 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "add-your-own-channel": {
 
-      body: html("<p>ManorCast can play almost any web page that plays live video in Chrome. Add the page as a channel of your own.</p>",
+      body: html("<p>mCast can play almost any web page that plays live video in Chrome. Add the page as a channel of your own.</p>",
         steps(
           html("On the <strong>Channels</strong> tab, open <strong>Manage Channels</strong> and click <strong>Add Channel</strong>. The <strong>Add New ",
             "Channel</strong> form opens."),
           html("Type a <strong>Channel Key</strong> - lowercase letters, numbers and hyphens, and it becomes part of the channel's address - and a ",
             "<strong>Display Name</strong>, the name your player shows."),
-          html("Paste the address of the page that plays the channel into <strong>Stream URL</strong>. If ManorCast already has that site as a predefined ",
+          html("Paste the address of the page that plays the channel into <strong>Stream URL</strong>. If mCast already has that site as a predefined ",
             "channel, the form says so right below, with a link to browse it."),
           html("Leave <strong>Profile</strong> on <strong>Autodetect (Recommended)</strong>. If the channel won't play, or its video doesn't fill the picture, ",
             "try another profile...<strong>View profile reference</strong>, under <strong>Profile</strong>, says what each one is for."),
           html("One page with many channels on it? Click <strong>Show Advanced Options</strong> and fill in <strong>Channel Selector</strong>...Find a channel ",
             "selector shows what goes there."),
-          html("Click <strong>Add Channel</strong>. The channel joins the table, and ManorCast reminds you to reload the playlist in Channels DVR.")),
-        "<p>If the page is on a service you left off your list, the channel stays out of the table and your playlist until you add that service...ManorCast ",
+          html("Click <strong>Add Channel</strong>. The channel joins the table, and mCast reminds you to reload the playlist in Channels DVR.")),
+        "<p>If the page is on a service you left off your list, the channel stays out of the table and your playlist until you add that service...mCast ",
         "says so, and offers a button that adds it.</p>"),
       note: html("Give the channel a key no other channel has. A predefined channel's key changes that channel instead...Replace a predefined channel does that ",
         "the simple way."),
@@ -48,28 +48,28 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "back-up-or-move": {
 
-      body: html("<p>Everything ManorCast keeps - settings, channels, custom profiles and your logins - lives in one folder, its data folder, unless you moved ",
+      body: html("<p>Everything mCast keeps - settings, channels, custom profiles and your logins - lives in one folder, its data folder, unless you moved ",
         "Chrome's profile out of it. A copy of that folder is the whole backup.</p>",
         steps(
-          html("Stop ManorCast: type <code>manorcast service stop</code>, or press Ctrl-C in the terminal it runs in."),
+          html("Stop mCast: type <code>mcast service stop</code>, or press Ctrl-C in the terminal it runs in."),
           html("Copy the data folder somewhere safe. It's <code>.prismcast</code> in your home folder, unless you chose another place. With Docker, back up the ",
             "volume the compose file calls <code>prismcast-data</code> instead...Docker may put your folder's name in front of it."),
-          html("Start ManorCast again: <code>manorcast service start</code>, or <code>prismcast</code> in a terminal."),
-          html("Moving to a new machine? Install ManorCast there, and put your copy in your home folder before ManorCast starts there. Already started it? Stop ",
+          html("Start mCast again: <code>mcast service start</code>, or <code>prismcast</code> in a terminal."),
+          html("Moving to a new machine? Install mCast there, and put your copy in your home folder before mCast starts there. Already started it? Stop ",
             "it and replace its folder with your copy."),
-          html("Start ManorCast on the new machine, and look at the <strong>Overview</strong> for any service that needs you to log in.")),
+          html("Start mCast on the new machine, and look at the <strong>Overview</strong> for any service that needs you to log in.")),
         "<p>Rather move with downloads? On <strong>Settings &rarr; Backup</strong>, click <strong>Download Settings</strong> and <strong>Download ",
         "Channels</strong>. Neither carries your custom profiles...use <strong>Export</strong> on <strong>Channels &rarr; Custom Profiles</strong> for those. On ",
         "the new machine, use <strong>Import Settings</strong>, <strong>Import Channels</strong> and <strong>Import</strong> on <strong>Custom ",
         "Profiles</strong>, then log in to each service again. What a backup holds says what each one carries.</p>"),
-      note: html("Stopping ManorCast ends every stream that's playing - recordings included. Pick a time when nothing is about to record."),
+      note: html("Stopping mCast ends every stream that's playing - recordings included. Pick a time when nothing is about to record."),
       related: [ "backup-contents", "share-service-packs", "run-as-service", "update-prismcast" ],
-      title: "Back up or move ManorCast"
+      title: "Back up or move mCast"
     },
 
     "build-a-profile": {
 
-      body: html("<p>A profile tells ManorCast how a site's player works. When none of the builtin profiles plays a site well, build your own on top of the ",
+      body: html("<p>A profile tells mCast how a site's player works. When none of the builtin profiles plays a site well, build your own on top of the ",
         "closest one and map it to the site's domain.</p>",
         steps(
           html("Open <strong>Channels &rarr; Custom Profiles</strong> and click <strong>New Profile</strong>. <strong>New Service Profile</strong> opens on ",
@@ -83,16 +83,16 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
             "(CSS)</strong> and <strong>Dismiss Selector (CSS)</strong> are optional. Click <strong>Next</strong>."),
           html("Under <strong>Domain Mapping</strong>, enter the site's <strong>Domain</strong> and a <strong>Service Name</strong>...<strong>Service ",
             "Tag</strong> fills itself in from the name. Click <strong>Next</strong>."),
-          html("Look over the review and click <strong>Save &amp; Test</strong>. ManorCast saves the profile and opens the site's front page in its Chrome ",
-            "window, on the machine ManorCast runs on, with <strong>Profile Test</strong> on this page. Go to the page that plays, click <strong>Check ",
+          html("Look over the review and click <strong>Save &amp; Test</strong>. mCast saves the profile and opens the site's front page in its Chrome ",
+            "window, on the machine mCast runs on, with <strong>Profile Test</strong> on this page. Go to the page that plays, click <strong>Check ",
             "Selectors</strong> to count what your selectors match - it shows when the profile has selectors - then click <strong>Done</strong>.")),
-        "<p><strong>Profile Test</strong> shows you the site...it doesn't tune a channel with your profile. While it's open, ManorCast starts no new streams - ",
+        "<p><strong>Profile Test</strong> shows you the site...it doesn't tune a channel with your profile. While it's open, mCast starts no new streams - ",
         "recordings included - so click <strong>Done</strong> when you're finished.</p>",
         "<p>A channel on that domain with <strong>Profile</strong> on <strong>Autodetect (Recommended)</strong> uses your profile from now on...Add a channel ",
         "of your own adds one. Your profile is also listed under <strong>Custom</strong> in every <strong>Profile</strong> list. <strong>Edit</strong> on its ",
         "row in <strong>Custom Profiles</strong> opens it again, all but its name.</p>"),
       note: html("The <strong>Service Name</strong> becomes a service of its own. If you've saved a list of services, that service has to be on it, or the ",
-        "site's channels stay out of your playlist...ManorCast offers to add it when you add a channel there."),
+        "site's channels stay out of your playlist...mCast offers to add it when you add a channel there."),
       related: [ "find-a-channel-selector", "profile-list", "share-service-packs", "add-your-own-channel" ],
       title: "Build a profile for a site"
     },
@@ -117,12 +117,12 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "find-a-channel-selector": {
 
-      body: html("<p>A <strong>Channel Selector</strong> tells ManorCast which channel to tune on a page that carries many...a live TV service's guide, or a ",
+      body: html("<p>A <strong>Channel Selector</strong> tells mCast which channel to tune on a page that carries many...a live TV service's guide, or a ",
         "page of channel tiles. Predefined channels have theirs already.</p>",
         "<p>For a new channel, it's under <strong>Show Advanced Options</strong> in <strong>Add Channel</strong>. For a channel you have, predefined ones ",
         "included, click <strong>Edit</strong>, open the <strong>Sources</strong> tab and click the pencil (<strong>Settings</strong>) button on the source. ",
         "On a predefined channel your value is saved over the builtin one, and <strong>Reset to predefined default</strong> beside the field puts it back. With ",
-        "the <strong>Stream URL</strong> of a service ManorCast knows, the field suggests the values it knows...pick yours from the list.</p>",
+        "the <strong>Stream URL</strong> of a service mCast knows, the field suggests the values it knows...pick yours from the list.</p>",
         table([ "The site", "The selector" ], [
           [ html("YouTube TV"), html("The name under the channel's logo in the guide, CNN for one.") ],
           [ html("Hulu or Sling TV"), html("In the guide, inspect the channel's entry (right-click it and choose Inspect) and take its <code>data-testid</code> ",
@@ -140,9 +140,9 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
             "match selector puts it where <code>{channel}</code> stands. With a profile of your own, copy whatever its <strong>Match Selector (CSS)</strong> ",
             "matches on.") ]
         ]),
-        "<p>For a local ABC, CBS, FOX or NBC station on YouTube TV, Hulu or Sling TV, use the network's name...ManorCast finds your local station on its ",
+        "<p>For a local ABC, CBS, FOX or NBC station on YouTube TV, Hulu or Sling TV, use the network's name...mCast finds your local station on its ",
         "own.</p>"),
-      note: html("Your value on a predefined channel stays until you reset it, so a fix ManorCast later ships for that channel's selector doesn't reach it."),
+      note: html("Your value on a predefined channel stays until you reset it, so a fix mCast later ships for that channel's selector doesn't reach it."),
       related: [ "channel-not-found", "add-your-own-channel", "build-a-profile", "profile-list" ],
       title: "Find a channel selector"
     },
@@ -155,12 +155,12 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
           html("On the <strong>Channels</strong> tab, click the channel's <strong>Sources</strong> cell. Its <strong>Edit</strong> window opens on the ",
             "<strong>Sources</strong> tab, with a row for each source on a service on your list, in the channel's order."),
           html("Drag a source up or down by the handle at its left."),
-          html("Uncheck a source's box to switch it off. ManorCast doesn't use it for this channel."),
+          html("Uncheck a source's box to switch it off. mCast doesn't use it for this channel."),
           html("Check <strong>Next Tune Tries</strong>, under the list...it shows the order the next tune takes."),
           html("Click <strong>Save Changes</strong>. The line at the top of the tab now says the channel has its own order.")),
         "<p><strong>Reset to Service Order</strong> puts the channel back on your service order. A source on a service you left off your list doesn't show ",
-        "here...the line at the foot of the tab names it. With <strong>Automatic Ranking</strong> on, ManorCast can try a source that keeps failing after the ",
-        "others - Let ManorCast rank sources covers that, and how to hold a source in its place.</p>"),
+        "here...the line at the foot of the tab names it. With <strong>Automatic Ranking</strong> on, mCast can try a source that keeps failing after the ",
+        "others - Let mCast rank sources covers that, and how to hold a source in its place.</p>"),
       note: html("Switch every source off and the channel has nothing left to play from, so it leaves your playlist. <strong>Next Tune Tries</strong> says so ",
         "before you save: \"", escapeHtml(SOURCES_OFF_SENTENCE), "\""),
       related: [ "rank-services", "rank-sources", "replace-a-predefined-channel", "home-network-only" ],
@@ -169,21 +169,21 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "log-in-to-a-service": {
 
-      body: html("<p>You log in to a service in ManorCast's own Chrome window, not in the browser you're reading this in.</p>",
+      body: html("<p>You log in to a service in mCast's own Chrome window, not in the browser you're reading this in.</p>",
         steps(
-          html("Open <strong>Channels &rarr; Services</strong> and click the login icon on the service's row. It's green once ManorCast has confirmed your ",
+          html("Open <strong>Channels &rarr; Services</strong> and click the login icon on the service's row. It's green once mCast has confirmed your ",
             "login, and red when the service needs you to log in. You can also click <strong>Log in</strong> on the service's login alert."),
-          html("ManorCast opens the service in its Chrome window, on the machine ManorCast runs on, and the <strong>Service Login</strong> box opens on ",
-            "ManorCast's page."),
+          html("mCast opens the service in its Chrome window, on the machine mCast runs on, and the <strong>Service Login</strong> box opens on ",
+            "mCast's page."),
           html("Log in in that Chrome window. If Chrome offers to save the password, save it...automatic login uses it. Not at that machine? Displays, headless ",
             "servers and remote access shows how to reach its screen."),
-          html("Back on ManorCast's page, click <strong>Done</strong>. ManorCast checks the login and pops up the result...\"You're logged in to\" the service ",
+          html("Back on mCast's page, click <strong>Done</strong>. mCast checks the login and pops up the result...\"You're logged in to\" the service ",
             "when it took.")),
         "<p>A channel website, CNN.com for one, has no login icon on the <strong>Services</strong> tab. Click the login icon on the channel's row in the channel ",
         "table instead, then <strong>Log in</strong> beside the site. That panel lists the services a tune of the channel may use, too, and reads <strong>Log ",
-        "in again</strong> beside one ManorCast has confirmed. A service with no login of its own has no login icon on the <strong>Services</strong> tab ",
+        "in again</strong> beside one mCast has confirmed. A service with no login of its own has no login icon on the <strong>Services</strong> tab ",
         "either.</p>"),
-      note: html("While the <strong>Service Login</strong> box is open, ManorCast starts no new streams - recordings included - until you click ",
+      note: html("While the <strong>Service Login</strong> box is open, mCast starts no new streams - recordings included - until you click ",
         "<strong>Done</strong>. A login left open closes on its own after 15 minutes."),
       related: [ "turn-on-automatic-login", "no-login-window", "keeps-asking-to-log-in", "displays-and-remote-access" ],
       title: "Log in to a service"
@@ -203,10 +203,10 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
           html("To number many at once, open <strong>Table options</strong> and check <strong>Number</strong>. Sort the table the way you want the numbers to ",
             "run, then open <strong>Quick Actions</strong>, type the first number into <strong>Auto-number from:</strong> and click <strong>Apply</strong>.")),
         "<p>With the <strong>Number</strong> or <strong>Station ID</strong> column showing, you can click a cell and type right in the table. Channels DVR ",
-        "reads both from the playlist. Plex reads the number alone...Add ManorCast to Plex says what Plex does with a channel that has none.</p>",
-        "<p>Using Plex? Number your channels once and they keep their place...a number you set never moves. ManorCast numbers the rest from 1000 up, so use ",
+        "reads both from the playlist. Plex reads the number alone...Add mCast to Plex says what Plex does with a channel that has none.</p>",
+        "<p>Using Plex? Number your channels once and they keep their place...a number you set never moves. mCast numbers the rest from 1000 up, so use ",
         "numbers below 1000, or from 5000 up, to stay clear of them. That also makes a channel you haven't numbered yet easy to spot - a new channel from a ",
-        "ManorCast update, for example.</p>"),
+        "mCast update, for example.</p>"),
       note: html("<strong>Apply</strong> numbers every channel that's on and on a service on your list, in the table's order - rows a tag filter hides ",
         "included - and overwrites numbers they already have. Empty the box and <strong>Apply</strong> clears those channels' numbers instead."),
       related: [ "add-to-channels-dvr", "add-to-plex", "tag-playlists" ],
@@ -215,10 +215,10 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "rank-services": {
 
-      body: html("<p>ManorCast tunes each channel from the first service on your list that carries it, and moves down the list when one fails. You set that ",
+      body: html("<p>mCast tunes each channel from the first service on your list that carries it, and moves down the list when one fails. You set that ",
         "order on the <strong>Services</strong> tab.</p>",
         steps(
-          html("Open <strong>Channels &rarr; Services</strong>. <strong>Your Services</strong> lists your services in the order ManorCast tries them."),
+          html("Open <strong>Channels &rarr; Services</strong>. <strong>Your Services</strong> lists your services in the order mCast tries them."),
           html("Drag a service by its grip (the handle at the start of its row) to move it...or move to the grip with Tab and press Up or Down."),
           html("To add a service, check it under <strong>Other Services</strong>. It joins the bottom of your list. Uncheck a service to take it off."),
           html("Never saved an order? Click <strong>Save My Order</strong>. After that, each change saves on its own.")),
@@ -235,7 +235,7 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "rank-sources": {
 
-      body: html("<p>A source is one place a channel can play from...a service, or the channel's own website. Turn on automatic ranking and ManorCast puts each ",
+      body: html("<p>A source is one place a channel can play from...a service, or the channel's own website. Turn on automatic ranking and mCast puts each ",
         "channel's sources in order by how they've been playing, using your list where they tie. It's off until you turn it on.</p>",
         steps(
           html("Save your order first...Rank your services shows how. Until you do, the card reads \"Save your order to use automatic ranking.\""),
@@ -250,23 +250,23 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
         "after all the others. Then a service that plays one stream at a time goes below one that doesn't. Then the site's own stream goes ahead of a capture, ",
         "then the sharper picture, the higher frame rate and the higher bitrate, and a channel website ahead of a service. Your list settles anything left. A ",
         "channel's <strong>Sources</strong> says why each source sits where it does.</p>"),
-      note: html("Among sources that are otherwise even, one ManorCast hasn't played yet goes first, so it gets tried and ManorCast learns what it delivers. ",
+      note: html("Among sources that are otherwise even, one mCast hasn't played yet goes first, so it gets tried and mCast learns what it delivers. ",
         "Right after you turn this on, expect some tunes from a service lower on your list."),
       related: [ "rank-services", "give-a-channel-sources", "choose-services" ],
-      title: "Let ManorCast rank sources"
+      title: "Let mCast rank sources"
     },
 
     "read-the-logs": {
 
-      body: html("<p>ManorCast writes down what it does as it does it...the <strong>Logs</strong> tab shows that log live, and it's the first place to look ",
+      body: html("<p>mCast writes down what it does as it does it...the <strong>Logs</strong> tab shows that log live, and it's the first place to look ",
         "when something goes wrong.</p>",
         steps(
           html("Open the <strong>Logs</strong> tab. New lines show up as they happen."),
           html("To see one kind of line, set <strong>Level:</strong> to <strong>Errors</strong>, <strong>Warnings</strong> or <strong>Info</strong>...each ",
             "shows that level alone. <strong>All</strong> shows every line."),
           html("Click <strong>Reload History</strong> to load the log again.")),
-        "<p>The log is the file <code>prismcast.log</code> in ManorCast's data folder. When it grows past <strong>Max Log Size</strong> - 1 MB unless you ",
-        "change it, under <strong>Settings &rarr; Advanced</strong>, in <strong>Logging</strong> - ManorCast trims it to half that, keeping the newest ",
+        "<p>The log is the file <code>prismcast.log</code> in mCast's data folder. When it grows past <strong>Max Log Size</strong> - 1 MB unless you ",
+        "change it, under <strong>Settings &rarr; Advanced</strong>, in <strong>Logging</strong> - mCast trims it to half that, keeping the newest ",
         "lines.</p>"),
       related: [ "chrome-offline", "channel-not-found", "cannot-find-chrome" ],
       title: "Read the logs"
@@ -283,10 +283,10 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
             "the channel won't play, and fill in <strong>Channel Selector</strong> if that page carries many channels."),
           html("Never want the original? Uncheck its box."),
           html("Click <strong>Save Changes</strong>. Your source now reads \"Custom\", followed by its site.")),
-        "<p>Your source goes first in the channel's order. A channel holds one source of your own, and ManorCast won't add a page that's on a service the ",
+        "<p>Your source goes first in the channel's order. A channel holds one source of your own, and mCast won't add a page that's on a service the ",
         "channel already has...change that service's address under its pencil (<strong>Settings</strong>) button instead. Type a new address into the ",
-        "original's own <strong>Stream URL</strong> and ManorCast treats it as <strong>Add Custom Source</strong>...the original keeps its box and its place. ",
-        "And if you changed the original's own <strong>Profile</strong> or <strong>Channel Selector</strong>, ManorCast won't add yours until you reset that ",
+        "original's own <strong>Stream URL</strong> and mCast treats it as <strong>Add Custom Source</strong>...the original keeps its box and its place. ",
+        "And if you changed the original's own <strong>Profile</strong> or <strong>Channel Selector</strong>, mCast won't add yours until you reset that ",
         "change under its pencil (<strong>Settings</strong>) button. To take your source away, click the pencil (<strong>Settings</strong>) button on its row, ",
         "then <strong>Remove Source</strong>, then <strong>Save Changes</strong>...the original takes over again. If you unchecked the original, it comes back ",
         "on by itself when yours was the last source left on - otherwise it stays off until you check its box again.</p>"),
@@ -311,7 +311,7 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
             "profiles, domains and channels it holds."),
           html("A pack with channels in it has a box that adds them too - \"Include 2 channels\" for a pack of two. Uncheck it to take the profiles and domains ",
             "alone."),
-          html("Click <strong>Import</strong>. ManorCast says what it added...\"Imported\", then the profiles, domains and channels it counted.")),
+          html("Click <strong>Import</strong>. mCast says what it added...\"Imported\", then the profiles, domains and channels it counted.")),
         "<p><strong>Export</strong> shows once you have a custom profile. A pack leaves out each channel's <strong>Force capture</strong> and <strong>Include ",
         "in HDHomeRun/Plex Lineup</strong> choices...those stay with whoever set them.</p>"),
       note: html("An import replaces any profile, domain mapping or channel of yours with the same name. Export yours first if you want to keep them."),
@@ -330,7 +330,7 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
             "<strong>Save Changes</strong>."),
           html("Open <strong>Table options</strong> and check <strong>Tags</strong>. Click <strong>Filter by tag</strong> in the Tags heading and leave only the ",
             "tags you want checked."),
-          html("Click <strong>Playlist URL for this filter</strong>, beside it. ManorCast shows the address for that playlist and says what it carries. With ",
+          html("Click <strong>Playlist URL for this filter</strong>, beside it. mCast shows the address for that playlist and says what it carries. With ",
             "most tags left checked, the address is written as everything except the unchecked ones...and that takes in channels with no tag at all. Click ",
             "<strong>Copy</strong>."),
           html("In Channels DVR, add that address as an <strong>M3U Playlist</strong> source, the same way as your first one.")),
@@ -340,7 +340,7 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
         "can't mix the two. Tags ",
         "shape the Channels DVR playlist alone...Plex's lineup doesn't use them. The address takes other options too, narrowing by service among them...the ",
         "<strong>API Reference</strong> lists each one.</p>"),
-      note: html("Rename or delete a tag and every address that names it stops working - ManorCast answers \"Each tag in the playlist URL must be one the tag ",
+      note: html("Rename or delete a tag and every address that names it stops working - mCast answers \"Each tag in the playlist URL must be one the tag ",
         "manager holds.\" Update the address in Channels DVR."),
       related: [ "add-to-channels-dvr", "turn-channels-on-or-off", "number-channels" ],
       title: "Use tags to build filtered playlists"
@@ -348,12 +348,12 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "turn-channels-on-or-off": {
 
-      body: html("<p>ManorCast comes with predefined channels for every service it knows. Turn off the ones you don't watch...they leave your playlist and your ",
+      body: html("<p>mCast comes with predefined channels for every service it knows. Turn off the ones you don't watch...they leave your playlist and your ",
         "Plex lineup.</p>",
         steps(
           html("Open the <strong>Channels</strong> tab. Each channel is a row in the table, and the table shows the channels on services on your list."),
           html("On a channel you don't want, click <strong>More</strong>, then <strong>Disable</strong>. The row leaves the table - or stays, dimmed, if ",
-            "<strong>Show disabled channels</strong> is checked - and ManorCast reminds you to reload the playlist in Channels DVR."),
+            "<strong>Show disabled channels</strong> is checked - and mCast reminds you to reload the playlist in Channels DVR."),
           html("To turn a whole group off at once, open <strong>Quick Actions</strong>. Uncheck <strong>", PREDEFINED_SCOPES.all, "</strong>, <strong>",
             PREDEFINED_SCOPES.east, "</strong> or <strong>", PREDEFINED_SCOPES.pacific, "</strong> (a channel's Pacific time feed) to turn those channels ",
             "off...check it again to turn them ",
@@ -371,21 +371,21 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "turn-on-automatic-login": {
 
-      body: html("<p>ManorCast can log a service back in on its own when the service logs you out, with the password Chrome saved. It's off for every service ",
+      body: html("<p>mCast can log a service back in on its own when the service logs you out, with the password Chrome saved. It's off for every service ",
         "until you turn it on.</p>",
         steps(
-          html("Log in to the service once in ManorCast's Chrome window, and save the password when Chrome offers...Log in to a service shows how."),
+          html("Log in to the service once in mCast's Chrome window, and save the password when Chrome offers...Log in to a service shows how."),
           html("Open <strong>Channels &rarr; Services</strong>."),
           html("Turn on the <strong>Automatic login</strong> switch on the service's row. <strong>How it works</strong>, at the end of the short line under the ",
-            "switch, says what ManorCast does for that service.")),
-        "<p>That's it...the next time the service logs you out, ManorCast tries to log back in, in the background - one try for each logout, though a login ",
+            "switch, says what mCast does for that service.")),
+        "<p>That's it...the next time the service logs you out, mCast tries to log back in, in the background - one try for each logout, though a login ",
         "page too slow to load is tried again later. If the login needs something only a person can do, an emailed code or a human check, it stops and the ",
-        "login alert says so...When automatic login stops covers that. It steps in once ManorCast finds the service logged out, so a tune that finds it doesn't ",
+        "login alert says so...When automatic login stops covers that. It steps in once mCast finds the service logged out, so a tune that finds it doesn't ",
         "wait. Turning the switch on doesn't log you in right now, either...if the service already needs you, log in yourself and the switch takes the next ",
         "one.</p>",
-        "<p>For Disney+, Hulu, DirecTV Stream and Xfinity Stream, the switch may not take effect until Chrome's next restart...ManorCast restarts Chrome once ",
+        "<p>For Disney+, Hulu, DirecTV Stream and Xfinity Stream, the switch may not take effect until Chrome's next restart...mCast restarts Chrome once ",
         "nothing has streamed for five minutes.</p>",
-        "<p>The switch shows on a service that's on your list. No <strong>Automatic login</strong> switch on a service's row means ManorCast can't log in to it ",
+        "<p>The switch shows on a service that's on your list. No <strong>Automatic login</strong> switch on a service's row means mCast can't log in to it ",
         "on its own. Channel websites, Fox One and Discovery Networks have a switch of their own...Automatic TV Everywhere login covers it.</p>"),
       note: html("For Disney+, Hulu, DirecTV Stream and Xfinity Stream, this switch lets any page of a site whose login Chrome saved ask Chrome for that login ",
         "without a prompt - third-party scripts included. What automatic login exposes has the whole account. Read it before you turn the switch on."),
@@ -396,21 +396,21 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
     "tv-everywhere-login": {
 
       body: html("<p>A channel website - CNN.com or History.com, say - asks you to log in with your TV provider, and each site keeps its own link to it. ",
-        "Automatic TV Everywhere login has ManorCast make that link for you, through a service you're logged in to. It's off until you turn it on.</p>",
+        "Automatic TV Everywhere login has mCast make that link for you, through a service you're logged in to. It's off until you turn it on.</p>",
         steps(
           html("Log in to a service that can be your TV provider - YouTube TV, Hulu, Sling TV, DirecTV Stream, Spectrum TV, Fios TV, Cox Contour TV or Xfinity ",
             "Stream - and keep it on your list."),
           html("Open <strong>Channels &rarr; Services</strong>."),
           html("Turn on <strong>Automatic TV Everywhere login</strong> on the <strong>Channel Website</strong> row. One switch covers every channel website."),
           html("Watch Fox One or Discovery Networks? Each row has an <strong>Automatic TV Everywhere login</strong> switch of its own.")),
-        "<p>From then on, when a site asks, ManorCast links it in the background. It tries the service that linked that site last time first, then the ",
+        "<p>From then on, when a site asks, mCast links it in the background. It tries the service that linked that site last time first, then the ",
         "services you're logged in to in the order of your list. When a tune is what finds a site asking, that tune doesn't wait for the link...it plays from ",
-        "another of the channel's sources, or fails if there's none, and ManorCast tries to link the site for the next tune.</p>",
+        "another of the channel's sources, or fails if there's none, and mCast tries to link the site for the next tune.</p>",
         "<p>When it can't finish linking a site, it tries again on its own while nothing is playing...an hour later, then six hours later, then once a day, and ",
-        "soon after you update ManorCast, once nothing has streamed for five minutes, until the site is linked or you log in to it yourself. Those tries need a ",
-        "TV provider you're logged in to, no login open and Chrome running...if a try finds otherwise, they stop until ManorCast finds a TV provider logged in ",
+        "soon after you update mCast, once nothing has streamed for five minutes, until the site is linked or you log in to it yourself. Those tries need a ",
+        "TV provider you're logged in to, no login open and Chrome running...if a try finds otherwise, they stop until mCast finds a TV provider logged in ",
         "again or a tune finds the site asking.</p>"),
-      note: html("ManorCast sends no password to the site, but it does act for you there - it agrees to a terms prompt the way you would, and with YouTube TV ",
+      note: html("mCast sends no password to the site, but it does act for you there - it agrees to a terms prompt the way you would, and with YouTube TV ",
         "it continues past Google's request to share your account with the site. What automatic login exposes lists everything it does."),
       related: [ "automatic-login-exposure", "automatic-login-stops", "turn-on-automatic-login", "keeps-asking-to-log-in" ],
       title: "Automatic TV Everywhere login"
@@ -418,28 +418,28 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
     "update-prismcast": {
 
-      body: html("<p>Update from ManorCast's own page...your settings, channels and logins stay as they are.</p>",
+      body: html("<p>Update from mCast's own page...your settings, channels and logins stay as they are.</p>",
         steps(
           html("When a new version is out, the <strong>Overview</strong> says so...click <strong>What's new</strong> on that line. (To look for one right now, ",
             "click <strong>Check</strong> beside <strong>Updates</strong>, in the Overview's <strong>System</strong> card.)"),
-          html("<strong>What's new</strong> opens with the new version's changes. Click <strong>Upgrade</strong>. If anything is playing, ManorCast asks ",
+          html("<strong>What's new</strong> opens with the new version's changes. Click <strong>Upgrade</strong>. If anything is playing, mCast asks ",
             "first."),
-          html("Running ManorCast as a service on a Mac or Linux? It installs the update and restarts on its own...the page says \"Server restarted.\" when it's ",
-            "back, and tells you to check on ManorCast yourself if it isn't back in 30 seconds."),
-          html("On Windows, ManorCast closes and the update runs in the background...the page names a log file that follows it. As a service, ManorCast starts ",
+          html("Running mCast as a service on a Mac or Linux? It installs the update and restarts on its own...the page says \"Server restarted.\" when it's ",
+            "back, and tells you to check on mCast yourself if it isn't back in 30 seconds."),
+          html("On Windows, mCast closes and the update runs in the background...the page names a log file that follows it. As a service, mCast starts ",
             "again when the update is done. Otherwise, start it yourself once the log says \"Helper finished.\""),
-          html("Not running it as a service on a Mac or Linux? When the page says \"Upgrade complete.\", stop ManorCast with Ctrl-C and start it again.")),
-        "<p>Rather use a terminal? Type <code>manorcast upgrade</code>. It runs the same update. On a Mac or Linux it ends with \"Please restart ManorCast ",
-        "manually to use the new version.\" - so restart it: <code>manorcast service restart</code> for the service, or Ctrl-C and start it again. On Windows it ",
+          html("Not running it as a service on a Mac or Linux? When the page says \"Upgrade complete.\", stop mCast with Ctrl-C and start it again.")),
+        "<p>Rather use a terminal? Type <code>mcast upgrade</code>. It runs the same update. On a Mac or Linux it ends with \"Please restart mCast ",
+        "manually to use the new version.\" - so restart it: <code>mcast service restart</code> for the service, or Ctrl-C and start it again. On Windows it ",
         "restarts the service itself.</p>",
         "<p>Using Docker? The container can't update itself, and <strong>Upgrade</strong> says so. In the folder that holds <code>docker-compose.yml</code>, run ",
         "<code>docker compose pull</code>, then <code>docker compose up -d</code>. With <code>docker run</code>, run ",
-        "<code>docker pull ghcr.io/jator71/manorcast:latest</code> and recreate the container with your <code>docker run</code> command. The volume keeps your ",
+        "<code>docker pull ghcr.io/jator71/mcast:latest</code> and recreate the container with your <code>docker run</code> command. The volume keeps your ",
         "settings, channels and logins.</p>"),
       note: html("The first time a new version starts, it may update your settings and channels files to its own format. It saves a copy of each first, in a ",
-        "<code>snapshots</code> folder inside ManorCast's data folder, and keeps the last five."),
+        "<code>snapshots</code> folder inside mCast's data folder, and keeps the last five."),
       related: [ "run-as-service", "back-up-or-move", "platform-notes" ],
-      title: "Update ManorCast"
+      title: "Update mCast"
     }
   };
 }

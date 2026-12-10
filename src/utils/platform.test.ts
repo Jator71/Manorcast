@@ -330,7 +330,7 @@ describe("getNodeFirstEnvironment", () => {
   });
 });
 
-describe("getManorCastEntryPoint", () => {
+describe("getmCastEntryPoint", () => {
 
   test("returns index.js in the src directory of the package root", () => {
 
@@ -344,7 +344,7 @@ describe("getManorCastEntryPoint", () => {
   });
 });
 
-describe("getManorCastWorkingDirectory", () => {
+describe("getmCastWorkingDirectory", () => {
 
   test("returns the parent of the parent of the entry point", () => {
 

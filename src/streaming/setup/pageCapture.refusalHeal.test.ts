@@ -163,7 +163,7 @@ beforeEach(() => {
 describe("createPageWithCapture - the refusal retry", () => {
 
   // The line the establishment logs once a verdict sends it to the retry.
-  const RETRY_LINE = "Chrome refused to start the tab capture, and ManorCast's capture check %s, so the capture is retried once.";
+  const RETRY_LINE = "Chrome refused to start the tab capture, and mCast's capture check %s, so the capture is retried once.";
 
   /**
    * Answers the arguments of every call a mocked LOG.info recorded with the retry line, in the order they were logged.

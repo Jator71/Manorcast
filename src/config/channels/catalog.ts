@@ -1495,6 +1495,14 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
     },
   },
 
+  magnoliaselect: {
+    name: "Magnolia Select",
+    tags: ["Lifestyle"],
+    services: {
+      philo: { channelSelector: "Magnolia Select", url: "https://www.philo.com/player/guide" },
+    },
+  },
+
   metv: {
     name: "MeTV",
     tags: ["Entertainment"],

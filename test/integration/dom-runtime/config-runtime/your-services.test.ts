@@ -570,7 +570,7 @@ describe("the Services tab as the server serves it", () => {
     const panel = ctx.evaluate(one("") + ".textContent") as string;
 
     for(const words of [ "Your Services",
-      "ManorCast tunes each channel from the first service on this list that carries it, and moves down the list when a source fails. Drag a service by its grip, or " +
+      "mCast tunes each channel from the first service on this list that carries it, and moves down the list when a source fails. Drag a service by its grip, or " +
       "focus the grip and press Up or Down, to change the order.",
       "You have not set an order yet, so each channel tunes from its usual source and does not fall back. Save this list to set your order.",
       "This list starts with Channel Website and the services you have logged in to.", "Other Services", "What This Order Does", "Save My Order" ]) {
@@ -2662,7 +2662,7 @@ describe("the automatic-ranking switch", () => {
 
   // How many requests of the switch the held-answer harness has seen, and the hint the card shows with a list saved.
   const RANKING_SEEN = "window.harnessHeldCounts['POST /config/automatic-ranking']";
-  const RANKING_HINT = "ManorCast orders each channel's sources by how reliably they have played, then by picture quality, and uses your order where they tie. A " +
+  const RANKING_HINT = "mCast orders each channel's sources by how reliably they have played, then by picture quality, and uses your order where they tie. A " +
     "channel can turn this on or off for itself in its editor. Anchor a service to keep it where this list puts it on every channel.";
 
   // What the switch's card says: its heading, null where no section title stands above the card, its hint and the switch's label.

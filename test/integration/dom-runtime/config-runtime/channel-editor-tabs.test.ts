@@ -867,7 +867,7 @@ describe("automatic ranking in the Sources tab", () => {
 
       choose(ctx, "true");
 
-      assert.deepEqual(sourcesWords(ctx), { mode: "ManorCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
+      assert.deepEqual(sourcesWords(ctx), { mode: "mCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
         nextTune: "ABC.com → Hulu → Cox Contour TV", summary: "ABC.com, then Hulu, then Cox Contour TV", tab: "Sources (3)" });
       assert.deepEqual(rowKeys(ctx), [ "abc-hulu", "abc-cox", "abc" ], "the rows keep the user's order");
 
@@ -889,13 +889,13 @@ describe("automatic ranking in the Sources tab", () => {
       await openEditForm(ctx, "abc");
 
       assert.equal(sourcesWords(ctx).nextTune, "ABC.com → Hulu → Cox Contour TV", "precondition: the server worded the ranked walk");
-      assert.equal(sourcesWords(ctx).mode, "ManorCast ranks this channel's sources automatically and uses your service order where they tie.");
+      assert.equal(sourcesWords(ctx).mode, "mCast ranks this channel's sources automatically and uses your service order where they tie.");
 
       pressRow(ctx, "abc-cox", "up");
 
       assert.deepEqual(rowKeys(ctx), [ "abc", "abc-cox", "abc-hulu" ]);
       assert.equal(sourcesWords(ctx).nextTune, "ABC.com → Cox Contour TV → Hulu", "Cox ties ahead of Hulu after the move");
-      assert.equal(sourcesWords(ctx).mode, "ManorCast ranks this channel's sources automatically and uses this channel's own order where they tie.");
+      assert.equal(sourcesWords(ctx).mode, "mCast ranks this channel's sources automatically and uses this channel's own order where they tie.");
 
       pressRow(ctx, "abc-cox", "up");
 
@@ -941,7 +941,7 @@ describe("automatic ranking in the Sources tab", () => {
 
       pressRow(ctx, "abc-cox", "on");
 
-      assert.equal(sourcesWords(ctx).mode, "ManorCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
+      assert.equal(sourcesWords(ctx).mode, "mCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
         "a second row on gives the ranking sources to order");
     });
   });
@@ -1298,7 +1298,7 @@ describe("anchors in the Sources tab", () => {
         { mark: "held", text: "Anchored. Automatic ranking leaves it in this place." } ], "the failures on a line marked down, then the anchor on a line marked held");
       assert.equal(lines.some(({ text }) => text.includes("Automatic ranking tries it after the others")), false,
         "the ranking moves no anchored row, so the row says nothing of a move");
-      assert.equal(sourcesWords(ctx).mode, "ManorCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
+      assert.equal(sourcesWords(ctx).mode, "mCast ranks this channel's sources automatically and uses this channel's own order where they tie.",
         "the channel still reads as ranked");
     });
   });

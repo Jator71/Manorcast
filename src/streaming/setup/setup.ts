@@ -618,7 +618,7 @@ export async function setupStream(options: StreamSetupOptions, onSourceFailed: M
 
     const { captureSession, context, directTune, manifestInterception, page } = captureResult;
 
-    // ManorCast: learn the source's frame rate while it plays, for its next tune. See manorcast/frameRate.ts.
+    // mCast: learn the source's frame rate while it plays, for its next tune. See manorcast/frameRate.ts.
     if(sourceKey) {
 
       void learnSourceFrameRate(context, sourceKey, signal);

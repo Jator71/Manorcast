@@ -53,15 +53,15 @@ export interface UpgradeContext {
   readonly stdout: (line: string) => void;
 }
 
-/* The upgrade subcommand handles `manorcast upgrade [--check] [--force] [-h|--help]`. Detection picks the install method, the registry lookup checks for a
+/* The upgrade subcommand handles `mcast upgrade [--check] [--force] [-h|--help]`. Detection picks the install method, the registry lookup checks for a
  * newer version, and the runner executes the per-method upgrade command (or prints manual instructions for non-upgradeable methods).
  */
 
 function printUpgradeUsage(ctx: UpgradeContext): void {
 
-  ctx.stdout("Usage: manorcast upgrade [options]");
+  ctx.stdout("Usage: mcast upgrade [options]");
   ctx.stdout("");
-  ctx.stdout("Upgrade ManorCast to the latest version.");
+  ctx.stdout("Upgrade mCast to the latest version.");
   ctx.stdout("");
   ctx.stdout("Options:");
   ctx.stdout("  --check             Show upgrade information without upgrading");
@@ -72,7 +72,7 @@ function printUpgradeUsage(ctx: UpgradeContext): void {
 // Shared between --check mode and the non-upgradeable summary so both surfaces print identical version/install-method/upgrade-command rows.
 function printUpgradeInfo(ctx: UpgradeContext, info: InstallInfo, currentVersion: string, latestVersion: Nullable<string>): void {
 
-  ctx.stdout("ManorCast Upgrade Check");
+  ctx.stdout("mCast Upgrade Check");
   ctx.stdout("─".repeat(40));
   ctx.stdout("Current version: v" + currentVersion);
 
@@ -129,13 +129,13 @@ function handleCheck(ctx: UpgradeContext, info: InstallInfo, currentVersion: str
 
   if(!latestVersion) {
 
-    ctx.stdout("Run 'manorcast upgrade --force' to upgrade without a version check.");
+    ctx.stdout("Run 'mcast upgrade --force' to upgrade without a version check.");
   } else if(!isVersionLessThan(currentVersion, latestVersion)) {
 
-    ctx.stdout("ManorCast v" + currentVersion + " is already the latest version.");
+    ctx.stdout("mCast v" + currentVersion + " is already the latest version.");
   } else {
 
-    ctx.stdout("Run 'manorcast upgrade' to upgrade.");
+    ctx.stdout("Run 'mcast upgrade' to upgrade.");
   }
 
   return 0;
@@ -184,7 +184,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   // because we should not blindly run npm install when we cannot see whether it would do anything.
   if(!force && latestVersion && !isVersionLessThan(currentVersion, latestVersion)) {
 
-    ctx.stdout("ManorCast v" + currentVersion + " is already the latest version.");
+    ctx.stdout("mCast v" + currentVersion + " is already the latest version.");
     ctx.stdout("Use --force to upgrade anyway.");
 
     return 0;
@@ -198,7 +198,7 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   }
 
   // Pre-upgrade announcement so the user knows what is about to run.
-  ctx.stdout("Upgrading ManorCast...");
+  ctx.stdout("Upgrading mCast...");
   ctx.stdout("Install method: " + info.displayName);
   ctx.stdout("Running: " + info.upgradeCommand);
   ctx.stdout("");
@@ -215,11 +215,11 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
     // log path is surfaced so the user has somewhere to look while the upgrade runs.
     //
     // The restart message is deliberately phrased as a conditional rather than an unconditional promise. The helper only restarts the scheduled task when one
-    // is registered; a user who invokes `manorcast upgrade` against a non-service install will need to restart PrismCast manually after the helper finishes.
+    // is registered; a user who invokes `mcast upgrade` against a non-service install will need to restart PrismCast manually after the helper finishes.
     // The strategy's process listing finds a running service, and a registered task that is not running reads the same as no task, so this process cannot know
     // which branch will apply. The two-clause message keeps both audiences correctly informed.
     ctx.stdout("Upgrade is running in the background.");
-    ctx.stdout("If ManorCast is registered as a Windows service, the helper will restart it when the upgrade completes; otherwise, restart ManorCast manually.");
+    ctx.stdout("If mCast is registered as a Windows service, the helper will restart it when the upgrade completes; otherwise, restart mCast manually.");
     ctx.stdout("Helper log: " + step.logPath);
 
     ctx.exit(0);
@@ -241,12 +241,12 @@ export async function handleUpgradeCommand(args: readonly string[], ctx: Upgrade
   // code because its helper owns the restart; only the in-process branch falls through here.
   if(ctx.isService) {
 
-    ctx.stdout("Restarting ManorCast via service manager...");
+    ctx.stdout("Restarting mCast via service manager...");
 
     ctx.exit(0);
   }
 
-  ctx.stdout("Please restart ManorCast manually to use the new version.");
+  ctx.stdout("Please restart mCast manually to use the new version.");
 
   return 0;
 }

@@ -1,17 +1,17 @@
-# ManorCast 0.2 - Portainer stack
+# mCast 0.2 - Portainer stack
 # Portainer > Stacks > Add stack > Web editor, paste this, then Deploy the stack.
 # Persistent data (settings, channels, logins, tuner profiles) lives in /opt/docker/mcast/data on the host.
 # Before deploying: sudo mkdir -p /opt/docker/mcast/data
 services:
-  manorcast:
-    image: ghcr.io/jator71/manorcast:latest   # or pin a release, e.g. :0.2.2
-    container_name: manorcast
-    hostname: manorcast
+  mcast:
+    image: ghcr.io/jator71/mcast:latest   # or pin a release, e.g. :0.2.2
+    container_name: mcast
+    hostname: mcast
     shm_size: "2gb"                           # Chrome needs a large /dev/shm
     # devices:                                # uncomment if the host has an Intel/AMD GPU
     #   - /dev/dri:/dev/dri
     ports:
-      - "5589:5589"   # ManorCast web interface, /playlist and /playlist/mpegts
+      - "5589:5589"   # mCast web interface, /playlist and /playlist/mpegts
       - "5004:5004"   # HDHomeRun emulation (Plex)
       - "6080:6080"   # noVNC: log in to your streaming services in the container's Chrome
       - "5900:5900"   # raw VNC (optional, remove if you only use noVNC)

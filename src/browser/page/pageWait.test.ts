@@ -624,7 +624,7 @@ describe("waitForPage", () => {
 
 describe("PageWaitError", () => {
 
-  test("reads as no capture fault and no time limit of ManorCast's own, whichever window ran out", () => {
+  test("reads as no capture fault and no time limit of mCast's own, whichever window ran out", () => {
 
     // The capture classification reads PrismCast's own time limits by their type, so a give-up that was one would be answered as a capture fault, while a page
     // that stopped making progress is the site's failure.
@@ -635,7 +635,7 @@ describe("PageWaitError", () => {
         const error = new PageWaitError({ describe: DESCRIBE, elapsedMs: 12000, kind, lastActivity, windowMs: 11000 });
 
         assert.ok(!isCaptureInfrastructureError(error), "a " + kind + " give-up is no capture fault");
-        assert.ok(!(error instanceof TimeLimitError), "and no time limit of ManorCast's own");
+        assert.ok(!(error instanceof TimeLimitError), "and no time limit of mCast's own");
         assert.ok(error.message.includes(DESCRIBE), "while naming what was awaited");
       }
     }
@@ -656,7 +656,7 @@ describe("isPageGiveUp", () => {
     assert.ok(isPageGiveUp(new Error("The route did not land.", { cause: giveUp })), "a route's lapse carrying the page wait's give-up");
     assert.ok(isPageGiveUp(new Error("The route did not land.", { cause: timeout })), "a route's lapse carrying a Puppeteer wait's timeout");
     assert.ok(!isPageGiveUp(new Error("Outer.", { cause: new Error("Inner.", { cause: giveUp }) })), "but no give-up two causes down");
-    assert.ok(!isPageGiveUp(new TimeLimitError("The page did not finish loading within 10 seconds.")), "nor a time limit of ManorCast's own");
+    assert.ok(!isPageGiveUp(new TimeLimitError("The page did not finish loading within 10 seconds.")), "nor a time limit of mCast's own");
     assert.ok(!isPageGiveUp(new Error("Protocol error (Page.navigate): Target closed.")), "nor a closed page");
     assert.ok(!isPageGiveUp(undefined), "nor no error at all");
   });

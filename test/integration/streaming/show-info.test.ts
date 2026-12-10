@@ -782,7 +782,7 @@ describe("showInfo: Channels DVR API integration (show names, DVR host persisten
       });
   });
 
-  describe("each ManorCast source's playlist URL, read beside its channels", () => {
+  describe("each mCast source's playlist URL, read beside its channels", () => {
 
     test("a refresh reads each matched source's playlist URL by the source's name, a source the DVR answers no URL for reading none", async () => {
 

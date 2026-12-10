@@ -51,7 +51,7 @@ export const SITE_ROWS: Readonly<Record<string, BuiltinDomainConfig>> = {
   "tbs.com": { iconUrl: "https://www.tbs.com/favicon.ico", profile: "standard", service: "TBS.com" },
   "tntdrama.com": { iconUrl: "https://www.tntdrama.com/favicon.ico", profile: "standard", service: "TNT" },
   "trutv.com": { iconUrl: "https://www.trutv.com/favicon.ico", profile: "standard", service: "truTV" },
-  // ManorCast: the bare usanetwork.com answers with a certificate for other names (net::ERR_CERT_COMMON_NAME_INVALID), so its login opens the www live page.
+  // mCast: the bare usanetwork.com answers with a certificate for other names (net::ERR_CERT_COMMON_NAME_INVALID), so its login opens the www live page.
   "usanetwork.com": { channelWebsite: true, iconUrl: "https://usanetwork.asset.viewlift.com/images/brand/2025/09/30/usa_favicon-1759230411162.ico",
     loginUrl: "https://www.usanetwork.com/live", profile: "multiChannelThumbnails", service: "USA Network", serviceTag: "usa" },
   "vh1.com": { iconUrl: "https://www.vh1.com/favicon.ico", profile: "standard", service: "VH1.com" },

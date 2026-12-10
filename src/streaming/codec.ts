@@ -230,7 +230,7 @@ export function deriveCodecLevel(codec: CaptureCodec, capture: CodecCapture): Co
   if(!level) {
 
     throw new Error("The " + codec.toUpperCase() + " capture of " + String(capture.width) + "x" + String(capture.height) + " at " + String(capture.frameRate) +
-      " frames a second and " + String(capture.bitrate) + " bits a second exceeds every level ManorCast encodes at.");
+      " frames a second and " + String(capture.bitrate) + " bits a second exceeds every level mCast encodes at.");
   }
 
   return { decimal: level.value.toFixed(1), identifier: h264 ? level.idc.toString(16).toUpperCase().padStart(2, "0") : String(level.idc), value: level.value };
