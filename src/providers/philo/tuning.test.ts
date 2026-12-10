@@ -83,6 +83,8 @@ describe("philoMatchKeys", () => {
     assert.deepEqual(philoMatchKeys("WE tv"), [ "wetv", "we" ]);
     assert.deepEqual(philoMatchKeys("MTV"), ["mtv"], "a one-word name keeps its letters whole");
     assert.deepEqual(philoMatchKeys("SundanceTV"), philoMatchKeys("Sundance TV").slice(0, 1));
+    assert.deepEqual(philoMatchKeys("MeTV+"), ["metvplus"], "a plus keeps MeTV+ apart from MeTV");
+    assert.deepEqual(philoMatchKeys("Paws & Claws"), ["pawsclaws"]);
   });
 });
 
