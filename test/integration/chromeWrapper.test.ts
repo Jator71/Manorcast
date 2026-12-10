@@ -34,7 +34,8 @@ test("Docker Chrome wrapper merges feature switches and preserves other argument
 
       assert.deepEqual(featureArgs, ["--enable-features=" + [ ...requiredFeatures, ...entry.expected ].join(",")]);
       assert.deepEqual(args.filter(arg => !arg.startsWith("--enable-features=")), [
-        "--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu-sandbox", "--ignore-gpu-blocklist", ...passthrough
+        "--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu-sandbox", "--ignore-gpu-blocklist", "--disable-gpu-vsync",
+        "--disable-frame-rate-limit", ...passthrough
       ]);
     }
   } finally {
@@ -80,6 +81,23 @@ test("Docker Chrome wrapper takes its GL backend and extra switches from the env
   }
 });
 
+test("Docker Chrome wrapper restores Chrome's own frame pacing when MANORCAST_CHROME_VSYNC is on", () => {
+
+  const directory = mkdtempSync(join(tmpdir(), "prismcast-chrome-wrapper-"));
+
+  try {
+
+    const wrapper = writeWrapper(directory);
+    const args = execFileSync("/bin/bash", [ wrapper, "--x" ], { env: { ...process.env, MANORCAST_CHROME_VSYNC: "on" } }).toString().split("\0").slice(0, -1);
+
+    assert.ok(!args.includes("--disable-gpu-vsync"));
+    assert.ok(!args.includes("--disable-frame-rate-limit"));
+  } finally {
+
+    rmSync(directory, { force: true, recursive: true });
+  }
+});
+
 // Copies the wrapper into a scratch directory, pointing it at a fake Chrome that prints its arguments NUL-separated.
 function writeWrapper(directory: string): string {
 
@@ -111,6 +129,7 @@ function runWrapper(wrapper: string, args: string[], screen: { SCREEN_HEIGHT?: s
 
   delete env["MANORCAST_CHROME_GL"];
   delete env["MANORCAST_CHROME_FLAGS"];
+  delete env["MANORCAST_CHROME_VSYNC"];
 
   return execFileSync("/bin/bash", [ wrapper, ...args ], { env }).toString().split("\0").slice(0, -1);
 }
