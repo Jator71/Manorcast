@@ -14,6 +14,7 @@ import { CAPTURE_BASELINE_CODEC } from "../../types/index.ts";
 import type { GpuCapabilities } from "./gpuCapabilities.ts";
 import type { Platform } from "../../utils/index.ts";
 import { createPlainPage } from "../window/sharedWindow.ts";
+import { describeHostVideoEncoder, readVideoEncoderChoice } from "../../manorcast/videoEncoder.ts";
 import { setGpuCapabilities } from "./gpuCapabilities.ts";
 
 /**
@@ -295,7 +296,13 @@ export async function detectBrowserCapabilities(browser: Browser): Promise<void>
 
         // mCast: when Chrome's GPU report alone named H.264, the capture extension is asked too, because the GPU report can name a codec that the WebCodecs
         // encoder, the one captures run on, still refuses in hardware. The answer only draws a warning, so a capture's own marker stays the final word.
-        if(hardware.h264 && !Object.hasOwn(answers, "h264")) {
+        // mCast: when the host encodes the video with FFmpeg (MANORCAST_VIDEO_ENCODER), Chrome's encoder is never used, so its answer would only mislead.
+        const hostVideo = describeHostVideoEncoder(readVideoEncoderChoice());
+
+        if(hostVideo) {
+
+          LOG.info(hostVideo);
+        } else if(hardware.h264 && !Object.hasOwn(answers, "h264")) {
 
           const ceiling = timeoutSignal(HARDWARE_ANSWER_CEILING_MS,
             { reason: new Error("The hardware encoding question ran past " + formatProseDuration(HARDWARE_ANSWER_CEILING_MS) + ".") });
