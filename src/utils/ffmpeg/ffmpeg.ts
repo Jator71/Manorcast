@@ -460,6 +460,21 @@ export function spawnAacEncoder({ ffmpegBin, onError, ...args }: AacEncoderArgsO
 }
 
 /**
+ * mCast: spawns an FFmpeg process with a caller's own argv through the shared spawn lifecycle, for the host's GPU video encoder, whose argv mCast builds.
+ * @param options - The argv, the binary, the log label and the callback.
+ * @param options.args - The argv, excluding the binary.
+ * @param options.ffmpegBin - The FFmpeg binary.
+ * @param options.label - The process's name in log lines.
+ * @param options.onError - Callback invoked when FFmpeg exits unexpectedly or encounters an error.
+ * @returns FFmpeg process wrapper with stdin, stdout, and kill function.
+ */
+export function spawnFFmpegWithArgs({ args, ffmpegBin, label, onError }: { args: string[]; ffmpegBin: string; label: string;
+  onError: (error: Error) => void; }): FFmpegProcess {
+
+  return spawnFFmpegProcess({ args, ffmpegBin, label, onError });
+}
+
+/**
  * Spawns an FFmpeg process configured to remux fMP4 input to MPEG-TS output with codec copy. The process reads a continuous fMP4 stream (init segment followed by
  * media segments) from stdin and writes MPEG-TS to stdout. No transcoding occurs - both video and audio are copied unchanged - so CPU usage is minimal.
  * @param ffmpegBin - The absolute path to the FFmpeg binary (typically the result of resolveFFmpegPath()).

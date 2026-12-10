@@ -32,9 +32,11 @@ import type { CaptureExtension } from "./launch/launcher.ts";
 import type { CaptureServer } from "./launch/server.ts";
 import type { Clock } from "homebridge-plugin-utils";
 import type { HostAudioSpawn } from "./hostAudio.ts";
+import type { HostVideoSpawn } from "./hostVideo.ts";
 import type { Readable } from "node:stream";
 import { SAMPLE_FRAME } from "./mux/frames.ts";
 import { createHostAudioEncoder } from "./hostAudio.ts";
+import { createHostVideoEncoder } from "./hostVideo.ts";
 import { createSampleMuxer } from "./mux/muxer.ts";
 import { waitWithSignal } from "homebridge-plugin-utils";
 
@@ -101,6 +103,9 @@ export interface StartTabCaptureOptions {
   readonly settings: Omit<RecordingSettings, "hostClock" | "index">;
   readonly signal: AbortSignal;
   readonly spawnAudioEncoder: HostAudioSpawn;
+
+  // mCast: starts the host's video encoder, for a recording whose settings ask the host to encode the video. Absent, uncompressed video fails the recording.
+  readonly spawnVideoEncoder?: HostVideoSpawn;
 }
 
 // The index each recording publishes under. It only moves forward, so no two recordings in this process - a relaunched browser's included - can be taken for
@@ -116,7 +121,7 @@ let nextIndex = 0;
  */
 export async function startTabCapture(options: StartTabCaptureOptions): Promise<CaptureStream> {
 
-  const { browser, clock, extension, server, settings, signal, spawnAudioEncoder } = options;
+  const { browser, clock, extension, server, settings, signal, spawnAudioEncoder, spawnVideoEncoder } = options;
   const index = nextIndex++;
   const { maxHeight: height, maxWidth: width } = settings.videoConstraints.mandatory;
   const muxer = createSampleMuxer({ clock, codec: settings.codec, height, highWaterMark: CAPTURE_STREAM_HIGH_WATER_MARK, width });
@@ -135,6 +140,25 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
       }
     }, spawn: spawnAudioEncoder });
 
+  // mCast: the host's encoder of the recording's video where the host encodes it, idle and spawning nothing otherwise.
+  const hostVideo = createHostVideoEncoder({ clock, onError: (error: Error): void => { muxer.destroy(error); },
+    onFrame: (frame: Buffer): void => {
+
+      if(!muxer.destroyed && !muxer.writableEnded) {
+
+        muxer.write(frame);
+      }
+    }, spawn: async (layout) => {
+
+      if(!spawnVideoEncoder) {
+
+        throw new Error("The recording sent uncompressed video, but no host video encoder is configured.");
+      }
+
+      return spawnVideoEncoder({ ...layout, bitrate: settings.videoBitsPerSecond, bitrateMode: settings.bitrateMode, frameRate: settings.frameRate,
+        keyFrameIntervalUs: settings.keyFrameIntervalUs });
+    } });
+
   const arrived = Promise.withResolvers<WebSocket>();
   const refused = Promise.withResolvers<never>();
   // eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- Standard pattern for signal promises.
@@ -148,7 +172,7 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
   muxer.on("error", (error: Error) => { refused.reject(error); });
 
   // The muxer's close, after its end or its destruction, kills a host audio child that still runs, so none outlives the recording's stream.
-  muxer.once("close", () => { hostAudio.kill(); });
+  muxer.once("close", () => { hostAudio.kill(); hostVideo.kill(); });
 
   const withdraw = server.routeRecording(index, (connected: WebSocket): void => {
 
@@ -168,6 +192,13 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
         return;
       }
 
+      if(Buffer.isBuffer(data) && (data.length >= SAMPLE_FRAME.headerLength) && (data.readUInt8(SAMPLE_FRAME.kindOffset) === SAMPLE_FRAME.kinds.videoRaw)) {
+
+        hostVideo.write(data);
+
+        return;
+      }
+
       muxer.write(data);
     });
 
@@ -176,7 +207,7 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
     // side then writes the fragments it still holds.
     connected.on("close", () => {
 
-      void hostAudio.end().then(() => {
+      void Promise.all([ hostAudio.end(), hostVideo.end() ]).then(() => {
 
         if(!muxer.destroyed && !muxer.writableEnded) {
 

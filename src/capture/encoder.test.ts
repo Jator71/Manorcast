@@ -26,8 +26,8 @@
 /// <reference path="./extension/recordingWorker/encoder/codecs.d.ts" />
 import type { AudioBufferLayout, AudioBufferTiming, AudioPlan } from "./extension/recordingWorker/encoder/audio.ts";
 import type { EncoderStep, RateWindowReading, VideoCapture } from "./extension/recordingWorker/encoder/video.ts";
-import { RATE_WINDOW_US, deliveredFrameRate, encoderAttempts, rateWindowDecision, retunedFrameRate, startVideoEncoding, videoEncoderConfig,
-  videoInputGapUs } from "./extension/recordingWorker/encoder/video.ts";
+import { RATE_WINDOW_US, cappedEncoderRate, deliveredFrameRate, encoderAttempts, hardwareCappedCapture, rateWindowDecision, retunedFrameRate,
+  startVideoEncoding, videoEncoderConfig, videoInputGapUs } from "./extension/recordingWorker/encoder/video.ts";
 import { SAMPLE_FRAME, readSampleFrame } from "./mux/frames.ts";
 import { audioGapUs, expectedNextUs, nearestAacRates, resolveAudioPlan, silenceInit, silenceSlices,
   startAudioEncoding } from "./extension/recordingWorker/encoder/audio.ts";
@@ -66,6 +66,26 @@ describe("encoderAttempts", () => {
     ];
 
     assert.deepEqual(encoderAttempts("variable"), expected);
+  });
+});
+
+describe("cappedEncoderRate and hardwareCappedCapture", () => {
+
+  test("a rate at or under the cap runs at itself and the target bitrate", () => {
+
+    assert.deepEqual(cappedEncoderRate(30, 20000000, 30), { bitrate: 20000000, framerate: 30 });
+    assert.deepEqual(cappedEncoderRate(60, 20000000, null), { bitrate: 20000000, framerate: 60 });
+  });
+
+  test("a rate over the cap runs at the cap with the bitrate scaled by the cap over the rate", () => {
+
+    assert.deepEqual(cappedEncoderRate(60, 20000000, 30), { bitrate: 10000000, framerate: 30 });
+  });
+
+  test("a capture over the hardware cap is asked about at the cap, and one under it is not asked again", () => {
+
+    assert.deepEqual(hardwareCappedCapture({ ...CAPTURE, codec: "avc1.64002A" }), { ...CAPTURE, bitrate: 4000000, codec: "avc1.64002A", frameRate: 30 });
+    assert.equal(hardwareCappedCapture({ ...CAPTURE, codec: "avc1.64002A", frameRate: 30 }), null);
   });
 });
 
@@ -268,8 +288,10 @@ function steadyDelivery(fps: number, fromUs: number, spanUs: number): number[] {
  * @returns Each rate report as its configured and delivered rates, each pause the writer reported in microseconds, and the frame rate of each configure, the
  * encoding's own start first.
  */
-async function encodeDelivery(timestamps: readonly number[]): Promise<{ configures: (number | undefined)[]; gaps: number[]; rates: number[][] }> {
+async function encodeDelivery(timestamps: readonly number[], capped: { bitrate: number; cap: number } | null = null): Promise<{ bitrates: (number | undefined)[];
+  configures: (number | undefined)[]; gaps: number[]; rates: number[][]; }> {
 
+  const bitrates: (number | undefined)[] = [];
   const configures: (number | undefined)[] = [];
   const drained = Promise.withResolvers<undefined>();
   const frames: SampleFrame[] = [];
@@ -293,6 +315,7 @@ async function encodeDelivery(timestamps: readonly number[]): Promise<{ configur
     configure(config: VideoEncoderConfig): void {
 
       this.state = "configured";
+      bitrates.push(config.bitrate);
       configures.push(config.framerate);
     }
 
@@ -319,7 +342,9 @@ async function encodeDelivery(timestamps: readonly number[]): Promise<{ configur
 
   const encoding = startVideoEncoding({
 
-    config: { codec: "avc1.640028", framerate: RETUNE_BOUNDS.ceiling, height: 720, width: 1280 },
+    config: capped ? { bitrate: Math.round((capped.bitrate * capped.cap) / RETUNE_BOUNDS.ceiling), codec: "avc1.640028", framerate: capped.cap, height: 720,
+      width: 1280 } : { codec: "avc1.640028", framerate: RETUNE_BOUNDS.ceiling, height: 720, width: 1280 },
+    ...(capped ? { encodeRateCap: capped.cap, requestedFrameRate: RETUNE_BOUNDS.ceiling, targetBitrate: capped.bitrate } : {}),
     keyFrameIntervalUs: 2000000,
     minFrameRate: RETUNE_BOUNDS.floor,
     onError: (error: unknown): void => { drained.reject(error); },
@@ -340,6 +365,7 @@ async function encodeDelivery(timestamps: readonly number[]): Promise<{ configur
 
   return {
 
+    bitrates,
     configures,
     gaps: frames.filter((frame) => frame.kind === SAMPLE_FRAME.kinds.videoGap).map((frame) => frame.timestampUs),
     rates: frames.filter((frame) => frame.kind === SAMPLE_FRAME.kinds.videoRate).map((frame) => [ frame.timestampUs, frame.durationUs ])
@@ -372,6 +398,24 @@ describe("startVideoEncoding - the rate window", () => {
 
     assert.deepEqual(rates, [ [ 60, 60 ], [ 30, 30 ] ], "the settlement before the pause, then the retune after it");
     assert.deepEqual(configures, [ 60, 30 ], "and the retune configures the encoder at the rate it reports");
+  });
+
+  test("under a hardware cap, a 45 fps delivery holds the encoder at the cap and scales its bitrate to the frames delivered", async () => {
+
+    // mCast: the encoder starts at the cap with the bitrate scaled for the requested 60 fps, and a page delivering 45 fps retunes the bitrate, not the rate.
+    const { bitrates, configures, rates } = await encodeDelivery(steadyDelivery(45, 0, 20000000), { bitrate: 20000000, cap: 30 });
+
+    assert.deepEqual(rates, [[ 45, 45 ]], "the report names the rate the page delivers");
+    assert.deepEqual(configures, [ 30, 30 ], "the encoder stays at the cap");
+    assert.deepEqual(bitrates, [ 10000000, 13333333 ], "and its bitrate follows the delivered frames, so the stream keeps 20 Mbps");
+  });
+
+  test("under a hardware cap, a delivery at or below the cap runs the encoder at that rate and the full bitrate", async () => {
+
+    const { bitrates, configures } = await encodeDelivery(steadyDelivery(30, 0, 20000000), { bitrate: 20000000, cap: 30 });
+
+    assert.deepEqual(configures, [ 30, 30 ], "the encoder runs at the delivered rate, the cap");
+    assert.deepEqual(bitrates, [ 10000000, 20000000 ], "at the full bitrate, since every frame it budgets for arrives");
   });
 
   test("reports nothing for a page whose reading flips every window", async () => {

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.8 (2026-12-10)
+  * New: `MANORCAST_VIDEO_ENCODER=vaapi` encodes captured video on the Intel GPU through FFmpeg's `h264_vaapi` (low-power mode), for hosts where Chrome's own VA-API encoder never starts, which shows as empty encode and decode lists under Video Acceleration Information in chrome://gpu. Chrome still captures the tab and its audio. The tab's frames go to the host uncompressed and FFmpeg encodes them on the render node (`/dev/dri/renderD128`, or `MANORCAST_VAAPI_DEVICE`). `x264` does the same on the CPU through libx264. The default, `chrome`, keeps Chrome's encoder. The image now includes Debian's FFmpeg, which has VA-API.
+  * Fix: 60 fps channels now capture at 60 fps in the container. Chrome can't read a refresh rate from the virtual display, so it paced frames from a guess and the page's player dropped 15-30% of a 60 fps source's frames, which left captures at 40-46 fps. The image's Chrome now runs with vsync and its frame rate limit off (`--disable-gpu-vsync --disable-frame-rate-limit`), which brought drops to 0-1% and captures to 59-60 fps. `MANORCAST_CHROME_VSYNC=on` restores Chrome's own pacing.
+  * New: when mCast measures a channel's frame rate, the log also says how many frames the page's player dropped.
+  * New: `MANORCAST_CHROME_GL` and `MANORCAST_CHROME_FLAGS` add Chrome switches from the stack, for trying GPU settings without rebuilding the image.
+  * Change: when Chrome's own GPU encoder works, captures above 30 fps stay on it. Chrome caps its Linux VA-API encoder at 30 fps, so mCast configures it at 30 and still hands it every frame.
+
 ## 0.2.7 (2026-12-10)
   * Fix: captures now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses a variable bitrate by default, so every capture asked for one and quietly fell back to the CPU. mCast now asks the GPU for a constant bitrate before it falls back to the CPU, and the container image turns on Chrome's `ChromeOSHWVBREncoding` switch so the GPU can hold a variable bitrate too.
   * New: mCast logs a warning at startup if Chrome reports H.264 hardware encoding but its WebCodecs encoder, the one captures use, still refuses it.

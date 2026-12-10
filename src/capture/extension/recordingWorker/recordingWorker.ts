@@ -31,7 +31,8 @@ import type { ClockPair, FirstMedia } from "./clock.ts";
 import type { HardwareSupport, HardwareSupportQuery, RecordingSettings } from "../../protocol.ts";
 import type { RecordingReply, RecordingRequest } from "./contract.ts";
 import type { ResolvedVideoEncoderConfig, VideoEncoding } from "./encoder/video.ts";
-import { isVideoCaptureSupported, resolveVideoEncoderConfig, startVideoEncoding } from "./encoder/video.ts";
+import { hardwareCappedCapture, isVideoCaptureSupported, resolveVideoEncoderConfig, startVideoEncoding } from "./encoder/video.ts";
+import { startRawVideo } from "./encoder/rawVideo.ts";
 import { resolveAudioPlan, startAudioEncoding } from "./encoder/audio.ts";
 import type { SampleFrameWriter } from "./encoder/frames.ts";
 import { createSampleFrameWriter } from "./encoder/frames.ts";
@@ -55,7 +56,7 @@ interface PreparedRecording {
 
   readonly audioPlan: AudioPlan;
   readonly pair: ClockPair;
-  readonly resolved: ResolvedVideoEncoderConfig;
+  readonly resolved: ResolvedVideoEncoderConfig | null;
   readonly settings: RecordingSettings;
   readonly writer: SampleFrameWriter;
 }
@@ -115,7 +116,13 @@ async function openSocket({ index, port, token }: { index: number; port: string;
  * accepts.
  * @throws When the platform refuses the video encoder's configuration, naming the refused codec.
  */
-async function resolveEncoderConfig(settings: RecordingSettings): Promise<{ audioPlan: AudioPlan; resolved: ResolvedVideoEncoderConfig }> {
+async function resolveEncoderConfig(settings: RecordingSettings): Promise<{ audioPlan: AudioPlan; resolved: ResolvedVideoEncoderConfig | null }> {
+
+  // mCast: a recording whose host encodes the video configures no video encoder here.
+  if(settings.hostVideo !== undefined) {
+
+    return { audioPlan: await resolveAudioPlan(settings.audioBitsPerSecond), resolved: null };
+  }
 
   const { maxHeight: height, maxWidth: width } = settings.videoConstraints.mandatory;
   const [ resolved, audioPlan ] = await Promise.all([ resolveVideoEncoderConfig({ bitrate: settings.videoBitsPerSecond, codec: settings.codec,
@@ -269,7 +276,10 @@ function feed({ audio, video }: Extract<RecordingRequest, { type: "feed" }>): vo
       }
     };
 
-    videoEncoding = startVideoEncoding({ config: resolved.config, keyFrameIntervalUs: settings.keyFrameIntervalUs, minFrameRate: settings.minFrameRate,
+    // mCast: a recording whose host encodes the video sends the tab's frames uncompressed, and the host's encoder is the GPU.
+    videoEncoding = !resolved ? startRawVideo({ onError: fail, onFirstFrame: (timestampUs: number) => { arrive("video", timestampUs); }, readable: video,
+      shedBoundFrames: settings.shedBoundFrames, writer }) : startVideoEncoding({ config: resolved.config, encodeRateCap: resolved.encodeRateCap, keyFrameIntervalUs: settings.keyFrameIntervalUs,
+      minFrameRate: settings.minFrameRate, requestedFrameRate: settings.frameRate, targetBitrate: settings.videoBitsPerSecond,
       onError: fail, onFirstFrame: (timestampUs: number) => { arrive("video", timestampUs); }, readable: video, shedBoundFrames: settings.shedBoundFrames, writer });
     audioEncoding = startAudioEncoding({ onError: fail, onFirstData: (timestampUs: number) => { arrive("audio", timestampUs); }, plan: audioPlan, readable: audio,
       writer });
@@ -283,7 +293,9 @@ function feed({ audio, video }: Extract<RecordingRequest, { type: "feed" }>): vo
       }
 
       startedPosted = true;
-      post({ encoder: startedEncoder({ audio: audioPlan, step: resolved.step }), type: "started" });
+      post({ encoder: resolved ? startedEncoder({ audio: audioPlan, step: resolved.step }) : { audio: audioPlan, bitrateMode: settings.bitrateMode,
+        hardware: settings.hostVideo === "gpu" },
+        type: "started" });
     });
   } catch(error) {
 
@@ -302,8 +314,17 @@ async function hardwareSupport(query: HardwareSupportQuery): Promise<HardwareSup
   // mode a stream asks for.
   // mCast: a hardware encoder that holds only a constant rate, as Chrome's VA-API encoder on Linux does by default, still answers hardware, because the
   // capture's ladder asks it at constant before any software step.
-  const hardware = await isVideoCaptureSupported(query, { acceleration: "prefer-hardware", bitrateMode: "variable" }) ||
-    await isVideoCaptureSupported(query, { acceleration: "prefer-hardware", bitrateMode: "constant" });
+  // mCast: and also at the frame rate cap Chrome's VA-API encoder holds, which a capture asking for more is configured at on a hardware encoder.
+  const capped = hardwareCappedCapture(query);
+  const asks = [ query, ...(capped ? [ { ...query, ...capped } ] : []) ];
+  let hardware = false;
+
+  for(const capture of asks) {
+
+    // eslint-disable-next-line no-await-in-loop -- each ask stops the search once one is accepted.
+    hardware ||= await isVideoCaptureSupported(capture, { acceleration: "prefer-hardware", bitrateMode: "variable" }) ||
+      await isVideoCaptureSupported(capture, { acceleration: "prefer-hardware", bitrateMode: "constant" });
+  }
 
   return { hardware,
     supported: await isVideoCaptureSupported(query, { acceleration: "no-preference", bitrateMode: "variable" }) };

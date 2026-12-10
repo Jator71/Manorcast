@@ -41,6 +41,8 @@ const MEASUREMENT_WINDOW_MS = 2000;
  */
 export interface VideoPlaybackReading {
 
+  // The frames the player dropped instead of presenting, which a capture never sees.
+  readonly dropped?: number;
   readonly frames: number;
   readonly time: number;
 }
@@ -98,7 +100,14 @@ export function readVideoPlayback(): Nullable<VideoPlaybackReading> {
     }
   }
 
-  return best ? { frames: best.getVideoPlaybackQuality().totalVideoFrames, time: best.currentTime } : null;
+  if(!best) {
+
+    return null;
+  }
+
+  const quality = best.getVideoPlaybackQuality();
+
+  return { dropped: quality.droppedVideoFrames, frames: quality.totalVideoFrames, time: best.currentTime };
 }
 
 /**
@@ -282,6 +291,30 @@ export interface MeasureOptions {
 }
 
 /**
+ * Logs the share of frames the page's player dropped between two readings: frames the source sent but the page never presented, so its capture never saw them.
+ * @param key - The channel source key.
+ * @param first - The first reading.
+ * @param second - The second reading.
+ */
+function logDroppedFrames(key: string, first: Nullable<VideoPlaybackReading>, second: Nullable<VideoPlaybackReading>): void {
+
+  if((first?.dropped === undefined) || (second?.dropped === undefined)) {
+
+    return;
+  }
+
+  const decoded = second.frames - first.frames;
+  const dropped = second.dropped - first.dropped;
+
+  if((decoded <= 0) || (dropped < 0)) {
+
+    return;
+  }
+
+  LOG.info("The page playing %s dropped %d of %d frames (%d%%) over the measurement.", key, dropped, decoded, Math.round((dropped * 100) / decoded));
+}
+
+/**
  * Measures a playing source once and records the result.
  * @param context - The page or frame the video plays in.
  * @param key - The channel source key.
@@ -298,7 +331,11 @@ export async function measureSourceFrameRate(context: Frame | Page, key: string,
     const first = await context.evaluate(readVideoPlayback);
 
     await options.delay(MEASUREMENT_WINDOW_MS);
-    measured = frameRateBetween(first, await context.evaluate(readVideoPlayback), MEASUREMENT_WINDOW_MS);
+
+    const second = await context.evaluate(readVideoPlayback);
+
+    measured = frameRateBetween(first, second, MEASUREMENT_WINDOW_MS);
+    logDroppedFrames(key, first, second);
   } catch(error) {
 
     LOG.debug("streaming:setup", "Stopped measuring the frame rate of %s: %s.", key, formatError(error));

@@ -28,7 +28,7 @@ const SAMPLE_FRAME = {
   keyOffset: 1,
   kindOffset: 0,
   kinds: { audioDescription: 4, audioGap: 6, audioPcm: 11, audioSample: 2, startSkew: 5, videoClockArrival: 9, videoClockBridge: 8, videoDescription: 3,
-    videoGap: 7, videoRate: 10, videoSample: 1 },
+    videoGap: 7, videoRate: 10, videoRaw: 12, videoSample: 1 },
   payloadLengthOffset: 16,
   timestampOffset: 4
 } as const satisfies SampleFrameLayout;
@@ -88,6 +88,25 @@ export interface SampleFrameWriter {
   // reconfigured it to or the one it kept, carried in the frame's timestamp field, and the rate the tab delivered over the window that decided the report,
   // carried in its duration field.
   sendVideoRate(configuredFps: number, deliveredFps: number): void;
+
+  // mCast: sends one uncompressed video frame for the host's encoder, held like an encoded chunk until the recording's video clock is placed.
+  sendVideoRaw(raw: RawVideoFrame): void;
+
+  // mCast: the bytes the recording socket still holds unsent, which the uncompressed video path sheds frames against.
+  unsentBytes(): number;
+}
+
+/**
+ * mCast: one uncompressed video frame as the host's encoder reads it: its pixel format's code, its size, its pixels packed plane after plane, and its capture
+ * timestamp in microseconds.
+ */
+export interface RawVideoFrame {
+
+  readonly data: Uint8Array;
+  readonly format: number;
+  readonly height: number;
+  readonly timestampUs: number;
+  readonly width: number;
 }
 
 /**
@@ -116,6 +135,16 @@ export function createSampleFrameWriter({ audioBitsPerSecond, socket }: { audioB
   const held: { chunk: EncodedVideoChunk; metadata: EncodedVideoChunkMetadata | undefined }[] = [];
 
   let videoOffsetUs: number | null = null;
+
+  // mCast: the uncompressed frames that arrived before the video clock was placed.
+  const heldRaw: RawVideoFrame[] = [];
+
+  // mCast: an uncompressed frame goes out with its format's code in the key byte and its size packed into the duration, width high and height low.
+  const writeRaw = (raw: RawVideoFrame, offsetUs: number): void => {
+
+    send({ durationUs: (raw.width * 0x10000) + raw.height, key: raw.format, kind: SAMPLE_FRAME.kinds.videoRaw, payload: raw.data,
+      timestampUs: raw.timestampUs + offsetUs });
+  };
 
   // Builds one message - the header, then the payload - and sends it while the socket is open. The key byte is 1 for a video key chunk, the channel count for
   // an uncompressed audio frame, and 0 otherwise.
@@ -187,6 +216,11 @@ export function createSampleFrameWriter({ audioBitsPerSecond, socket }: { audioB
 
         writeVideo(chunk, metadata, decision.offsetUs);
       }
+
+      for(const raw of heldRaw.splice(0)) {
+
+        writeRaw(raw, decision.offsetUs);
+      }
     },
 
     sendAudio: (chunk: EncodedAudioChunk, metadata?: EncodedAudioChunkMetadata): void => {
@@ -231,6 +265,20 @@ export function createSampleFrameWriter({ audioBitsPerSecond, socket }: { audioB
     sendVideoRate: (configuredFps: number, deliveredFps: number): void => {
 
       send({ durationUs: deliveredFps, key: 0, kind: SAMPLE_FRAME.kinds.videoRate, payload: new Uint8Array(0), timestampUs: configuredFps });
-    }
+    },
+
+    sendVideoRaw: (raw: RawVideoFrame): void => {
+
+      if(videoOffsetUs === null) {
+
+        heldRaw.push(raw);
+
+        return;
+      }
+
+      writeRaw(raw, videoOffsetUs);
+    },
+
+    unsentBytes: (): number => socket.bufferedAmount
   };
 }

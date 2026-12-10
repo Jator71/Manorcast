@@ -20,7 +20,7 @@ export const SAMPLE_FRAME = {
   keyOffset: 1,
   kindOffset: 0,
   kinds: { audioDescription: 4, audioGap: 6, audioPcm: 11, audioSample: 2, startSkew: 5, videoClockArrival: 9, videoClockBridge: 8, videoDescription: 3,
-    videoGap: 7, videoRate: 10, videoSample: 1 },
+    videoGap: 7, videoRate: 10, videoRaw: 12, videoSample: 1 },
   payloadLengthOffset: 16,
   timestampOffset: 4
 } as const satisfies SampleFrameLayout;

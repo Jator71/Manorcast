@@ -321,6 +321,12 @@ export function createSampleMuxer(options: SampleMuxerOptions): SampleMuxer {
         throw new Error("The recording sent uncompressed audio to the muxer, which writes encoded samples alone.");
       }
 
+      // mCast: uncompressed video is the host's video encoder's to encode, as uncompressed audio is the host's audio encoder's.
+      case SAMPLE_FRAME.kinds.videoRaw: {
+
+        throw new Error("The recording sent uncompressed video to the muxer, which writes encoded samples alone.");
+      }
+
       case SAMPLE_FRAME.kinds.audioSample: {
 
         if(!audioDescription) {
