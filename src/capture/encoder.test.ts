@@ -56,11 +56,12 @@ describe("encoderAttempts", () => {
     assert.deepEqual(encoderAttempts("constant"), expected);
   });
 
-  test("a variable request asks each acceleration once, the step that would repeat variable dropped", () => {
+  test("a variable request asks a hardware encoder at variable and then at constant before any software encoder", () => {
 
     const expected: EncoderStep[] = [
 
       { acceleration: "prefer-hardware", bitrateMode: "variable" },
+      { acceleration: "prefer-hardware", bitrateMode: "constant" },
       { acceleration: "no-preference", bitrateMode: "variable" }
     ];
 

@@ -9,6 +9,7 @@ import { ACTIONS, actionAttribute } from "../../routes/kit/clientActions.shared.
 import { BYTES_PER_MEGABYTE, formatCaptureRate, formatMegabytes, formatResolutionLabel, formatVariantQuality } from "../../utils/rules/rates.shared.ts";
 import type { ChannelPatch, channelTable } from "../kit/channelTable/channelTable.ts";
 import { HARDWARE_ACCELERATION_GLYPH, HARDWARE_ACCELERATION_TITLE, formatCaptureCodecLabel } from "../../streaming/codec.shared.ts";
+import { encoderWords, renderEncoderPill } from "../../routes/root/overview/encoder.shared.ts";
 import type { LoginAlertView, LoginCheckView } from "../../routes/root/loginAlert.shared.ts";
 import { OVERVIEW_ADDRESSES, PAGE_STATES, STREAMS_COLUMNS, STREAMS_EMPTY_ROW, formatChromeState, isOverviewAddress, readChromeState,
   renderHealthLine } from "../../routes/root/overview/overview.shared.ts";
@@ -462,7 +463,7 @@ function renderDetailCodec(s: StreamView): Markup {
   const fpsLabel = fpsText ? html(", ", fpsTitle ? html("<span title=\"", fpsTitle, "\">", fpsText, "</span>") : fpsText) : "";
   const codecLabel = s.captureCodec ? html(escapeHtml(formatCaptureCodecLabel(s.captureCodec, s.hardwareAccelerated)), rateLabel, fpsLabel) :
     (s.streamingMode === "native" ? "Native HLS" : "Unknown");
-  const modeLabel = s.streamingMode === "native" ? "Native HLS" : "Capture";
+  const modeLabel = escapeHtml((s.streamingMode === "native") ? "Native HLS, no re-encode" : ("Capture, " + encoderWords(s.hardwareAccelerated)));
 
   // The native and capture suffixes name a resolution the same way, and a size with no standard label reads as its escaped dimensions.
   const labelFor = (resolution: string): Markup => escapeHtml(formatResolutionLabel(resolution));
@@ -784,9 +785,10 @@ function renderStreamsTable(ctx: HandlerContext): void {
     if(s.streamingMode === "native") {
 
       nativeBadge = html(" ", generateBadge("Native", { title: "Native HLS", variant: "flag" }));
-    } else if(s.hardwareAccelerated) {
+    } else {
 
-      nativeBadge = html(" ", generateBadge(formatCaptureCodecLabel(s.captureCodec ?? "", true), { title: HARDWARE_ACCELERATION_TITLE, variant: "flag" }));
+      // mCast: every captured stream names where its video is encoded, the GPU in hardware or the CPU in software, so a CPU encode is as plain as a GPU one.
+      nativeBadge = html(" ", renderEncoderPill(s.captureCodec ?? null, s.hardwareAccelerated));
     }
 
     // A channel stream shows the source it plays from as a capsule naming that source after its name and the badge of how it plays, in the channel's cell, as

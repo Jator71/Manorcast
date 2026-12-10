@@ -237,6 +237,9 @@ export function generateOverviewStyles(): string {
 
     // mCast: a captured stream's tuner capsule, in the secondary text so it sits quieter than the colored source capsule beside it.
     ".tuner-pill { margin-left: 4px; color: var(--text-secondary); }",
+    ".encoder-pill { margin-left: 4px; }",
+    ".encoder-gpu { color: var(--source-green); }",
+    ".encoder-cpu { color: var(--source-amber); }",
     ".recent-show { overflow: hidden; color: var(--text-primary); font-size: var(--type-control); text-overflow: ellipsis; white-space: nowrap; }",
     ".recent-when { color: var(--text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }",
     ".recent-empty { margin: 0; padding: 18px; color: var(--text-secondary); }"

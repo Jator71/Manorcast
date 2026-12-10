@@ -6,7 +6,8 @@
 # Chrome honors only the last --enable-features switch on its command line, and Puppeteer appends one of its own after the wrapper's, so the wrapper folds every
 # --enable-features value it is handed into the container's VA-API feature list and passes Chrome a single switch. Every other argument passes through unchanged.
 
-features="VaapiVideoDecoder,VaapiVideoEncoder,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks"
+# mCast: ChromeOSHWVBREncoding lets the VA-API encoder hold a variable bitrate. Without it Chrome on Linux encodes in hardware only at a constant rate.
+features="VaapiVideoDecoder,VaapiVideoEncoder,AcceleratedVideoEncoder,VaapiIgnoreDriverChecks,ChromeOSHWVBREncoding"
 args=()
 
 for arg in "$@"; do

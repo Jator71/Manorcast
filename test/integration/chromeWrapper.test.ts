@@ -17,7 +17,8 @@ test("Docker Chrome wrapper merges feature switches and preserves other argument
   try {
 
     const wrapper = writeWrapper(directory);
-    const requiredFeatures = [ "VaapiVideoDecoder", "VaapiVideoEncoder", "AcceleratedVideoEncoder", "VaapiIgnoreDriverChecks" ];
+    const requiredFeatures = [ "VaapiVideoDecoder", "VaapiVideoEncoder", "AcceleratedVideoEncoder", "VaapiIgnoreDriverChecks",
+      "ChromeOSHWVBREncoding" ];
     const passthrough = [ "--user-data-dir=/tmp/profile with spaces", "--disable-features=SomeDisabledFeature", "https://example.test/a?x=1&y=2", "" ];
     const cases = [
       { expected: [], features: [] },
