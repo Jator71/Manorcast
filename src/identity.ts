@@ -20,4 +20,4 @@ export const SERVICE_ID = "com.github.jator71.manorcast";
 // The human-readable product name. Surfaced in UI labels, in the service-install command output, in the Linux systemd unit's Description line, and as the
 // task name in the Windows Task Scheduler generator. macOS is the clearest example of a platform that separates "internal identifier" from "shown name": the
 // launchd plist stores only SERVICE_ID and never SERVICE_NAME, so the human-readable name exists only in this module and the CLI output that references it.
-export const SERVICE_NAME = "ManorCast";
+export const SERVICE_NAME = "mCast";

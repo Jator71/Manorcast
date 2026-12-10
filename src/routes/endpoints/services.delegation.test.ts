@@ -1481,7 +1481,7 @@ describe("setupServicesEndpoint - a request that would walk the guide waits for 
       const body = await res.json() as { error: string };
 
       assert.equal(res.status, 500, "the declined read is a failed read, with no lineup held to fall back on");
-      assert.equal(body.error, "Channel discovery failed: ManorCast is shutting down, so the channel list for " + slug + " was not read.", "naming the shutdown");
+      assert.equal(body.error, "Channel discovery failed: mCast is shutting down, so the channel list for " + slug + " was not read.", "naming the shutdown");
       assert.ok(debug.mock.calls.some((call) => (call.arguments[1] === "Channel discovery failed for %s: %s.") && (call.arguments[2] === slug)),
         "logged at debug");
       assert.equal(warn.mock.callCount(), 0, "and warned nothing");

@@ -189,7 +189,7 @@ describe("getVersionInfo", () => {
 
       const u = String(url);
 
-      if(u.includes("api.github.com/repos/Jator71/Manorcast/releases")) {
+      if(u.includes("api.github.com/repos/Jator71/mCast/releases")) {
 
         return new Response(JSON.stringify({ "tag_name": "9.9.9" }), { status: 200 });
       }
@@ -210,7 +210,7 @@ describe("getVersionInfo", () => {
     // Negative test: same seeding flow but the current version is at or above the cached latest. The flag must be false.
     mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => {
 
-      if(String(url).includes("api.github.com/repos/Jator71/Manorcast/releases")) {
+      if(String(url).includes("api.github.com/repos/Jator71/mCast/releases")) {
 
         return new Response(JSON.stringify({ "tag_name": "1.0.0" }), { status: 200 });
       }
@@ -414,7 +414,7 @@ describe("checkForUpdates", () => {
 
       mock.method(globalThis, "fetch", async (url: string | URL): Promise<Response> => {
 
-        if(String(url).includes("api.github.com/repos/Jator71/Manorcast/releases")) {
+        if(String(url).includes("api.github.com/repos/Jator71/mCast/releases")) {
 
           return new Response(JSON.stringify({ "tag_name": "99.99.99" }), { status: 200 });
         }

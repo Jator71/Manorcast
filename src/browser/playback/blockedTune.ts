@@ -168,11 +168,11 @@ export async function classifyBlockedTune(page: Page, requestedUrl: string, prov
 
         recordSignInVerdict(subject, { ask: classification.ask, providerLink: classification.providerLink, verdict: "loggedOut" });
 
-        LOG.warn("The tune failed because %s needs you to log in (%s). Log in from the alert at the top of ManorCast's web page, or from this channel's login " +
+        LOG.warn("The tune failed because %s needs you to log in (%s). Log in from the alert at the top of mCast's web page, or from this channel's login " +
           "icon in the channel table.", known, classification.evidence);
 
         return new TuneFailureError({ kind: "signIn" }, "Tune failed: " + known + " needs you to log in (" + classification.evidence + "). Log in from " +
-          "the alert at the top of ManorCast's web page, or from this channel's login icon in the channel table.");
+          "the alert at the top of mCast's web page, or from this channel's login icon in the channel table.");
       }
 
       return new TuneFailureError({ kind: "signIn" }, "Tune failed: " + domain + " needs you to log in (" + classification.evidence + ").");

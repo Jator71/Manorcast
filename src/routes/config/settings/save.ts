@@ -90,7 +90,7 @@ export function scheduleServerRestart(reason: string): RestartResult {
 
       activeStreams: 0,
       deferred: false,
-      message: "Settings saved. Restart ManorCast for the settings marked " + REACTIVITY_BADGES.restart.label + " to take effect.",
+      message: "Settings saved. Restart mCast for the settings marked " + REACTIVITY_BADGES.restart.label + " to take effect.",
       willRestart: false
     };
   }

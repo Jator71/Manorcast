@@ -93,7 +93,7 @@ describe("printServiceUsage", () => {
     const firstLine = logCalls[0]?.[0];
 
     assert.equal(typeof firstLine, "string");
-    assert.match(firstLine as string, /^Usage: manorcast service/);
+    assert.match(firstLine as string, /^Usage: mcast service/);
   });
 
   test("mentions every documented subcommand", () => {
@@ -172,7 +172,7 @@ describe("handleServiceCommand dispatcher", () => {
     const code = await handleServiceCommand(["help"]);
 
     assert.equal(code, 0);
-    assert.match(String(logCalls[0]?.[0]), /^Usage: manorcast service/);
+    assert.match(String(logCalls[0]?.[0]), /^Usage: mcast service/);
   });
 
   test("returns 0 and prints usage when '--help' is passed", async () => {
@@ -180,7 +180,7 @@ describe("handleServiceCommand dispatcher", () => {
     const code = await handleServiceCommand(["--help"]);
 
     assert.equal(code, 0);
-    assert.match(String(logCalls[0]?.[0]), /^Usage: manorcast service/);
+    assert.match(String(logCalls[0]?.[0]), /^Usage: mcast service/);
   });
 
   test("returns 0 and prints usage when '-h' is passed", async () => {
@@ -188,7 +188,7 @@ describe("handleServiceCommand dispatcher", () => {
     const code = await handleServiceCommand(["-h"]);
 
     assert.equal(code, 0);
-    assert.match(String(logCalls[0]?.[0]), /^Usage: manorcast service/);
+    assert.match(String(logCalls[0]?.[0]), /^Usage: mcast service/);
   });
 
   test("returns 1 and reports an error for unknown commands", async () => {
@@ -211,7 +211,7 @@ describe("handleServiceCommand dispatcher", () => {
     // The dispatcher invokes printServiceUsage() after the error so users see what they could have typed instead. We verify the usage text appears in stdout.
     const stdoutText = logCalls.map((args) => String(args[0])).join("\n");
 
-    assert.match(stdoutText, /Usage: manorcast service/);
+    assert.match(stdoutText, /Usage: mcast service/);
   });
 });
 
@@ -337,7 +337,7 @@ describe("handleStatus on a clean (not-installed) system", () => {
 
     const stdoutText = logCalls.map((args) => String(args[0])).join("\n");
 
-    assert.match(stdoutText, /ManorCast Service Status/, "header should be printed");
+    assert.match(stdoutText, /mCast Service Status/, "header should be printed");
     assert.match(stdoutText, /Installed:\s+No/, "should report not installed");
     assert.match(stdoutText, /Running:\s+No/, "should report not running");
   });
@@ -467,7 +467,7 @@ describe("handleServiceCommand routes to each handler (smoke tests)", () => {
 
     const stdoutText = logCalls.map((args) => String(args[0])).join("\n");
 
-    assert.match(stdoutText, /ManorCast Service Status/);
+    assert.match(stdoutText, /mCast Service Status/);
   });
 
   /* The 'install' command path is exercised in the literal-context tests in commands.install.test.ts, which inject a fake generator instead of spawning

@@ -98,7 +98,7 @@ describe("setupHdhrEndpoints - GET /device.xml", () => {
     assert.match(body, /<\?xml version="1\.0" encoding="UTF-8"\?>/);
     assert.match(body, /<root xmlns="urn:schemas-upnp-org:device-1-0">/);
     assert.match(body, /<deviceType>urn:schemas-upnp-org:device:MediaServer:1<\/deviceType>/);
-    assert.match(body, /<manufacturer>ManorCast<\/manufacturer>/);
+    assert.match(body, /<manufacturer>mCast<\/manufacturer>/);
     assert.match(body, /<modelName>HDTC-2US<\/modelName>/);
   });
 
@@ -221,7 +221,7 @@ describe("setupHdhrEndpoints - GET /discover.json", () => {
     const body = await res.json() as Record<string, unknown>;
 
     assert.equal(res.status, 200);
-    assert.equal(body["Manufacturer"], "ManorCast");
+    assert.equal(body["Manufacturer"], "mCast");
     assert.equal(body["ModelNumber"], "HDTC-2US");
     assert.equal(body["FirmwareName"], "hdhomeruntc_atsc");
     assert.equal(typeof body["FirmwareVersion"], "string");
@@ -386,7 +386,7 @@ describe("setupHdhrEndpoints - GET /status.json", () => {
     }
   });
 
-  test("an active capture stream carries its capture surface under ManorCast's own key, and a native stream carries none", async () => {
+  test("an active capture stream carries its capture surface under mCast's own key, and a native stream carries none", async () => {
 
     // The surface is the one the stream's entry carries, a fitted size no preset has, so a key read off the preset could not produce it. The native entry
     // encodes nothing locally, so its slot sends no surface at all rather than an empty value.

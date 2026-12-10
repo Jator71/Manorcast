@@ -57,7 +57,7 @@ function makeLifecycleContext(overrides: ContextOverrides = {}): CapturedLifecyc
       return runCommand(cmd, options);
     },
     serviceProcesses: overrides.serviceProcesses ?? ((): null => null),
-    serviceTaskName: overrides.serviceTaskName ?? "ManorCast",
+    serviceTaskName: overrides.serviceTaskName ?? "mCast",
     spawnDetached: (command: string, args: readonly string[]): void => {
 
       spawnCalls.push({ args, command });
@@ -329,7 +329,7 @@ describe("performUpgrade with the Windows handoff strategy", () => {
 
       parentPid: 12345,
       platform: "win32",
-      serviceTaskName: "ManorCast",
+      serviceTaskName: "mCast",
       upgradeLogPath: "C:\\Users\\jp\\.prismcast\\upgrade.log"
     });
 
@@ -349,7 +349,7 @@ describe("performUpgrade with the Windows handoff strategy", () => {
     assert.ok(payload, "the -Command payload must be present as args[7]");
 
     assert.match(payload, /'12345'/, "parent PID must appear as a single-quoted literal");
-    assert.match(payload, /'ManorCast'/, "service task name must appear as a single-quoted literal");
+    assert.match(payload, /'mCast'/, "service task name must appear as a single-quoted literal");
     assert.match(payload, /'npm install prismcast@latest'/, "upgrade command must appear as a single-quoted literal");
     assert.match(payload, /'C:\\Users\\jp\\my-app'/, "working dir must appear as a single-quoted literal");
     assert.match(payload, /'C:\\Users\\jp\\\.prismcast\\upgrade\.log'/, "log path must appear as a single-quoted literal");
@@ -365,7 +365,7 @@ describe("performUpgrade with the Windows handoff strategy", () => {
       parentPid: 12345,
       platform: "win32",
       serviceProcesses: (): ServiceProcesses => ({ launcherPid: 6100, serverPid: 6200 }),
-      serviceTaskName: "ManorCast",
+      serviceTaskName: "mCast",
       upgradeLogPath: "C:\\Users\\jp\\.prismcast\\upgrade.log"
     });
 
@@ -376,7 +376,7 @@ describe("performUpgrade with the Windows handoff strategy", () => {
       upgradeCommand: "npm install prismcast@latest"
     }));
 
-    assert.equal(cap.spawnCalls[0]?.args[7], "& { " + HANDOFF_SCRIPT_LINES.join("\n") + " } '12345' 'ManorCast' 'npm install prismcast@latest' " +
+    assert.equal(cap.spawnCalls[0]?.args[7], "& { " + HANDOFF_SCRIPT_LINES.join("\n") + " } '12345' 'mCast' 'npm install prismcast@latest' " +
       "'C:\\Users\\jp\\my-app' 'C:\\Users\\jp\\.prismcast\\upgrade.log' '6200' '6100'", "the payload is the script's lines and the positional literals, exactly");
   });
 
@@ -403,7 +403,7 @@ describe("performUpgrade with the Windows handoff strategy", () => {
 
     assert.ok(payload, "the -Command payload must be present as args[7]");
 
-    assert.equal(payload.slice(payload.lastIndexOf(" } ") + 3), "'4242' 'ManorCast' 'npm install -g prismcast@latest' '' '/var/log/prismcast/upgrade.log' '' ''",
+    assert.equal(payload.slice(payload.lastIndexOf(" } ") + 3), "'4242' 'mCast' 'npm install -g prismcast@latest' '' '/var/log/prismcast/upgrade.log' '' ''",
       "an empty working dir must serialize to an empty single-quoted literal in its place, not be omitted");
   });
 

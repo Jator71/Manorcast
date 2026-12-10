@@ -219,7 +219,7 @@ describe("POST /config - the pending view the response carries and the page rend
 
       await using ctx = await createIntegrationContext();
       const app = await boot(ctx);
-      const marker = "Takes effect after ManorCast restarts. Running value: " + String(CONFIG.server.port) + ".";
+      const marker = "Takes effect after mCast restarts. Running value: " + String(CONFIG.server.port) + ".";
       const page = async (): Promise<string> => (await fetch(app.urlFor("/"))).text();
       const labelStart = (html: string): number => html.indexOf("<label class=\"form-label\" for=\"server-port\">");
       const portLabel = (html: string): string => html.slice(labelStart(html), html.indexOf("</label>", labelStart(html)));
@@ -232,7 +232,7 @@ describe("POST /config - the pending view the response carries and the page rend
       assert.equal(savedData.willRestart, false, "manual mode schedules no restart");
       assert.equal(savedData.deferred, false);
       assert.equal(savedData.activeStreams, 0);
-      assert.equal(savedData.message, "Settings saved. Restart ManorCast for the settings marked Restart to take effect.");
+      assert.equal(savedData.message, "Settings saved. Restart mCast for the settings marked Restart to take effect.");
       assert.deepEqual(savedData.pending, [{ kind: "restart", path: "server.port", text: marker }], "the save's own response carries its pending entry");
 
       const marked = await page();

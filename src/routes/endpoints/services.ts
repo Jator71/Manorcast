@@ -76,7 +76,7 @@ class DiscoveryShutdownError extends Error {
 
   constructor(label: string) {
 
-    super("ManorCast is shutting down, so the channel list for " + label + " was not read.");
+    super("mCast is shutting down, so the channel list for " + label + " was not read.");
     this.name = "DiscoveryShutdownError";
   }
 }
@@ -497,7 +497,7 @@ export function setupServicesEndpoint(app: Express, deps: ServiceDiscoveryDeps =
 
     if(!provider) {
 
-      sendNotFoundError(res, "The service must be one ManorCast can discover channels from.");
+      sendNotFoundError(res, "The service must be one mCast can discover channels from.");
 
       return;
     }

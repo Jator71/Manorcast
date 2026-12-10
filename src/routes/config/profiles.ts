@@ -110,7 +110,7 @@ export function generateCustomProfilesPanel(): Markup {
 
   // Panel description.
   lines.push(html("<div class=\"settings-panel-description\">"));
-  lines.push(html("<p>Define custom site profiles and domain mappings to add support for streaming services not built into ManorCast.</p>"));
+  lines.push(html("<p>Define custom site profiles and domain mappings to add support for streaming services not built into mCast.</p>"));
   lines.push(html("<p class=\"description-hint\">Tip: Use the <strong>Profile Builder</strong> wizard to create new profiles step by step, "));
   lines.push(html("or <strong>Import</strong> a pre-made service pack shared by others. User profiles extend builtin profiles and can override "));
   lines.push(html("specific behaviors like channel selection strategy or playback controls.</p>"));
@@ -138,7 +138,7 @@ export function generateCustomProfilesPanel(): Markup {
     lines.push(html("<div class=\"card profiles-empty\">"));
     lines.push(html("<div class=\"empty-state\">"));
     lines.push(html("<p class=\"empty-state-title\">No custom services installed</p>"));
-    lines.push(html("<p class=\"empty-state-text\">Custom services let you add support for streaming sites not built into ManorCast. "));
+    lines.push(html("<p class=\"empty-state-text\">Custom services let you add support for streaming sites not built into mCast. "));
     lines.push(html("Click <strong>New Profile</strong> to create one using the step-by-step wizard, or <strong>Import</strong> a service "));
     lines.push(html("pack shared by another user.</p>"));
     lines.push(html("</div>"));
@@ -695,7 +695,7 @@ export function setupProfileRoutes(app: Express): void {
       if(!importResult.success) {
 
         const { error } = importResult;
-        const message = "ManorCast could not save the service pack's profiles.\n" + ((error instanceof Error) ? error.message : String(error));
+        const message = "mCast could not save the service pack's profiles.\n" + ((error instanceof Error) ? error.message : String(error));
 
         if(error instanceof FileStoreRefusalError) {
 

@@ -368,7 +368,7 @@ async function runRenewalCycle(provider: SessionRenewalProvider, deps: SessionRe
   // into use resumes its renewal within the re-arm delay.
   if(!deps.isSignInInUse(provider.signIn)) {
 
-    LOG.debug("browser:session", "Skipping the %s session renewal: ManorCast does not count it as in use. Re-arming in %ds.", name, REARM_DELAY_MS / 1000);
+    LOG.debug("browser:session", "Skipping the %s session renewal: mCast does not count it as in use. Re-arming in %ds.", name, REARM_DELAY_MS / 1000);
     armSlot(provider, REARM_DELAY_MS, keptBySkip, deps);
 
     return;
@@ -533,7 +533,7 @@ async function confirmSignedOut(page: Page, provider: SessionRenewalProvider, ca
     LOG.debug("browser:session", "The %s session renewal stops (%s), and the site already reads as needing login.", name, evidence);
   } else {
 
-    LOG.warn("%s is logged out (%s), so ManorCast has stopped keeping its session alive. Log in to %s from the alert at the top of ManorCast's web page, or from " +
+    LOG.warn("%s is logged out (%s), so mCast has stopped keeping its session alive. Log in to %s from the alert at the top of mCast's web page, or from " +
       "any %s channel's login icon in the channel table.", name, evidence, name, name);
   }
 
@@ -643,7 +643,7 @@ function settleCycle(provider: SessionRenewalProvider, outcome: CycleOutcome, si
       // Dropping the slot probably costs the session, so the drop is logged at warn as it happens rather than left for the user to find at a tune.
       if(failures > MAX_TRANSIENT_REARMS) {
 
-        LOG.warn("The %s session renewal failed %d times in a row (%s), so ManorCast resumes it at the next Chrome launch.", name, failures,
+        LOG.warn("The %s session renewal failed %d times in a row (%s), so mCast resumes it at the next Chrome launch.", name, failures,
           (outcome.kind === "lapsed") ? "the stored expiry did not move within " + String(outcome.holdMs / 1000) + "s" : outcome.reason);
         scheduler.write(id, null);
 
@@ -654,7 +654,7 @@ function settleCycle(provider: SessionRenewalProvider, outcome: CycleOutcome, si
       // logged at warn as it happens and the next try comes sooner than the general re-arm.
       if(outcome.kind === "lapsed") {
 
-        LOG.warn("The %s site did not renew its session within the %ds its renewal page was held, so ManorCast tries again in %ds.", name,
+        LOG.warn("The %s site did not renew its session within the %ds its renewal page was held, so mCast tries again in %ds.", name,
           outcome.holdMs / 1000, LAPSE_REARM_DELAY_MS / 1000);
         armSlot(provider, LAPSE_REARM_DELAY_MS, { failures, lastExpiry }, deps);
 

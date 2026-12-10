@@ -991,7 +991,7 @@ describe("openSharedWindowTab", () => {
     assert.equal(world.createdOptions.length, 0, "nothing was created the plain way");
   });
 
-  test("creates a selecting open's page in the foreground when it falls back for want of a window of ManorCast's own", async () => {
+  test("creates a selecting open's page in the foreground when it falls back for want of a window of mCast's own", async () => {
 
     // A page created the plain way lands where Chrome's rule puts it, and a login's has to be the selected tab there, so it is created in the foreground.
     const world = makeOpenWorld();
@@ -1154,7 +1154,7 @@ describe("openSharedWindowTab", () => {
     }
   });
 
-  test("falls back to a plain background page at debug when no window of ManorCast's own is open", async () => {
+  test("falls back to a plain background page at debug when no window of mCast's own is open", async () => {
 
     const world = makeOpenWorld();
 

@@ -187,7 +187,7 @@ export function setupUpgradeEndpoint(app: Express, deps: UpgradeDeps = defaultUp
          * same reason: the client polls for the server to come back when it is true, and this upgrade takes far longer than that poll is willing to wait.
          */
         sendSuccess(res, { data: { logPath: step.logPath, willRestart: false } satisfies UpgradeOutcome, message: "The upgrade is running in the background. " +
-          "If ManorCast is registered as a Windows service, it will restart when the upgrade completes; otherwise, restart ManorCast manually." });
+          "If mCast is registered as a Windows service, it will restart when the upgrade completes; otherwise, restart mCast manually." });
 
         deps.scheduleShutdown();
 
@@ -199,7 +199,7 @@ export function setupUpgradeEndpoint(app: Express, deps: UpgradeDeps = defaultUp
       if(!step.success) {
 
         installing = false;
-        sendErrorResponse(res, new Error("the upgrade command reported a failure; the package manager's output is in the ManorCast log"), "upgrade");
+        sendErrorResponse(res, new Error("the upgrade command reported a failure; the package manager's output is in the mCast log"), "upgrade");
 
         return;
       }

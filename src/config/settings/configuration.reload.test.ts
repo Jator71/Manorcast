@@ -230,11 +230,11 @@ describe("saveConfiguration - a refused live change is never committed and is re
     // The commit sets each realized leaf on its own, so a refused change stays out of CONFIG beside a realized change in the same category.
     registerRefusingHandler("hdhr.port", () => true);
 
-    const result = await save((current) => { current.hdhr = { ...current.hdhr, friendlyName: "ManorCast Den", port: 5005 }; });
+    const result = await save((current) => { current.hdhr = { ...current.hdhr, friendlyName: "mCast Den", port: 5005 }; });
 
     assert.deepEqual(result.rejected.map((refusal) => refusal.change.path), ["hdhr.port"], "the save reports the port rejected");
     assert.equal(indexModule.CONFIG.hdhr.port, 5004, "the running configuration keeps the port the boot read");
-    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "ManorCast Den", "the friendly name, which no handler refused, is committed");
+    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "mCast Den", "the friendly name, which no handler refused, is committed");
   });
 });
 
@@ -328,7 +328,7 @@ describe("saveConfiguration - a refused save writes nothing and moves nothing", 
     }), { message: "hdhr.friendlyName holds an object, which this setting does not accept.", name: "ConfigurationRejectedError" });
 
     assert.equal(store.writes, writesBefore, "nothing was written");
-    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "ManorCast");
+    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "mCast");
   });
 
   test("a list at a setting that takes a single value is refused by name, with nothing written and CONFIG unchanged", async () => {
@@ -341,7 +341,7 @@ describe("saveConfiguration - a refused save writes nothing and moves nothing", 
     }), { message: "hdhr.friendlyName holds a list, which this setting does not accept.", name: "ConfigurationRejectedError" });
 
     assert.equal(store.writes, writesBefore, "nothing was written");
-    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "ManorCast");
+    assert.equal(indexModule.CONFIG.hdhr.friendlyName, "mCast");
   });
 
   test("a monitor interval below its floor is refused by name, with nothing written and CONFIG unchanged", async () => {
@@ -816,7 +816,7 @@ describe("saveConfiguration - the DeviceID correction", () => {
  */
 describe("writeProcessFields - the process write", () => {
 
-  const REFUSED_WRITE = "ManorCast could not save %s to the settings file (%s), so the new value applies only until ManorCast restarts.";
+  const REFUSED_WRITE = "mCast could not save %s to the settings file (%s), so the new value applies only until mCast restarts.";
   const HANDLER_REFUSED = "A settings handler refused %s (%s), but the new value applies anyway.";
   const UNRECOGNIZED_WARNING = "The configured capture codecs include identifiers the server does not recognize (%s), so they are ignored and %s is in use.";
 

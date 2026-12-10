@@ -118,13 +118,13 @@ export function renderUsage(): string {
 
   return [
 
-    "Usage: manorcast [command] [options]",
+    "Usage: mcast [command] [options]",
     "",
     "Commands:",
-    "  service                         Manage ManorCast as a system service",
-    "                                  Run 'manorcast service --help' for details",
-    "  upgrade                         Upgrade ManorCast to the latest version",
-    "                                  Run 'manorcast upgrade --help' for details",
+    "  service                         Manage mCast as a system service",
+    "                                  Run 'mcast service --help' for details",
+    "  upgrade                         Upgrade mCast to the latest version",
+    "                                  Run 'mcast upgrade --help' for details",
     "",
     "Options:",
     "  -c, --console                   Log to console instead of file (for Docker or debugging)",
@@ -137,12 +137,12 @@ export function renderUsage(): string {
     "  --list-env                      List all environment variables",
     "  --log-file <path>               Set log file path (default: " + defaultOf("paths.logFile") + ")",
     "",
-    "If no command is specified, starts the ManorCast server.",
+    "If no command is specified, starts the mCast server.",
     "",
     "Common Environment Variables:",
     ...COMMON_VARIABLES.map((name) => "  " + name.padEnd(DESCRIPTION_COLUMN - 2) + (summaries.get(name) ?? "")),
     "",
-    "  Run 'manorcast --list-env' for a complete list of all environment variables."
+    "  Run 'mcast --list-env' for a complete list of all environment variables."
   ].join("\n");
 }
 
@@ -154,7 +154,7 @@ export function renderUsage(): string {
  */
 export function renderEnvironmentVariables(): string {
 
-  const lines = [ "ManorCast Environment Variables", "", "All settings can also be configured on the web interface's Settings tab or in config.json.",
+  const lines = [ "mCast Environment Variables", "", "All settings can also be configured on the web interface's Settings tab or in config.json.",
     "Priority: CLI flags > environment variables > config.json > defaults." ];
 
   // Renders one section: its heading, then each variable's name, summary and default, with a blank line between variables.

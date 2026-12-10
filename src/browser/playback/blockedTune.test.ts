@@ -260,7 +260,7 @@ describe("initializePlayback - failed-tune blocked-page diagnosis", () => {
       assert.ok(error instanceof TuneFailureError, "the enriched failure is typed");
       assert.deepEqual(error.reason, { kind: "signIn" }, "as a sign-in wall");
       assert.equal(error.message, "Tune failed: Stub Provider needs you to log in (a login form is present at stub-a.test/signin). Log in from the alert at " +
-        "the top of ManorCast's web page, or from this channel's login icon in the channel table.", "the error names the provider, the evidence, and the remedy");
+        "the top of mCast's web page, or from this channel's login icon in the channel table.", "the error names the provider, the evidence, and the remedy");
 
       return true;
     });
@@ -274,7 +274,7 @@ describe("initializePlayback - failed-tune blocked-page diagnosis", () => {
     const warnLine = warn.mock.calls.find((call) => String(call.arguments[0]).includes("needs you to log in"));
 
     assert.ok(warnLine, "the wall is reported at WARN");
-    assert.ok(String(warnLine.arguments[0]).includes("Log in from the alert at the top of ManorCast's web page, or from this channel's login icon in the channel " +
+    assert.ok(String(warnLine.arguments[0]).includes("Log in from the alert at the top of mCast's web page, or from this channel's login icon in the channel " +
       "table."), "the WARN carries the remedy");
     assert.equal(warnLine.arguments[1], "Stub Provider", "the WARN names the provider label");
     assert.equal(warnLine.arguments[2], "a login form is present at stub-a.test/signin", "the WARN carries the evidence");
@@ -297,7 +297,7 @@ describe("initializePlayback - failed-tune blocked-page diagnosis", () => {
 
     const answer = await classifyBlockedTune(makeStubPage(), "https://www.stub-ask.test/guide", false, deps);
 
-    assert.equal(answer?.message, "Tune failed: Stub Provider needs you to log in (" + evidence + "). Log in from the alert at the top of ManorCast's web page, " +
+    assert.equal(answer?.message, "Tune failed: Stub Provider needs you to log in (" + evidence + "). Log in from the alert at the top of mCast's web page, " +
       "or from this channel's login icon in the channel table.", "the error reads as a login wall's");
 
     const entry = getSignInState({ id: "stub-sign-in", kind: "signIn" });
@@ -344,7 +344,7 @@ describe("initializePlayback - failed-tune blocked-page diagnosis", () => {
       assert.ok(error instanceof TuneFailureError, "the enriched failure is typed");
       assert.deepEqual(error.reason, { kind: "signIn" }, "as a sign-in wall");
       assert.equal(error.message, "Tune failed: USA Network needs you to log in (a login form is present at usanetwork.com/signin). Log in from the alert at " +
-        "the top of ManorCast's web page, or from this channel's login icon in the channel table.", "the error names the site, the evidence, and the remedy");
+        "the top of mCast's web page, or from this channel's login icon in the channel table.", "the error names the site, the evidence, and the remedy");
 
       return true;
     });
@@ -970,7 +970,7 @@ describe("classifyBlockedTune - a channel website's TV provider link", () => {
     const answer = await classifyBlockedTune(page, SITE_URL, true, realDeps);
 
     assert.equal(answer?.message, "Tune failed: USA Network needs you to log in (a TV provider link is showing at www.usanetwork.com/live). Log in from the " +
-      "alert at the top of ManorCast's web page, or from this channel's login icon in the channel table.", "the error names the site and the link's evidence");
+      "alert at the top of mCast's web page, or from this channel's login icon in the channel table.", "the error names the site and the link's evidence");
     assert.deepEqual(getSignInState(SITE), { providerLink: true, status: "needsLogin", timestamp: 0 }, "the site is marked at its link, carrying the kind");
     assert.deepEqual(getSubjectsNeedingLogin(), [SITE], "and nothing else is marked");
     assert.ok(reads.includes("readSignInPage"), "the link was read");
@@ -1082,7 +1082,7 @@ describe("classifyBlockedTune - a channel website's TV provider link", () => {
     });
 
   test("a confirming authorize answer whose body finishes while the classifier reads the page's containers answers null and marks nothing on a known " +
-    "domain, and answers null with no needs-login error on a domain ManorCast does not know", async (t) => {
+    "domain, and answers null with no needs-login error on a domain mCast does not know", async (t) => {
 
     const warn = t.mock.method(LOG, "warn", () => { /* Counted through the mock. */ });
 

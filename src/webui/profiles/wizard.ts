@@ -359,7 +359,7 @@ function domainRowHtml(domain: WizardDomain, index: number): Markup {
   markup.push(html("<label class=\"wizard-label\">Icon Address <span class=\"wizard-label-note\">(optional)</span></label>"));
   markup.push(html("<input type=\"text\" class=\"form-input icon-url-input\" value=\"", escapeHtml(domain.iconUrl),
     "\" placeholder=\"e.g., https://example.com/icon.png\">"));
-  markup.push(html("<div class=\"field-hint\">The address of an icon for the service, which ManorCast shows in place of guessing one from the domain.</div>"));
+  markup.push(html("<div class=\"field-hint\">The address of an icon for the service, which mCast shows in place of guessing one from the domain.</div>"));
   markup.push(html("</div>"));
 
   return html(joinMarkup(markup), "</div>");

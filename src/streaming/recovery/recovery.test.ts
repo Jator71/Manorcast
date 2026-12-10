@@ -224,7 +224,7 @@ describe("isCaptureInfrastructureError", () => {
     assert.equal(isCaptureInfrastructureError(""), false);
   });
 
-  test("reads every time limit of ManorCast's own by its type, whatever its message says", () => {
+  test("reads every time limit of mCast's own by its type, whatever its message says", () => {
 
     /* The capture lock's turn wait and its deadline at each production message, the playback-initialization bound, an evaluate bound, and a bound given no
      * reason of its own each lapse as a TimeLimitError, and the classifier reads the type rather than the words. The production constants are read rather than
@@ -240,7 +240,7 @@ describe("isCaptureInfrastructureError", () => {
 
     for(const limit of limits) {
 
-      assert.ok(limit instanceof TimeLimitError, "precondition: " + String(limit) + " is a time limit of ManorCast's own");
+      assert.ok(limit instanceof TimeLimitError, "precondition: " + String(limit) + " is a time limit of mCast's own");
       assert.equal(isCaptureInfrastructureError(limit), true, String(limit) + " reads as capture infrastructure by its type");
     }
   });
@@ -284,7 +284,7 @@ describe("isCaptureInfrastructureError", () => {
     // its EvaluateTimeoutError is a TimeLimitError, which is what is read.
     const lapse = new EvaluateTimeoutError(15000);
 
-    assert.ok(lapse instanceof TimeLimitError, "precondition: the bound's lapse is a time limit of ManorCast's own");
+    assert.ok(lapse instanceof TimeLimitError, "precondition: the bound's lapse is a time limit of mCast's own");
     assert.equal(isCaptureInfrastructureError(lapse), true);
   });
 });

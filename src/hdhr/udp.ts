@@ -132,10 +132,10 @@ export function createUdpSurface(): UdpSurface {
 
       if(error.code === "EADDRINUSE") {
 
-        LOG.warn("HDHomeRun LAN discovery port %d is already in use. Discovery is disabled; clients can still add ManorCast manually by IP.", port);
+        LOG.warn("HDHomeRun LAN discovery port %d is already in use. Discovery is disabled; clients can still add mCast manually by IP.", port);
       } else {
 
-        LOG.warn("HDHomeRun LAN discovery failed to start: %s. Clients can still add ManorCast manually by IP.", formatError(error));
+        LOG.warn("HDHomeRun LAN discovery failed to start: %s. Clients can still add mCast manually by IP.", formatError(error));
       }
 
       candidate.close();

@@ -220,7 +220,7 @@ export const defaultExitSequenceDeps: ExitSequenceDeps = {
 
   clock: systemClock,
 
-  // ManorCast: the dedicated-screen tuners' Chromes and displays close beside the main Chrome.
+  // mCast: the dedicated-screen tuners' Chromes and displays close beside the main Chrome.
   closeBrowser: closeTunersAndBrowser,
   closeMainServer,
   disposeBackgroundServices,

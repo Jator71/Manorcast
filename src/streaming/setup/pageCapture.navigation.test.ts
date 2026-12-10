@@ -187,7 +187,7 @@ describe("createPageWithCapture - the navigate step's deadline", () => {
     const finishedAt = 26500 + CONFIG.streaming.videoTimeout + 1999;
 
     assert.equal(error.message, "The page did not finish loading within 38 seconds.", "the attempt past the deadline gave up at once with the step's own lapse");
-    assert.ok((error instanceof TimeLimitError) && (error.cause === undefined), "a time limit of ManorCast's own stating no give-up, since no wait ran");
+    assert.ok((error instanceof TimeLimitError) && (error.cause === undefined), "a time limit of mCast's own stating no give-up, since no wait ran");
     assert.equal(fake.navigations.length, 1, "without navigating, and with no attempt after it");
     assert.ok((finishedAt - 38000) <= (CONFIG.recovery.maxBackoffDelay + CONFIG.recovery.backoffJitter), "overrunning the deadline by one backoff at most");
   });

@@ -365,7 +365,7 @@ export async function walkTuneSources(options: CompleteStreamSetupOptions, signa
         reclaimStream(stream);
       } else {
 
-        LOG.debug("streaming:setup", "The tune for %s tries %s again, ManorCast's idle stream there having ended.", displayName, retried);
+        LOG.debug("streaming:setup", "The tune for %s tries %s again, mCast's idle stream there having ended.", displayName, retried);
       }
 
       launchWalkAttempt(reclaim.source);

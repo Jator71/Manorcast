@@ -198,12 +198,12 @@ describe("the stream-limit memory", () => {
     resetSourceDemotion();
   });
 
-  test("a learned limit reads at the limit while ManorCast holds as many streams there and below it while it holds fewer, the limit kept for the count's return", () => {
+  test("a learned limit reads at the limit while mCast holds as many streams there and below it while it holds fewer, the limit kept for the count's return", () => {
 
     held.set(LEARNED, 2);
     recordStreamLimit({ domain: LEARNED, held: 2 });
 
-    assert.equal(readStreamLimit(LEARNED), "full", "the hit's count is the service's limit, which ManorCast holds");
+    assert.equal(readStreamLimit(LEARNED), "full", "the hit's count is the service's limit, which mCast holds");
 
     held.set(LEARNED, 1);
     noteStreamEnded(LEARNED);
@@ -214,11 +214,11 @@ describe("the stream-limit memory", () => {
     held.set(LEARNED, 2);
     noteStreamEstablished(LEARNED);
 
-    assert.equal(readStreamLimit(LEARNED), "full", "so the reading returns when ManorCast holds as many there again");
+    assert.equal(readStreamLimit(LEARNED), "full", "so the reading returns when mCast holds as many there again");
     assert.deepEqual(events, [ { domain: LEARNED }, { domain: LEARNED }, { domain: LEARNED } ], "each turn of the reading publishes once");
   });
 
-  test("an establishment past a learned limit drops it, since ManorCast holds more than the limit allowed", () => {
+  test("an establishment past a learned limit drops it, since mCast holds more than the limit allowed", () => {
 
     held.set(LEARNED, 1);
     recordStreamLimit({ domain: LEARNED, held: 1 });
@@ -269,7 +269,7 @@ describe("the stream-limit memory", () => {
     held.set(MARKED, 1);
     recordStreamLimit({ domain: MARKED, held: 1 });
 
-    assert.equal(readStreamLimit(MARKED), "full", "the hit's count is the limit, which ManorCast holds");
+    assert.equal(readStreamLimit(MARKED), "full", "the hit's count is the limit, which mCast holds");
     assert.equal(clock.pending, 0, "and the mark's expiry is disposed");
   });
 

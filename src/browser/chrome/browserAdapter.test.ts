@@ -1383,7 +1383,7 @@ describe("createBrowserAdapter", () => {
   test("a mark raises the alarm's sentence once", async (t) => {
 
     const alarm = "Chrome could not start a capture (%s). Streams already running continue, and new stream requests are refused with a 503 until it " +
-      "recovers. ManorCast re-checks it periodically and relaunches it as soon as nothing is using it.";
+      "recovers. mCast re-checks it periodically and relaunches it as soon as nothing is using it.";
     const error = t.mock.method(LOG, "error", () => undefined);
     const world = makeAdapterWorld([ makeCaptureBrowserDouble(), makeCaptureBrowserDouble() ], NO_STREAMS);
     const marked = firstOf(world.doubles);

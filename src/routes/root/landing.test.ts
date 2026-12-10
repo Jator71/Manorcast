@@ -132,14 +132,14 @@ describe("setupRootEndpoint", () => {
 
   test("registers the GET / route and the response is a complete HTML document", async () => {
 
-    // The landing page is built from generatePageWrapper("ManorCast", ...) which emits a full <!DOCTYPE html> wrapper. The body contains the page-level chrome
+    // The landing page is built from generatePageWrapper("mCast", ...) which emits a full <!DOCTYPE html> wrapper. The body contains the page-level chrome
     // the route handler assembles: tab bar, header, status container.
     const res = await fetch(urlFor("/"));
     const body = await res.text();
 
     assert.equal(res.status, 200, "GET / should return 200");
     assert.match(body, /<!DOCTYPE html>/i, "should be a full HTML document");
-    assert.match(body, /<title>[^<]*ManorCast[^<]*<\/title>/, "title should mention ManorCast");
+    assert.match(body, /<title>[^<]*mCast[^<]*<\/title>/, "title should mention mCast");
   });
 
   test("sends Cache-Control: no-cache, so the page revalidates on every load", async () => {
@@ -159,7 +159,7 @@ describe("setupRootEndpoint", () => {
 
     assert.match(body, /<header class="header">/, "the bar is the page's header element");
     assert.match(body, /<img src="\/logo\.svg"/, "logo img present");
-    assert.match(body, /<span class="brand-name">ManorCast<\/span>/, "the brand's name present");
+    assert.match(body, /<span class="brand-name">mCast<\/span>/, "the brand's name present");
     assert.match(body, /class="version-container"/, "version container present");
   });
 
@@ -215,7 +215,7 @@ describe("setupRootEndpoint", () => {
     // The indicator's dot and text sit inside the button that names the panel, a popover, so a tap on the dot or the text opens it, and the server renders the
     // Connecting state in the indicator and in the panel's one line, which the status display rewrites with each state it writes.
     const body = await (await fetch(urlFor("/"))).text();
-    const button = "<button type=\"button\" id=\"health-popover-toggle\" aria-label=\"ManorCast Chrome browser health\" aria-describedby=\"health-popover-state\" " +
+    const button = "<button type=\"button\" id=\"health-popover-toggle\" aria-label=\"mCast Chrome browser health\" aria-describedby=\"health-popover-state\" " +
       "popovertarget=\"health-popover-menu\"><span id=\"system-health\"><span class=\"status-dot\" data-health=\"connecting\">&#9679;</span> Connecting...</span>" +
       "</button>";
     const menu = body.slice(body.indexOf("<div class=\"dropdown-menu\" id=\"health-popover-menu\" role=\"group\" aria-labelledby=\"health-popover-toggle\" popover>"),
@@ -225,7 +225,7 @@ describe("setupRootEndpoint", () => {
     assert.ok(body.includes("<div class=\"dropdown health-popover\">\n" + button), "the health dropdown opens with its button holding the indicator");
     assert.ok(menu.includes("<span id=\"health-popover-state\">Connecting</span>"), "the line names the Connecting state");
     // The markup is read with its tags taken out, so the line opens with its dot's character reference.
-    assert.deepEqual(text, [ "Chrome browser", "&#9679;Connecting. This page is connecting to ManorCast." ], "the panel reads its title and the one line of its state");
+    assert.deepEqual(text, [ "Chrome browser", "&#9679;Connecting. This page is connecting to mCast." ], "the panel reads its title and the one line of its state");
 
     // The line's dot names the state it shows, which the stylesheet draws, so the menu carries no color of its own.
     assert.deepEqual(Array.from(menu.matchAll(/<span class="status-dot"([^>]*)>&#9679;<\/span>/g), ([ , attributes ]) => attributes), [" data-health=\"connecting\""],
@@ -316,7 +316,7 @@ describe("setupRootEndpoint", () => {
     const body = await (await fetch(urlFor("/"))).text();
     const open = body.indexOf("<dialog id=\"login-modal\"");
     const modal = body.slice(open, body.indexOf("data-click-action=\"" + ACTIONS.endLogin + "\""));
-    const sentence = "<p>ManorCast starts no new streams, recordings included, until you click Done.</p>";
+    const sentence = "<p>mCast starts no new streams, recordings included, until you click Done.</p>";
 
     assert.match(body, /<dialog id="login-modal" class="wizard-modal" closedby="none" aria-labelledby="login-modal-title">/,
       "the modal renders closed as a dialog in the one shell its title names");
@@ -361,7 +361,7 @@ describe("setupRootEndpoint", () => {
      * Its words end on the oldest browsers the webUI supports, read from the phrase Help's What you need reads too.
      */
     const body = await (await fetch(urlFor("/"))).text();
-    const notice = "<p class=\"" + LOAD_NOTICE_CLASS + "\" hidden>The ManorCast webUI didn't finish loading. Reload the page to try again. If that doesn't " +
+    const notice = "<p class=\"" + LOAD_NOTICE_CLASS + "\" hidden>The mCast webUI didn't finish loading. Reload the page to try again. If that doesn't " +
       "help, check your browser...the webUI needs " + MINIMUM_BROWSERS + ".</p>";
     const [ open = -1, tabs = -1, close = -1 ] = [ "<header class=\"header\">", "<div class=\"tab-bar\"", "</header>" ].map((marker) => body.indexOf(marker));
 

@@ -1873,7 +1873,7 @@ describe("channels/browse: openBrowseModal", () => {
     await using ctx = await setupChannelsRuntime({ beforeScripts: keepTwoBrowseServices });
 
     showChannelsPanel(ctx);
-    await openBrowseAndSelectFirstService(ctx, [], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [], { "X-mCast-Login": "needed" });
 
     assert.equal(ctx.evaluate("document.activeElement === document.querySelector('#browse-content .btn-primary')"), true, "the card's Log in holds the focus");
   });
@@ -1883,7 +1883,7 @@ describe("channels/browse: openBrowseModal", () => {
     await using ctx = await setupChannelsRuntime({ beforeScripts: keepTwoBrowseServices });
 
     showChannelsPanel(ctx);
-    await openBrowseAndSelectFirstService(ctx, [], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [], { "X-mCast-Login": "needed" });
     ctx.evaluate("window.harnessExports.modalDialog.open(document.getElementById('login-modal'), { opener: document.querySelector('#browse-content .btn-primary') });");
 
     assert.equal(ctx.evaluate("document.getElementById('login-modal').contains(document.activeElement)"), true, "precondition: the box holds the focus");
@@ -2043,7 +2043,7 @@ describe("channels/browse: the browse view's login card", () => {
    */
   async function openLoginCard(ctx: DisposableDomTestContext): Promise<{ card: string; label: string; slug: string }> {
 
-    await openBrowseAndSelectFirstService(ctx, [], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [], { "X-mCast-Login": "needed" });
 
     const service = browsedService(ctx);
 
@@ -2117,7 +2117,7 @@ describe("channels/browse: the browse view's login card", () => {
 
     await using ctx = await setupChannelsRuntime();
 
-    await openBrowseAndSelectFirstService(ctx, [], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [], { "X-mCast-Login": "needed" });
 
     const { label, slug } = browsedService(ctx);
     const title = ctx.evaluate("document.querySelector('#browse-content .wizard-empty-title').textContent") as string;
@@ -2138,7 +2138,7 @@ describe("channels/browse: the browse view's login card", () => {
     await using ctx = await setupChannelsRuntime();
 
     // A service whose guide lists channels while signed out answers the channels it read beside the login header.
-    await openBrowseAndSelectFirstService(ctx, [{ channelSelector: "FREE1", name: "Free One" }], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [{ channelSelector: "FREE1", name: "Free One" }], { "X-mCast-Login": "needed" });
 
     assert.ok(ctx.document.querySelector(".browse-channel-cb[data-selector=\"FREE1\"]"), "the channel list renders the channels the read answered");
     assert.equal(ctx.document.querySelector("#browse-content .wizard-empty-title") !== null, false, "and no login card shows beside it");
@@ -2148,7 +2148,7 @@ describe("channels/browse: the browse view's login card", () => {
 
     await using ctx = await setupChannelsRuntime();
 
-    await openBrowseAndSelectFirstService(ctx, [], { "X-ManorCast-Login": "needed" });
+    await openBrowseAndSelectFirstService(ctx, [], { "X-mCast-Login": "needed" });
 
     // The read Check again makes finds the login completed: it answers a channel and no login header.
     ctx.evaluate("window.fetch = (url) => { window.harnessBrowseUrls.push(url); return Promise.resolve({ headers: { get: () => null }, " +
@@ -2680,7 +2680,7 @@ describe("channels/browse: Browse's words, counts and Select All", () => {
 
     await openBrowseAndSelectFirstService(ctx, everyState(browsedSlug(ctx)));
 
-    assert.ok((ctx.document.getElementById("browse-modal")?.textContent ?? "").includes("Choose which of a service's channels ManorCast may use. A check adds the " +
+    assert.ok((ctx.document.getElementById("browse-modal")?.textContent ?? "").includes("Choose which of a service's channels mCast may use. A check adds the " +
       "service as a source for that channel. Unchecking turns that source off, and deletes a channel you added on only this service."));
     assert.equal(ctx.document.querySelector("#browse-content .wizard-hint")?.textContent,
       "Check to add this service as a source. Uncheck to turn that source off. Changes take effect when you click Apply.");
@@ -3854,7 +3854,7 @@ describe("channels/setup: setup wizard handlers", () => {
 
     assert.equal(dialogOpen(ctx, "setup-modal"), true, "setup-modal must be visible after openSetupWizard");
     assert.equal(ctx.document.querySelector("#setup-content .wizard-hint")?.textContent,
-      "Check the streaming services you have and put them in the order you want. ManorCast tunes each channel from the first one that carries it.");
+      "Check the streaming services you have and put them in the order you want. mCast tunes each channel from the first one that carries it.");
     assert.equal(ctx.document.querySelector("#setup-modal .wizard-description")?.textContent,
       "Set up your streaming services: rank the services you have, log in, and choose your channels.");
     assert.equal(onServiceStep(ctx), true, "the list shows");
@@ -4160,7 +4160,7 @@ describe("channels/setup: the Setup Wizard's login step", () => {
     assert.equal(ctx.document.querySelector("#setup-content .wizard-spinner")?.textContent, "Finish logging in to Fios TV in the Chrome browser window...",
       "the waiting state should ask the user to finish logging in to the service");
     assert.equal(ctx.document.querySelector("#setup-content .wizard-hint")?.textContent,
-      "ManorCast starts no new streams, recordings included, until you click Done or Skip.", "and warn that new streams wait for the step's Done or Skip");
+      "mCast starts no new streams, recordings included, until you click Done or Skip.", "and warn that new streams wait for the step's Done or Skip");
     assert.ok(ctx.document.querySelector("#setup-content [data-click-action=\"" + ACTIONS.authDone + "\"]"), "the waiting state should offer Done");
   });
 

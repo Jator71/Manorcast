@@ -41,25 +41,25 @@ interface SwitchReading {
 // The words the owner ruled for each note: a service that logs back in with the password Chrome saved, the step sentences its sign-in record adds, Channel
 // Website's note with the sentences on how PrismCast finds a site's lapsed link, a TV Everywhere service's under its own name, and the risk line under a switch
 // that asks Chrome.
-const routeNote = (name: string): string => "When " + name + " logs you out, ManorCast logs back in with the password Chrome saved. If the login page shows a box " +
-  "for agreeing to its terms, ManorCast ticks it.";
-const agreeNote = (name: string): string => " If " + name + " asks you to agree to its terms before you log in, ManorCast agrees.";
+const routeNote = (name: string): string => "When " + name + " logs you out, mCast logs back in with the password Chrome saved. If the login page shows a box " +
+  "for agreeing to its terms, mCast ticks it.";
+const agreeNote = (name: string): string => " If " + name + " asks you to agree to its terms before you log in, mCast agrees.";
 const REMEMBER_NOTE = " It also ticks the box that keeps you signed in.";
-const CHANNEL_WEBSITE_NOTE = "When a channel website asks you to sign in with your TV provider, whether for the first time or after its link lapses, ManorCast does " +
+const CHANNEL_WEBSITE_NOTE = "When a channel website asks you to sign in with your TV provider, whether for the first time or after its link lapses, mCast does " +
   "it for you through a service you are logged in to. It uses no password, and the only thing it types is your TV provider's name. If the site shows a terms " +
-  "prompt, ManorCast agrees to it the way you would, and with YouTube TV it chooses your Google account when Google shows only one and continues past Google's " +
-  "request to share it with the site. ManorCast checks about once a day while nothing is playing. On sites it cannot check, it finds out only when a tune " +
-  "reaches the site, so that tune uses another source or fails, and ManorCast then tries to sign you in for the next one.";
+  "prompt, mCast agrees to it the way you would, and with YouTube TV it chooses your Google account when Google shows only one and continues past Google's " +
+  "request to share it with the site. mCast checks about once a day while nothing is playing. On sites it cannot check, it finds out only when a tune " +
+  "reaches the site, so that tune uses another source or fails, and mCast then tries to sign you in for the next one.";
 const tvEverywhereNote = (name: string): string => "When " + name + " asks you to sign in with your TV provider, whether for the first time or after its link " +
-  "lapses, ManorCast does it for you through a service you are logged in to. It uses no password, and the only thing it types is your TV provider's name. If " +
-  name + " shows a terms prompt, ManorCast agrees to it the way you would, and with YouTube TV it chooses your Google account when Google shows only one and " +
+  "lapses, mCast does it for you through a service you are logged in to. It uses no password, and the only thing it types is your TV provider's name. If " +
+  name + " shows a terms prompt, mCast agrees to it the way you would, and with YouTube TV it chooses your Google account when Google shows only one and " +
   "continues past Google's request to share it with " + name + ".";
 // The risk line's words, which end with its link to Help's piece on what automatic login exposes.
 const RISK_LINE = "While this is on, any page of a site whose login Chrome saved can ask Chrome for that login without a prompt. It may not start working until " +
   "Chrome's next quiet restart. What automatic login exposes";
 
 // The short line the owner ruled under the switch of a service that logs back in with the password Chrome saved: the route's sentence.
-const routeLine = (name: string): string => "When " + name + " logs you out, ManorCast logs back in with the password Chrome saved.";
+const routeLine = (name: string): string => "When " + name + " logs you out, mCast logs back in with the password Chrome saved.";
 
 // The sign-in records whose automatic login has a route, and those whose route asks Chrome for the saved login.
 const ROUTE_RECORDS = SIGN_INS.filter(({ route }) => route !== undefined);
@@ -237,10 +237,10 @@ describe("the automatic login switches on the Services tab", () => {
     const names = new Map(withDocument(tabList(), (window) => Array.from(window.document.querySelectorAll(".service-row"),
       (row) => [ row.getAttribute("data-tag") ?? "", row.getAttribute("data-name") ?? "" ] as const)));
 
-    assert.equal(summaries.get("direct"), "When a channel website asks you to sign in with your TV provider, ManorCast does it for you.",
+    assert.equal(summaries.get("direct"), "When a channel website asks you to sign in with your TV provider, mCast does it for you.",
       "Channel Website's names a channel website");
-    assert.equal(summaries.get("foxone"), "When Fox One asks you to sign in with your TV provider, ManorCast does it for you.", "Fox One's names Fox One");
-    assert.equal(summaries.get("discovery"), "When Discovery Networks asks you to sign in with your TV provider, ManorCast does it for you.",
+    assert.equal(summaries.get("foxone"), "When Fox One asks you to sign in with your TV provider, mCast does it for you.", "Fox One's names Fox One");
+    assert.equal(summaries.get("discovery"), "When Discovery Networks asks you to sign in with your TV provider, mCast does it for you.",
       "Discovery Networks' names Discovery Networks");
     assert.equal(summaries.get("hulu"), routeLine("Hulu"), "Hulu's is the route's sentence");
 

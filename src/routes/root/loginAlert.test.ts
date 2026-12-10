@@ -472,7 +472,7 @@ describe("renderLoginAlert", () => {
 
     const { badge, lines, menu } = renderLoginAlert([{ ask: "zipCode", name: "Fox One", tag: "foxone" }]);
 
-    assert.equal(textOf(lines), "Fox One needs you to finish logging in. Its page is asking for something ManorCast can't complete on its own.Log inDismiss",
+    assert.equal(textOf(lines), "Fox One needs you to finish logging in. Its page is asking for something mCast can't complete on its own.Log inDismiss",
       "the line says the login is unfinished, ahead of its buttons");
     assert.equal(textOf(menu), "Fox OneDismissLog in", "the menu row carries no words");
     assert.equal(badge, "1 service needs login", "the badge reads as a login's");
@@ -579,10 +579,10 @@ describe("an automatic login's stop", () => {
   // The line's words for each stop, after the service's name and ahead of its buttons.
   const STOP_WORDS: Readonly<Record<LoginAttemptStop, string>> = {
 
-    needsPerson: " needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page asked for something ManorCast can't complete on " +
+    needsPerson: " needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page asked for something mCast can't complete on " +
       "its own.",
-    stayedSlow: " needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page stayed too slow to load.",
-    unrecognized: " needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page showed something ManorCast didn't recognize."
+    stayedSlow: " needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page stayed too slow to load.",
+    unrecognized: " needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page showed something mCast didn't recognize."
   };
 
   /**
@@ -660,7 +660,7 @@ describe("an automatic login's stop", () => {
 
     const { lines } = renderLoginAlert([{ ask: "zipCode", name: "Fox One", stop: "unrecognized", tag: "foxone" }]);
 
-    assert.equal(textOf(lines), "Fox One needs you to finish logging in. Its page is asking for something ManorCast can't complete on its own.Log in");
+    assert.equal(textOf(lines), "Fox One needs you to finish logging in. Its page is asking for something mCast can't complete on its own.Log in");
   });
 
   test("escapes the service name the stop's words carry", () => {
@@ -834,8 +834,8 @@ describe("an automatic login's stop", () => {
 
     assert.deepEqual(entries.map((entry) => ("tag" in entry) ? { carried: entry.stop, tag: entry.tag } : { domain: entry.domain }),
       [{ carried: "needsPerson", tag: "disneyplus" }], "the row's entry carries the stop under its record's id");
-    assert.equal(textOf(lines), "Disney+ needs you to log in. ManorCast couldn't finish logging in to Disney+ automatically. Its login page asked for something " +
-      "ManorCast can't complete on its own.Log in", "the line says the stop's words");
+    assert.equal(textOf(lines), "Disney+ needs you to log in. mCast couldn't finish logging in to Disney+ automatically. Its login page asked for something " +
+      "mCast can't complete on its own.Log in", "the line says the stop's words");
 
     for(const html of [ lines, menu ]) {
 
@@ -867,10 +867,10 @@ describe("a TV Everywhere login's stop", () => {
   // The reason a line gives for each stop, after the words saying PrismCast couldn't finish linking the subject to your TV provider automatically.
   const TV_EVERYWHERE_LOGIN_REASONS: Readonly<Record<TvEverywhereLoginStop, string>> = {
 
-    needsPerson: "Its page asked for something ManorCast can't complete on its own.",
+    needsPerson: "Its page asked for something mCast can't complete on its own.",
     noAnswer: "It ran out of time before the link was confirmed.",
     noService: "None of the services you are logged in to could link it.",
-    unrecognized: "Its page showed something ManorCast didn't recognize."
+    unrecognized: "Its page showed something mCast didn't recognize."
   };
 
   /**
@@ -881,7 +881,7 @@ describe("a TV Everywhere login's stop", () => {
    */
   function linkWords(name: string, stop: TvEverywhereLoginStop): string {
 
-    return " needs you to log in. ManorCast couldn't finish linking " + name + " to your TV provider automatically. " + TV_EVERYWHERE_LOGIN_REASONS[stop];
+    return " needs you to log in. mCast couldn't finish linking " + name + " to your TV provider automatically. " + TV_EVERYWHERE_LOGIN_REASONS[stop];
   }
 
   test("each stop shows in its own words on a site's line and on Fox One's, each only while the switch its TV Everywhere login reads is on", () => {
@@ -1039,7 +1039,7 @@ describe("a TV Everywhere login's stop", () => {
 
       const { lines, menu } = renderLoginAlert(collectLoginAlerts());
 
-      assert.equal(textOf(lines), "Fox One needs you to log in. ManorCast couldn't finish linking Fox One to your TV provider automatically. It ran out of time " +
+      assert.equal(textOf(lines), "Fox One needs you to log in. mCast couldn't finish linking Fox One to your TV provider automatically. It ran out of time " +
         "before the link was confirmed.Log in", state + ", the line gives the stop's reason");
       assert.deepEqual([ lines, menu ].map((html) => buttonsOf(html).map(({ label }) => label)), [ ["Log in"], ["Log in"] ],
         state + ", the line and the menu row offer Log in alone");
@@ -1058,8 +1058,8 @@ describe("a TV Everywhere login's stop", () => {
     assert.equal(await recordLoginAttempt(HULU_SIGN_IN), true, "precondition: the attempt's record landed");
     assert.equal(endLoginAttempt(HULU_SIGN_IN, "unrecognized"), true, "precondition: the attempt stopped");
     assert.equal(endTvEverywhereLogin(HULU, "noService"), true, "precondition: the TV Everywhere login stopped");
-    assert.equal(textOf(renderLoginAlert(collectLoginAlerts()).lines), "Hulu needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its " +
-      "login page showed something ManorCast didn't recognize.Log in", "the automatic login's stop shows first");
+    assert.equal(textOf(renderLoginAlert(collectLoginAlerts()).lines), "Hulu needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its " +
+      "login page showed something mCast didn't recognize.Log in", "the automatic login's stop shows first");
 
     clearLoginAttempt(HULU_SIGN_IN);
 
@@ -1068,8 +1068,8 @@ describe("a TV Everywhere login's stop", () => {
     // The render alone, with an automatic login stop and a TV Everywhere login stop on one entry.
     const { lines } = renderLoginAlert([{ name: "Fox One", stop: "needsPerson", tag: "foxone", tvEverywhereLoginStop: "noService" }]);
 
-    assert.equal(textOf(lines), "Fox One needs you to log in. ManorCast couldn't finish logging in to Fox One automatically. Its login page asked for something " +
-      "ManorCast can't complete on its own.Log in", "the render reads the automatic login's stop first");
+    assert.equal(textOf(lines), "Fox One needs you to log in. mCast couldn't finish logging in to Fox One automatically. Its login page asked for something " +
+      "mCast can't complete on its own.Log in", "the render reads the automatic login's stop first");
   });
 
   test("an ask's words take the line's place ahead of a TV Everywhere login's stop, Fox One's ZIP code row offering Log in alone", () => {
@@ -1078,7 +1078,7 @@ describe("a TV Everywhere login's stop", () => {
     markSignInNeedsLogin(FOX, { ask: "zipCode" });
 
     assert.equal(endTvEverywhereLogin(FOX, "needsPerson"), true, "precondition: the TV Everywhere login stopped at the ZIP code page");
-    assert.equal(textOf(renderLoginAlert(collectLoginAlerts()).lines), "Fox One needs you to finish logging in. Its page is asking for something ManorCast can't " +
+    assert.equal(textOf(renderLoginAlert(collectLoginAlerts()).lines), "Fox One needs you to finish logging in. Its page is asking for something mCast can't " +
       "complete on its own.Log in");
   });
 
@@ -1100,12 +1100,12 @@ describe("the too-slow line", () => {
   const SLOW_TRIES_IN_A_ROW = 3;
 
   // The line's words after the service's name and ahead of its buttons, from that count on, and a login's words below it.
-  const TOO_SLOW_WORDS = " needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page is too slow to load right now, and " +
-    "ManorCast will try again later.";
+  const TOO_SLOW_WORDS = " needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page is too slow to load right now, and " +
+    "mCast will try again later.";
   const LOGIN_WORDS = " needs you to log in.";
 
   // The words of the stop a slow series ends in at the automatic login's ceiling, which take the too-slow words' place.
-  const STAYED_SLOW_WORDS = " needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page stayed too slow to load.";
+  const STAYED_SLOW_WORDS = " needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page stayed too slow to load.";
 
   /**
    * Records an automatic login attempt on a sign-in record and ends it too slow with a count of slow tries in a row, each step asserted as the precondition it
@@ -1248,7 +1248,7 @@ describe("the link to a switch", () => {
   const linkOf = (tag: string, words: string): string => "<a class=\"login-alert-setup\" href=\"#channels/services/" + tag + "\">" + words + "</a>";
 
   // The words a line says after a site's name for a TV Everywhere login that stopped with no service to link it.
-  const NO_SERVICE_WORDS = " needs you to log in. ManorCast couldn't finish linking USA Network to your TV provider automatically. None of the services you are " +
+  const NO_SERVICE_WORDS = " needs you to log in. mCast couldn't finish linking USA Network to your TV provider automatically. None of the services you are " +
     "logged in to could link it.";
 
   /**
@@ -1520,8 +1520,8 @@ describe("the link to a switch", () => {
 
     const { events, views } = await turnSwitch("hulu", true);
 
-    assert.equal(textOf(views[0]?.lines ?? ""), "Hulu needs you to log in. ManorCast couldn't finish logging in to Hulu automatically. Its login page asked for " +
-      "something ManorCast can't complete on its own.Log in", "the switch turned on shows the stop's words and Log in alone, and no link");
+    assert.equal(textOf(views[0]?.lines ?? ""), "Hulu needs you to log in. mCast couldn't finish logging in to Hulu automatically. Its login page asked for " +
+      "something mCast can't complete on its own.Log in", "the switch turned on shows the stop's words and Log in alone, and no link");
     assert.equal(events, 0, "and raises no health event, the one thing an automatic login arms on");
   });
 
@@ -1553,7 +1553,7 @@ describe("renderLoginCheck", () => {
       { message: "Checking your Fios TV login...", service: "fios", state: "checking", type: "info" },
       { message: "You're logged in to Fios TV.", service: "fios", state: "confirmed", type: "success" },
       { message: "Fios TV still needs you to log in.", service: "fios", state: "loggedOut", type: "warning" },
-      { message: "ManorCast couldn't confirm your Fios TV login.", service: "fios", state: "unconfirmed", type: "warning" }
+      { message: "mCast couldn't confirm your Fios TV login.", service: "fios", state: "unconfirmed", type: "warning" }
     ]);
   });
 
@@ -1572,7 +1572,7 @@ describe("renderLoginCheck", () => {
     markSignInNeedsLogin(FOX, { ask: "zipCode" });
 
     assert.deepEqual(renderLoginCheck({ service: "foxone", state: "loggedOut" }), { message: "Fox One still needs you to finish logging in. Its page is asking for " +
-      "something ManorCast can't complete on its own.", service: "foxone", state: "loggedOut", type: "warning" });
+      "something mCast can't complete on its own.", service: "foxone", state: "loggedOut", type: "warning" });
   });
 });
 

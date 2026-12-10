@@ -1,4 +1,4 @@
-/* ManorCast addition (not part of PrismCast).
+/* mCast addition (not part of PrismCast).
  *
  * tuners.ts: The dedicated-screen tuner pool. Each tuner is its own virtual X display, sized one pixel larger than the capture, with its own Chrome (its own
  * profile and its own capture extension) whose single window fills that display.
@@ -12,14 +12,14 @@ import type { ChildProcess } from "node:child_process";
 import path from "node:path";
 
 /* Why dedicated screens. PrismCast runs one Chrome on one display and gives every stream a tab in one shared, minimized window, so all streams share one
- * renderer process tree, one compositor and one frame budget. ManorCast can instead give each stream a tuner of its own: a Chrome whose only window is the
+ * renderer process tree, one compositor and one frame budget. mCast can instead give each stream a tuner of its own: a Chrome whose only window is the
  * stream's page, on screen at exactly the capture size on a display nothing else draws to. The stream's tab is never a background tab and never shares a
  * compositor with another stream. The capture itself is unchanged: PrismCast's capture extension, loaded into each tuner's Chrome, encodes the tab with
  * WebCodecs as it does in the shared window, so nothing is encoded twice.
  *
  * The approach follows the idea behind FastChannels' Built-in Capture (a warm pool of tuners, one virtual display, one Chrome and one profile each, with the
  * display one pixel larger than the capture so Chrome's window gets an exact viewport with no window manager). FastChannels publishes no license, so this is
- * ManorCast's own implementation and shares no code with it.
+ * mCast's own implementation and shares no code with it.
  *
  * The pool is off unless MANORCAST_TUNERS names a number of tuners, it runs only on Linux with Xvfb installed (the Docker image has both), and a stream that
  * finds every tuner busy, or a tuner that fails to start, falls back to PrismCast's shared window, so turning it on can never leave a channel with no way to

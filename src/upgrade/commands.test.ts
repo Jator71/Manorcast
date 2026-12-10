@@ -142,7 +142,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
     assert.equal(exitCode, 0);
     assert.equal(cap.fetchCalls, 0, "--help must not fetch the registry");
     assert.equal(cap.performUpgradeCalls.length, 0, "--help must not run any upgrade command");
-    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: mcast upgrade/);
   });
 
   test("-h is an alias for --help", async () => {
@@ -151,7 +151,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
 
     await handleUpgradeCommand(["-h"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: mcast upgrade/);
     assert.equal(cap.fetchCalls, 0);
   });
 
@@ -161,7 +161,7 @@ describe("handleUpgradeCommand - help dispatch", () => {
 
     await handleUpgradeCommand(["help"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Usage: manorcast upgrade/);
+    assert.match(cap.stdout.join("\n"), /Usage: mcast upgrade/);
   });
 
   test("usage block lists --check, --force, and --help", async () => {
@@ -213,7 +213,7 @@ describe("handleUpgradeCommand - unknown install method (non-upgradeable)", () =
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /ManorCast Upgrade Check/);
+    assert.match(text, /mCast Upgrade Check/);
     assert.match(text, /Install method:\s+Unknown/);
     assert.match(text, /Unable to detect installation method/);
   });
@@ -405,7 +405,7 @@ describe("handleUpgradeCommand - successful upgrade execution", () => {
     const text = cap.stdout.join("\n");
 
     assert.match(text, /Upgrade complete/);
-    assert.match(text, /restart ManorCast manually/);
+    assert.match(text, /restart mCast manually/);
   });
 
   test("calls exit(0) after a successful upgrade when running as a service", async () => {
@@ -431,7 +431,7 @@ describe("handleUpgradeCommand - successful upgrade execution", () => {
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /Restarting ManorCast via service manager/);
+    assert.match(text, /Restarting mCast via service manager/);
   });
 });
 
@@ -473,7 +473,7 @@ describe("handleUpgradeCommand - upgrade execution failure", () => {
 
 describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
-  test("prints 'Run manorcast upgrade' when an upgrade is available", async () => {
+  test("prints 'Run mcast upgrade' when an upgrade is available", async () => {
 
     const cap = makeUpgradeContext({
 
@@ -485,7 +485,7 @@ describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
     const text = cap.stdout.join("\n");
 
-    assert.match(text, /Run 'manorcast upgrade' to upgrade/);
+    assert.match(text, /Run 'mcast upgrade' to upgrade/);
     assert.equal(cap.performUpgradeCalls.length, 0, "--check must never invoke the lifecycle");
   });
 
@@ -512,7 +512,7 @@ describe("handleUpgradeCommand - --check mode for upgradeable methods", () => {
 
     await handleUpgradeCommand(["--check"], cap.context);
 
-    assert.match(cap.stdout.join("\n"), /Run 'manorcast upgrade --force'/);
+    assert.match(cap.stdout.join("\n"), /Run 'mcast upgrade --force'/);
   });
 });
 
@@ -542,7 +542,7 @@ describe("handleUpgradeCommand - handoff lifecycle (Windows)", () => {
 
     assert.match(text, /Upgrade is running in the background/);
     assert.match(text, /helper will restart it when the upgrade completes/, "the service-task branch must be acknowledged");
-    assert.match(text, /restart ManorCast manually/, "the no-service branch must also be acknowledged");
+    assert.match(text, /restart mCast manually/, "the no-service branch must also be acknowledged");
     assert.match(text, /Helper log: C:\\Users\\jp\\\.prismcast\\upgrade\.log/);
   });
 
@@ -568,8 +568,8 @@ describe("handleUpgradeCommand - handoff lifecycle (Windows)", () => {
     // clause acknowledges the no-service case; the POSIX fallback line is "Please restart PrismCast manually to use the new version", which is the
     // string we verify is absent here.
     assert.doesNotMatch(text, /Upgrade complete/, "handoff branch must not print the in-process completion line");
-    assert.doesNotMatch(text, /Restarting ManorCast via service manager/, "handoff branch must not print the POSIX service-manager restart line");
-    assert.doesNotMatch(text, /Please restart ManorCast manually to use the new version/, "handoff branch must not print the POSIX in-process restart line");
+    assert.doesNotMatch(text, /Restarting mCast via service manager/, "handoff branch must not print the POSIX service-manager restart line");
+    assert.doesNotMatch(text, /Please restart mCast manually to use the new version/, "handoff branch must not print the POSIX in-process restart line");
   });
 
   test("--check does not reach the lifecycle even on platforms where handoff would otherwise be selected", async () => {

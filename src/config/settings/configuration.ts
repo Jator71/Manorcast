@@ -435,7 +435,7 @@ async function runProcessWrite(fields: (stored: Readonly<UserConfig>) => Process
 
     const values = fields(structuredClone(CONFIG));
 
-    LOG.warn("ManorCast could not save %s to the settings file (%s), so the new value applies only until ManorCast restarts.", Object.keys(values).join(", "),
+    LOG.warn("mCast could not save %s to the settings file (%s), so the new value applies only until mCast restarts.", Object.keys(values).join(", "),
       formatError(error));
 
     await commitProcessFields(values);
@@ -768,11 +768,11 @@ function logConfigurationCorrection(correction: ConfigurationCorrection): void {
 
       if(correction.fromEnvironment) {
 
-        LOG.warn("%s is set to %s seconds, above %s's %s second limit. ManorCast uses %s seconds. Set %s to %s or less to stop this warning.", setting.envVar,
+        LOG.warn("%s is set to %s seconds, above %s's %s second limit. mCast uses %s seconds. Set %s to %s or less to stop this warning.", setting.envVar,
           configured, label, limit, applied, setting.envVar, String(PAGE_WAIT_LIMIT_MS));
       } else {
 
-        LOG.warn("%s was set to %s seconds, above its %s second limit. ManorCast changed it to %s seconds.", label, configured, limit, applied);
+        LOG.warn("%s was set to %s seconds, above its %s second limit. mCast changed it to %s seconds.", label, configured, limit, applied);
       }
 
       break;
@@ -1267,7 +1267,7 @@ export function displayConfiguration(): void {
   const viewport = getPresetViewport(CONFIG);
   const presetStatus = CONFIG.streaming.qualityPreset + " (" + String(viewport.width) + "\u00d7" + String(viewport.height) + ")";
 
-  displayLine("Starting ManorCast v%s (built on PrismCast 2.0.1) with settings:", getPackageVersion());
+  displayLine("Starting mCast v%s (built on PrismCast 2.0.1) with settings:", getPackageVersion());
   printConfigRow("Settings file", getConfigFilePath());
   printConfigRow("Chrome profile", getChromeDataDir(CONFIG));
   printConfigRow("Server port", CONFIG.server.port);

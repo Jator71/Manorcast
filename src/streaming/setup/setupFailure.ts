@@ -297,6 +297,6 @@ export function withSignInGuidance(userMessage: string, sourceKey: Nullable<stri
     return userMessage;
   }
 
-  return serviceName + " needs login. Log in from the alert at the top of ManorCast's web page, or from this channel's login icon in the channel table. " +
+  return serviceName + " needs login. Log in from the alert at the top of mCast's web page, or from this channel's login icon in the channel table. " +
     userMessage;
 }

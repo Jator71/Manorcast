@@ -22,90 +22,90 @@ export function getStartedPieces({ baseUrl }: HelpContext): Readonly<Record<Help
     "add-to-channels-dvr": {
 
       // The playlist's address is the one the page was reached at, and its Copy is Connect a player's, which copies the same address.
-      body: html("<p>Channels DVR gets ManorCast's channels from a playlist address.</p>",
+      body: html("<p>Channels DVR gets mCast's channels from a playlist address.</p>",
         steps(
           html("In Channels DVR, go to <strong>Settings &rarr; Custom Channels</strong>."),
-          html("Click <strong>Add Source</strong> and select <strong>M3U Playlist</strong> (a playlist is the list of ManorCast's channels that Channels DVR reads)."),
+          html("Click <strong>Add Source</strong> and select <strong>M3U Playlist</strong> (a playlist is the list of mCast's channels that Channels DVR reads)."),
           html("Paste the playlist URL: <code>", escapeHtml(baseUrl + "/playlist"), "</code> <button type=\"button\" class=\"btn btn-tinted btn-sm\" ",
             actionAttribute("click", ACTIONS.copyOverviewAddress), " data-address=\"playlist\">Copy</button>"),
-          html("Set <strong>Stream Format</strong> to <strong>HLS</strong> (the format ManorCast streams in).")),
+          html("Set <strong>Stream Format</strong> to <strong>HLS</strong> (the format mCast streams in).")),
         "<p>That's it...Channels DVR imports your channels on its own, and they show up in its guide. If a channel has a <strong>Channel Number</strong> and a ",
         "<strong>Station ID</strong>, the playlist carries them and Channels DVR uses them to match guide data.</p>",
-        "<p>The address shown is the one you opened this page with. If Channels DVR runs on a different machine, use the ManorCast machine's name or IP address ",
+        "<p>The address shown is the one you opened this page with. If Channels DVR runs on a different machine, use the mCast machine's name or IP address ",
         "in place of <code>localhost</code>. After you change your services or channels, reload the playlist in Channels DVR to pick up the change.</p>"),
       next: "add-to-plex",
       note: html("Choose your services first. Until you've saved your list of services, the playlist carries every channel that's turned on...including ",
         "channels on services you don't have. And until that list is saved, a channel that fails doesn't fall back to another service."),
       related: [ "choose-services", "number-channels", "tag-playlists", "tune-times" ],
-      title: "Add ManorCast to Channels DVR"
+      title: "Add mCast to Channels DVR"
     },
 
     "add-to-dock-or-home-screen": {
 
-      body: html("<p>ManorCast's page can sit in your Dock or on your Home Screen like any other app. It opens in a window of its own, in your theme's ",
+      body: html("<p>mCast's page can sit in your Dock or on your Home Screen like any other app. It opens in a window of its own, in your theme's ",
         "colors, with no address bar in the way.</p>",
         "<p>On an iPhone or iPad:</p>",
         steps(
-          html("In <strong>Safari</strong>, open ManorCast's page. From a phone or tablet, that's your ManorCast computer's address, such as ",
+          html("In <strong>Safari</strong>, open mCast's page. From a phone or tablet, that's your mCast computer's address, such as ",
             "<code>http://192.168.1.10:5589</code>."),
           html("Tap the <strong>Share</strong> button, then <strong>View More</strong>, then <strong>Add to Home Screen</strong>. If you see an ",
             "<strong>Open as Web App</strong> switch, leave it on."),
-          html("Tap <strong>Add</strong>. ManorCast's icon lands on your Home Screen.")),
+          html("Tap <strong>Add</strong>. mCast's icon lands on your Home Screen.")),
         "<p>On a Mac:</p>",
         steps(
-          html("In <strong>Safari</strong>, open ManorCast's page."),
-          html("Click the <strong>Share</strong> button, then <strong>Add to Dock</strong>, then click <strong>Add</strong>. ManorCast's icon lands in your Dock.")),
+          html("In <strong>Safari</strong>, open mCast's page."),
+          html("Click the <strong>Share</strong> button, then <strong>Add to Dock</strong>, then click <strong>Add</strong>. mCast's icon lands in your Dock.")),
         "<p>Using Chrome on a computer instead? Open Chrome's menu, choose <strong>Cast, save, and share</strong>, then <strong>Install page as ",
         "app</strong>.</p>"),
-      note: html("The app opens the address you added it from. If your ManorCast computer's address changes, remove the app and add it again from the new ",
+      note: html("The app opens the address you added it from. If your mCast computer's address changes, remove the app and add it again from the new ",
         "address."),
       related: [ "what-you-need", "run-as-service" ],
-      title: "Add ManorCast to your Dock or Home Screen"
+      title: "Add mCast to your Dock or Home Screen"
     },
 
     "add-to-plex": {
 
-      body: html("<p>Plex sees ManorCast as an HDHomeRun tuner on your network (an HDHomeRun is a network TV tuner that Plex already supports).</p>",
+      body: html("<p>Plex sees mCast as an HDHomeRun tuner on your network (an HDHomeRun is a network TV tuner that Plex already supports).</p>",
         steps(
           html("In Plex, go to <strong>Settings &rarr; Live TV &amp; DVR</strong> and click <strong>Set Up Plex DVR</strong>."),
-          html("Plex looks for tuners on your network and lists ManorCast. Select it."),
-          html("If Plex doesn't list it, enter the address of the machine ManorCast runs on, followed by <code>:5004</code>, like this: ",
+          html("Plex looks for tuners on your network and lists mCast. Select it."),
+          html("If Plex doesn't list it, enter the address of the machine mCast runs on, followed by <code>:5004</code>, like this: ",
             "<code>&lt;your-prismcast-host&gt;:5004</code>."),
-          html("Let Plex finish its setup. It imports ManorCast's channels.")),
-        "<p>Plex shows each channel under its <strong>Channel Number</strong>. A channel without one gets a number from 1000 up. Running ManorCast in Docker? ",
+          html("Let Plex finish its setup. It imports mCast's channels.")),
+        "<p>Plex shows each channel under its <strong>Channel Number</strong>. A channel without one gets a number from 1000 up. Running mCast in Docker? ",
         "Expect to enter the address yourself...Plex's search doesn't reach into the container.</p>",
         "<p>The port, the name Plex shows, and the switch for being found on the network are all under <strong>Settings &rarr; General</strong>, in ",
         "<strong>Channels DVR and Plex</strong>.</p>",
-        "<p>Plex lists your channels but can't play them? Plex plays each channel from ManorCast's web port, 5589...it needs to reach that port as well as ",
+        "<p>Plex lists your channels but can't play them? Plex plays each channel from mCast's web port, 5589...it needs to reach that port as well as ",
         "5004.</p>"),
       next: "run-as-service",
-      note: html("The numbers ManorCast assigns can change when your lineup changes - including when a ManorCast update adds channels...if you want a channel to ",
+      note: html("The numbers mCast assigns can change when your lineup changes - including when an mCast update adds channels...if you want a channel to ",
         "keep its place in Plex's guide, give it a <strong>Channel Number</strong> of its own."),
       related: [ "choose-services", "number-channels", "turn-channels-on-or-off" ],
-      title: "Add ManorCast to Plex"
+      title: "Add mCast to Plex"
     },
 
     "choose-services": {
 
-      body: html("<p>Tell ManorCast which TV services you have, then log in to each one.</p>",
+      body: html("<p>Tell mCast which TV services you have, then log in to each one.</p>",
         steps(
           html("Open the <strong>Channels</strong> tab. On a new install, <strong>Service Setup</strong> opens on its own...any time after that, it's under ",
             "<strong>Manage Channels &rarr; Service Setup</strong>."),
-          html("Check the services you have, then drag them into the order you want ManorCast to try them in. Click <strong>Next</strong>...Service Setup ",
+          html("Check the services you have, then drag them into the order you want mCast to try them in. Click <strong>Next</strong>...Service Setup ",
             "shows the first service on your list."),
-          html("Click <strong>Log in</strong>. ManorCast opens that service in its Chrome window, on the machine ManorCast runs on, and gives you 15 minutes to ",
+          html("Click <strong>Log in</strong>. mCast opens that service in its Chrome window, on the machine mCast runs on, and gives you 15 minutes to ",
             "log in."),
-          html("Log in there, then come back and click <strong>Done</strong>. Service Setup moves on to your next service while ManorCast checks the login in ",
+          html("Log in there, then come back and click <strong>Done</strong>. Service Setup moves on to your next service while mCast checks the login in ",
             "the background...the result pops up on the page. Not ready to log in to one? Click <strong>Skip</strong> and come back to it later. ",
             "(<strong>Skip Setup</strong> is a different button - it ends Service Setup altogether.)"),
           html("After your last service, click <strong>Finish</strong>.")),
-        "<p>ManorCast tunes each channel from the first service on your list that carries it, and works its way down the list if that one fails. A channel ",
+        "<p>mCast tunes each channel from the first service on your list that carries it, and works its way down the list if that one fails. A channel ",
         "that's only on services you left unchecked stays out of your playlist and your Plex lineup (the channel lists Channels DVR and Plex read).</p>",
         "<p>Chrome remembers your logins across restarts. Services do log you out from time to time...A service keeps asking me to log in covers that. If ",
-        "ManorCast runs on another machine or in Docker, you'll need screen sharing to reach its Chrome window...Displays, headless servers and remote access ",
+        "mCast runs on another machine or in Docker, you'll need screen sharing to reach its Chrome window...Displays, headless servers and remote access ",
         "shows how.</p>"),
       next: "add-to-channels-dvr",
-      note: html("While a login is open, ManorCast won't start any new streams - recordings included - until you click <strong>Done</strong> or ",
+      note: html("While a login is open, mCast won't start any new streams - recordings included - until you click <strong>Done</strong> or ",
         "<strong>Skip</strong>. Pick a moment when nothing is about to record."),
       related: [ "log-in-to-a-service", "rank-services", "turn-on-automatic-login", "keeps-asking-to-log-in" ],
       title: "Choose your services and log in"
@@ -113,68 +113,68 @@ export function getStartedPieces({ baseUrl }: HelpContext): Readonly<Record<Help
 
     "run-as-service": {
 
-      body: html("<p>Run ManorCast as a service (a program your computer keeps running in the background) and it starts when you log in to your computer, and ",
+      body: html("<p>Run mCast as a service (a program your computer keeps running in the background) and it starts when you log in to your computer, and ",
         "comes back on its own if it crashes. On Windows it comes back up to three times in a row...that's Task Scheduler's limit.</p>",
         steps(
-          html("If ManorCast is running in a terminal, stop it there first with Ctrl-C. Only one ManorCast can run at a time."),
-          html("In a terminal, type <code>manorcast service install</code> and press Enter. When you see \"Service installed successfully.\", ManorCast is ",
+          html("If mCast is running in a terminal, stop it there first with Ctrl-C. Only one mCast can run at a time."),
+          html("In a terminal, type <code>mcast service install</code> and press Enter. When you see \"Service installed successfully.\", mCast is ",
             "running in the background.")),
-        "<p>One command to install, runs in the background. The command uses the service manager your system already has. As a service, ManorCast can also ",
+        "<p>One command to install, runs in the background. The command uses the service manager your system already has. As a service, mCast can also ",
         "restart itself when a setting marked <strong>Restart</strong> needs it.</p>",
-        "<p><code>manorcast service status</code> tells you whether the service is installed and running. <code>manorcast service stop</code>, ",
-        "<code>manorcast service start</code> and <code>manorcast service restart</code> do what they say. On Windows, a service you stop stays stopped until ",
-        "you run <code>manorcast service start</code>. On macOS and Linux it comes back the next time you log in. <code>manorcast service uninstall</code> ",
+        "<p><code>mcast service status</code> tells you whether the service is installed and running. <code>mcast service stop</code>, ",
+        "<code>mcast service start</code> and <code>mcast service restart</code> do what they say. On Windows, a service you stop stays stopped until ",
+        "you run <code>mcast service start</code>. On macOS and Linux it comes back the next time you log in. <code>mcast service uninstall</code> ",
         "removes the service...your settings and channels stay where they are.</p>",
         "<p>Using Docker? You don't need any of this...the compose file from the README restarts the container unless you stop it.</p>"),
       next: "add-to-dock-or-home-screen",
       note: html("The service starts when you log in to the machine. If the machine reboots unattended, set the computer to log that user account in ",
-        "automatically when it starts up, so ManorCast comes back with it. On Linux, the service also stops a few seconds after you log out...stay logged in to ",
+        "automatically when it starts up, so mCast comes back with it. On Linux, the service also stops a few seconds after you log out...stay logged in to ",
         "keep it running."),
       related: [ "update-prismcast", "platform-notes", "macos-blocks-node", "read-the-logs" ],
-      title: "Run ManorCast as a service"
+      title: "Run mCast as a service"
     },
 
     "what-prismcast-does": {
 
-      body: html("<p>ManorCast takes live TV you can already watch in a web browser and turns it into channels that Channels DVR and Plex can play and ",
+      body: html("<p>mCast takes live TV you can already watch in a web browser and turns it into channels that Channels DVR and Plex can play and ",
         "record.</p>",
         "<p>Here's what happens when you tune a channel:</p>",
         steps(
-          html("Your player (Channels DVR or Plex) asks ManorCast for the channel."),
-          html("ManorCast opens that channel's page in its own Chrome window and starts it playing."),
-          html("ManorCast captures the picture and sound and sends them to your player as a live stream.")),
-        "<p>Channels DVR sees ManorCast as a playlist of channels. Plex sees it as an HDHomeRun (a network TV tuner Plex already supports). You can have ",
+          html("Your player (Channels DVR or Plex) asks mCast for the channel."),
+          html("mCast opens that channel's page in its own Chrome window and starts it playing."),
+          html("mCast captures the picture and sound and sends them to your player as a live stream.")),
+        "<p>Channels DVR sees mCast as a playlist of channels. Plex sees it as an HDHomeRun (a network TV tuner Plex already supports). You can have ",
         "several channels playing at once.</p>",
-        "<p>Where a site allows it, ManorCast skips the capture and passes along the site's own stream instead...same quality as the site, far less work for ",
+        "<p>Where a site allows it, mCast skips the capture and passes along the site's own stream instead...same quality as the site, far less work for ",
         "your computer.</p>",
-        "<p>ManorCast's priorities are reliability first, then keeping a playing stream healthy, then speed.</p>"),
+        "<p>mCast's priorities are reliability first, then keeping a playing stream healthy, then speed.</p>"),
       next: "what-you-need",
-      note: html("Most channels need a subscription. ManorCast plays a channel through your own login to the service that carries it, so it plays what your ",
+      note: html("Most channels need a subscription. mCast plays a channel through your own login to the service that carries it, so it plays what your ",
         "account can already watch in a browser."),
       related: [ "what-you-need", "capture-limits", "tune-times" ],
-      title: "What ManorCast does"
+      title: "What mCast does"
     },
 
     "what-you-need": {
 
-      body: html("<p>You can run ManorCast one of two ways:</p>",
+      body: html("<p>You can run mCast one of two ways:</p>",
         bullets(
           html("<strong>The Docker image</strong>, which comes with its own Chrome, Node.js and virtual display. It lives on GitHub's container ",
-            "registry...<code>ghcr.io/jator71/manorcast</code>. The image is for computers with Intel processors."),
+            "registry...<code>ghcr.io/jator71/mcast</code>. The image is for computers with Intel processors."),
           html("<strong>A computer running macOS, Linux or Windows</strong>, with a Node.js release that's still in long-term support (22.20 or later) and the ",
             "current release of Google Chrome.")),
         "<p>Older Node.js releases, older Chrome releases and Chromium aren't supported.</p>",
         table([ "You also need", "Details" ], [
           [ html("A computer that stays on"), html("It needs to be on whenever you watch or record.") ],
           [ html("Hardware acceleration (recommended)"), html("A graphics chip Chrome can use to encode video...it keeps the load on your computer down. Macs ",
-            "have it built in, and the Docker image can use an Intel GPU. ManorCast works without it, it's just harder on your CPU.") ],
+            "have it built in, and the Docker image can use an Intel GPU. mCast works without it, it's just harder on your CPU.") ],
           [ html("Memory"), html("2 GB or more is recommended.") ],
           [ html("A display"), html("Chrome runs in a real window, so it needs a display to open on. A Mac works with no monitor attached, and the Docker image ",
             "brings its own display. A Linux machine with no monitor needs a virtual display. A Windows machine with no monitor will likely need a stand-in ",
             "too...a virtual display driver (software that acts as a monitor) or an HDMI dummy plug (a small plug that acts as one). The size of that display ",
             "doesn't matter.") ],
-          [ html("A player"), html("Channels DVR, Plex, or anything else that plays HLS or MPEG-TS streams (the two video formats ManorCast serves).") ],
-          [ html("A browser for the webUI"), html(MINIMUM_BROWSERS, ", on whatever you open ManorCast's pages with...a computer, a tablet or a phone. Older ",
+          [ html("A player"), html("Channels DVR, Plex, or anything else that plays HLS or MPEG-TS streams (the two video formats mCast serves).") ],
+          [ html("A browser for the webUI"), html(MINIMUM_BROWSERS, ", on whatever you open mCast's pages with...a computer, a tablet or a phone. Older ",
             "browsers aren't supported.") ],
           [ html("Your TV services"), html("Most channels only play once you've logged in to a service you subscribe to.") ]
         ]),

@@ -18,7 +18,7 @@
  * Display name shown in client tuner pickers when probing PrismCast's HTTP discovery. Identifies the *manufacturer* of the emulated device, separate from
  * PrismCast's product identity used in CONFIG.hdhr.friendlyName (which the operator can customize).
  */
-export const HDHR_MANUFACTURER = "ManorCast";
+export const HDHR_MANUFACTURER = "mCast";
 
 /**
  * Hardware model string returned by the UDP control plane for /sys/hwmodel queries. Matches the real HDTC-2US value so clients that filter device lists by
@@ -48,7 +48,7 @@ export const HDHR_FIRMWARE_NAME = "hdhomeruntc_atsc";
  * Copyright string returned by the UDP control plane for /sys/copyright queries and matching the prose tools like hdhomerun_config print when probing a
  * device. Sentence form so the value reads cleanly when surfaced in a status display.
  */
-export const HDHR_COPYRIGHT = "Copyright(C) HJD - ManorCast HDHomeRun emulation.";
+export const HDHR_COPYRIGHT = "Copyright(C) HJD - mCast HDHomeRun emulation.";
 
 /**
  * UDP discovery protocol uses a 4-byte device-type tag to classify the device. The single tuner-class value is 0x00000001; PrismCast advertises itself as a

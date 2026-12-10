@@ -108,7 +108,7 @@ describe("the System card and Needs attention's update row", () => {
     assert.match(current, /Up to date/, "no update reads as up to date");
     assert.equal(renderAttentionRows({ facts: FACTS, figuresInMarkup: true, logins: 0, system: SYSTEM, uptime: 600 }), "", "and raises no update row");
     assert.match(renderSystemFacts(update), /1\.1\.0 available/, "an available update names its version");
-    assert.match(renderAttentionRows(update), /ManorCast v1\.1\.0 is available/, "and raises its row");
+    assert.match(renderAttentionRows(update), /mCast v1\.1\.0 is available/, "and raises its row");
   });
 });
 

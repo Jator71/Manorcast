@@ -296,7 +296,7 @@ describe("the class badge on a settings field", () => {
     };
     const html = generateCollapsibleSection(section, NO_CONTEXT);
 
-    assert.match(labelOf(html, "server-port"), /<span class="badge badge-restart" title="Takes effect after ManorCast restarts\.">Restart<\/span>/,
+    assert.match(labelOf(html, "server-port"), /<span class="badge badge-restart" title="Takes effect after mCast restarts\.">Restart<\/span>/,
       "the restart setting's label carries the restart badge and its title");
     assert.match(labelOf(html, "playback-stallThreshold"),
       /<span class="badge badge-next-stream" title="Takes effect for streams that start after the save\.">Next stream<\/span>/,
@@ -624,7 +624,7 @@ describe("POST /config/import - a file holding no settings", () => {
         const result = await invoke("post", "/config/import", { body: document });
 
         assert.equal(result.statusCode, 400);
-        assert.equal((result.body as { error: string }).error, "This file holds no ManorCast settings.");
+        assert.equal((result.body as { error: string }).error, "This file holds no mCast settings.");
         assert.equal((await readConfig()).config.recovery?.backoffJitter, 0, "the seeded setting stays in the file");
       });
     });
@@ -752,7 +752,7 @@ describe("the pending view of the gap", () => {
       [ { ...settingAt("server.port"), type: "integer" }, "Default: " + (5589).toLocaleString() ],
       [ settingAt("hdhr.enabled"), "Default: on" ],
       [ { ...settingAt("hdhr.enabled"), path: "channels.setupCompleted" }, "Default: off" ],
-      [ { ...settingAt("hdhr.friendlyName"), displayUnit: "seconds" }, "Default: ManorCast seconds" ],
+      [ { ...settingAt("hdhr.friendlyName"), displayUnit: "seconds" }, "Default: mCast seconds" ],
       [ settingAt("logging.httpLogLevel"), "Default: errors" ],
       [ settingAt("streaming.qualityPreset"), "Default: " + DEFAULT_PRESET.name ]
     ];
@@ -784,13 +784,13 @@ describe("the pending view of the gap", () => {
       const entry = pending.get("server.port");
 
       assert.deepEqual([...pending.keys()], ["server.port"], "the save leaves one setting pending");
-      assert.deepEqual(entry, { kind: "restart", path: "server.port", text: "Takes effect after ManorCast restarts. Running value: 5589." },
+      assert.deepEqual(entry, { kind: "restart", path: "server.port", text: "Takes effect after mCast restarts. Running value: 5589." },
         "the marker names the running value, not the saved one");
 
       const html = generateSettingsTabContent({ envOverrides: new Map(), pending });
 
       assert.equal(slotOf(html, "server.port"), "<div class=\"form-pending\" data-pending-path=\"server.port\" data-pending-kind=\"restart\">" +
-        "Takes effect after ManorCast restarts. Running value: 5589.</div>", "the pending field's slot is visible and holds the marker with its kind");
+        "Takes effect after mCast restarts. Running value: 5589.</div>", "the pending field's slot is visible and holds the marker with its kind");
       assert.equal(slotOf(html, "server.host"), "<div class=\"form-pending\" data-pending-path=\"server.host\" hidden></div>",
         "a field with nothing pending carries an empty hidden slot");
     });
@@ -829,7 +829,7 @@ describe("the pending view of the gap", () => {
 
     assert.deepEqual([...pending.values()], [
       { kind: "unrealized", path: "hls.maxSegments", text: "Saved, but not applied yet. Running value: 10. The next save retries it." },
-      { kind: "restart", path: "server.port", text: "Takes effect after ManorCast restarts. Running value: 5589." },
+      { kind: "restart", path: "server.port", text: "Takes effect after mCast restarts. Running value: 5589." },
       { kind: "unrealized", path: "streaming.frameRate", text: "Saved, but not applied yet. Running value: 60 fps. The next save retries it." }
     ]);
   });
@@ -999,7 +999,7 @@ describe("setupSettingsRoutes - validation handlers (invoked via Express stub)",
     const result = await invoke("post", "/config", { body: { streaming: { captureCodecs: "[\"xyz\"]" } } });
 
     assert.equal(result.statusCode, 400);
-    assert.equal((result.body as { errors: Record<string, string> }).errors["streaming.captureCodecs"], "Capture Codecs must hold only values ManorCast supports.");
+    assert.equal((result.body as { errors: Record<string, string> }).errors["streaming.captureCodecs"], "Capture Codecs must hold only values mCast supports.");
   });
 
   test("POST /config/import - returns 400 when body is not an object", async () => {

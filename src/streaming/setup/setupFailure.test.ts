@@ -187,7 +187,7 @@ describe("classifyTuneFailure - the failures that try the next source", () => {
     }
   });
 
-  test("a host name that does not exist, a refused or timed-out connection, a page wait's timeout and ManorCast's own time limit each try the next source " +
+  test("a host name that does not exist, a refused or timed-out connection, a page wait's timeout and mCast's own time limit each try the next source " +
     "and count against the source, named as one that did not start playing", () => {
 
     const failures = [ new Error("net::ERR_NAME_NOT_RESOLVED at https://stub.example/live"), new Error("net::ERR_CONNECTION_REFUSED at https://stub.example/live"),
@@ -309,7 +309,7 @@ describe("withSignInGuidance", () => {
 
     const message = withSignInGuidance("Failed to start stream.", "abc", "ABC");
 
-    assert.equal(message, "ABC needs login. Log in from the alert at the top of ManorCast's web page, or from this channel's login icon in the channel table. " +
+    assert.equal(message, "ABC needs login. Log in from the alert at the top of mCast's web page, or from this channel's login icon in the channel table. " +
       "Failed to start stream.");
   });
 

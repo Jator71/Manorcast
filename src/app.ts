@@ -428,11 +428,11 @@ async function listenMainServer(app: Express): Promise<Server> {
 
     if(error.code === "EADDRINUSE") {
 
-      LOG.error("Cannot start ManorCast: port %s on %s is already in use. Stop the conflicting service or choose a different port.",
+      LOG.error("Cannot start mCast: port %s on %s is already in use. Stop the conflicting service or choose a different port.",
         CONFIG.server.port, CONFIG.server.host);
     } else {
 
-      LOG.error("Failed to start the ManorCast HTTP server: %s.", formatError(error));
+      LOG.error("Failed to start the mCast HTTP server: %s.", formatError(error));
     }
 
     reject(error);
@@ -447,10 +447,10 @@ async function listenMainServer(app: Express): Promise<Server> {
     httpServer.removeListener("error", onBindError);
     httpServer.on("error", (error: NodeJS.ErrnoException): void => {
 
-      LOG.error("ManorCast HTTP server encountered a socket error: %s.", formatError(error));
+      LOG.error("mCast HTTP server encountered a socket error: %s.", formatError(error));
     });
 
-    LOG.info("ManorCast is now listening on %s:%s.", CONFIG.server.host, CONFIG.server.port);
+    LOG.info("mCast is now listening on %s:%s.", CONFIG.server.host, CONFIG.server.port);
 
     resolve(httpServer);
   });
@@ -769,9 +769,9 @@ export async function startServer(parsedArgs: ParsedArgs): Promise<void> {
 
   if(!ffmpegPath) {
 
-    LOG.error("FFmpeg is not available. ManorCast needs FFmpeg to encode the startup picture, to serve MPEG-TS streams and to encode capture audio where " +
+    LOG.error("FFmpeg is not available. mCast needs FFmpeg to encode the startup picture, to serve MPEG-TS streams and to encode capture audio where " +
       "Chrome has no AAC encoder.");
-    LOG.error("Install FFmpeg in the system PATH and start ManorCast again.");
+    LOG.error("Install FFmpeg in the system PATH and start mCast again.");
 
     process.exit(1);
   }
@@ -994,7 +994,7 @@ export function handleStartupFailure(error: unknown, deps: StartupFailureDeps = 
     return;
   }
 
-  LOG.error("ManorCast could not start: %s.", formatError(error));
+  LOG.error("mCast could not start: %s.", formatError(error));
 
   deps.exit(1);
 }

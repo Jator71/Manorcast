@@ -446,7 +446,7 @@ describe("system/upgrade: startUpgrade", () => {
     await ctx.flushAsync();
 
     assert.deepEqual(readQuestion(ctx), { act: "Upgrade", open: true, sentence: "There are 3 active streams. Upgrading will interrupt them.",
-      title: "Upgrade ManorCast?", wayOut: "Cancel" }, "the upgrade asks, naming the streams it would interrupt");
+      title: "Upgrade mCast?", wayOut: "Cancel" }, "the upgrade asks, naming the streams it would interrupt");
 
     await answerQuestion(ctx, "wayOut");
 
@@ -572,16 +572,16 @@ describe("system/upgrade: startUpgrade", () => {
 
       return { delays: ctx.evaluateJson("window.harnessDelays"), toasts: settled(ctx).toasts };
     };
-    const upgrading = { text: "Upgrading ManorCast...", type: "info" };
+    const upgrading = { text: "Upgrading mCast...", type: "info" };
 
     assert.deepEqual(await upgrade({ logPath: "upgrade-helper.log", message: "Running in the background.", success: true, willRestart: false }),
       { delays: [12000], toasts: [ upgrading, { text: "Running in the background. Helper log: upgrade-helper.log", type: "info" } ] },
       "a handed-off upgrade names its helper's log in an info that stays longer");
-    assert.deepEqual(readToastExits(ctx)[0], { leaving: false, text: "Upgrading ManorCast..." }, "and leaves the Upgrading toast standing, since the helper " +
+    assert.deepEqual(readToastExits(ctx)[0], { leaving: false, text: "Upgrading mCast..." }, "and leaves the Upgrading toast standing, since the helper " +
       "still runs the upgrade");
     assert.deepEqual(await upgrade({ message: "Upgraded here.", success: true, willRestart: false }),
       { delays: [8000], toasts: [ upgrading, { text: "Upgraded here.", type: "success" } ] }, "an upgrade that ran here shows the server's words as a success");
-    assert.deepEqual(readToastExits(ctx)[0], { leaving: true, text: "Upgrading ManorCast..." }, "and dismisses the Upgrading toast as the success shows");
+    assert.deepEqual(readToastExits(ctx)[0], { leaving: true, text: "Upgrading mCast..." }, "and dismisses the Upgrading toast as the success shows");
   });
 
   test("a refused upgrade, a thrown request and a restart wait that gives up each dismiss the Upgrading toast as their failure shows", async () => {
@@ -600,13 +600,13 @@ describe("system/upgrade: startUpgrade", () => {
 
       return readToastExits(ctx);
     };
-    const upgrading = { leaving: true, text: "Upgrading ManorCast..." };
+    const upgrading = { leaving: true, text: "Upgrading mCast..." };
 
     assert.deepEqual(await upgrade({ body: { error: "Disk full.", success: false } }), [ upgrading, { leaving: false, text: "Upgrade failed: Disk full." } ],
       "a refused upgrade dismisses the Upgrading toast as its failure shows");
     assert.deepEqual(await upgrade({ throws: true }), [ upgrading, { leaving: false, text: "Upgrade failed: The request failed." } ],
       "and so does a thrown request");
-    assert.deepEqual(await upgrade({ body: { success: true, willRestart: true } }), [ { leaving: false, text: "Upgrading ManorCast..." },
+    assert.deepEqual(await upgrade({ body: { success: true, willRestart: true } }), [ { leaving: false, text: "Upgrading mCast..." },
       { leaving: false, text: "Restarting server..." } ], "precondition: an upgrade that restarts the server holds its toast while the wait polls");
 
     await drivePolls(ctx, 30);
@@ -628,7 +628,7 @@ describe("system/upgrade: startUpgrade", () => {
     ctx.evaluate("window.harnessExports.startUpgrade()");
     await ctx.flushAsync();
 
-    assert.deepEqual(settled(ctx).toasts, [ { text: "Upgrading ManorCast...", type: "info" }, { text: "An upgrade is already running.", type: "info" } ],
+    assert.deepEqual(settled(ctx).toasts, [ { text: "Upgrading mCast...", type: "info" }, { text: "An upgrade is already running.", type: "info" } ],
       "the server's sentence shows alone, as information");
     assert.equal(readToastExits(ctx)[0]?.leaving, true, "and the Upgrading toast is dismissed as it shows");
   });
@@ -721,7 +721,7 @@ describe("system/outcome: a save or import outcome placed from the server's resp
       ctx.evaluate("window.harnessExports.cancelPendingRestart()");
 
       assert.deepEqual(settled(ctx), { reloads: 0, stored: null,
-        toasts: [{ text: "Restart cancelled. Settings marked Restart take effect after ManorCast restarts.", type: "info" }] }, "the cancel toasts in place");
+        toasts: [{ text: "Restart cancelled. Settings marked Restart take effect after mCast restarts.", type: "info" }] }, "the cancel toasts in place");
     });
 
   for(const [ title, members, stored ] of [
@@ -759,7 +759,7 @@ describe("system/outcome: a save or import outcome placed from the server's resp
 
     ctx.evaluate("window.harnessExports.cancelPendingRestart()");
 
-    assert.deepEqual(settled(ctx), { reloads: 1, stored: { message: "Restart cancelled. Settings marked Restart take effect after ManorCast restarts.",
+    assert.deepEqual(settled(ctx), { reloads: 1, stored: { message: "Restart cancelled. Settings marked Restart take effect after mCast restarts.",
       type: "info" }, toasts: [] }, "the cancel stores its sentence and reloads");
   });
 

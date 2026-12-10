@@ -81,7 +81,7 @@ export interface CreatePageWithCaptureOptions {
 
   // The bitrate mode the stream asks its captures for, the one its registry entry carries, so every capture a stream establishes, its tab replacements included,
   // asks for the mode the stream started with.
-  // ManorCast: the key of the channel the stream plays, which decides whether it captures on a dedicated-screen tuner. Omitted for an ad-hoc URL, which is Auto.
+  // mCast: the key of the channel the stream plays, which decides whether it captures on a dedicated-screen tuner. Omitted for an ad-hoc URL, which is Auto.
   readonly channelKey?: Nullable<string>;
 
   bitrateMode: VideoBitrateMode;
@@ -222,7 +222,7 @@ export interface CreatePageWithCaptureDeps {
   readonly installStreamPageLogging: typeof installStreamPageLogging;
   readonly openSharedWindowTab: typeof openSharedWindowTab;
 
-  // ManorCast: the dedicated-screen tuner pool a stream's page is opened in when it is on and has a free tuner. See src/manorcast/tuners.ts.
+  // mCast: the dedicated-screen tuner pool a stream's page is opened in when it is on and has a free tuner. See src/manorcast/tuners.ts.
   readonly openTunerPage: typeof openTunerPage;
   readonly reaffirmCaptureSurface: typeof reaffirmCaptureSurface;
   readonly startOverlayHandling: typeof startOverlayHandling;
@@ -339,7 +339,7 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
 
   options.signal.throwIfAborted();
 
-  // ManorCast: a dedicated-screen tuner when the pool is on and one is free, and PrismCast's shared window otherwise.
+  // mCast: a dedicated-screen tuner when the pool is on and one is free, and PrismCast's shared window otherwise.
   const page = (await deps.openTunerPage(settings.qualityPreset, options.channelKey ?? null)) ??
     await deps.openSharedWindowTab(browser, { deps: SHARED_WINDOW_TOPOLOGY });
 
@@ -524,7 +524,7 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
         throw error;
       }
 
-      LOG.info("Chrome refused to start the tab capture, and ManorCast's capture check %s, so the capture is retried once.",
+      LOG.info("Chrome refused to start the tab capture, and mCast's capture check %s, so the capture is retried once.",
         (verdict.kind === "captured") ? "passed" : "failed");
 
       return await establishPageWithCapture({ ...options, _refusalRetried: true }, deps, answered);

@@ -20,7 +20,7 @@ import assert from "node:assert/strict";
 // The installed launcher and the entry point its metadata records, with a launcher text carrying the metadata lines the matcher reads the entry point from.
 const LAUNCHER_PATH = "C:\\Users\\test\\.prismcast\\prismcast-service.ps1";
 const ENTRY_POINT = "C:\\Users\\test\\AppData\\Roaming\\npm\\node_modules\\prismcast\\dist\\index.js";
-const LAUNCHER_TEXT = "\uFEFF# ManorCast service launcher.\r\n# node: C:\\Program Files\\nodejs\\node.exe\r\n# entry: " + ENTRY_POINT + "\r\n";
+const LAUNCHER_TEXT = "\uFEFF# mCast service launcher.\r\n# node: C:\\Program Files\\nodejs\\node.exe\r\n# entry: " + ENTRY_POINT + "\r\n";
 
 /* A running service as the process table shows it: the launcher Task Scheduler started, the launcher's console host and the node it started. The console host
  * is the launcher's child ahead of node, so a matcher that took the launcher's first child would answer it.
@@ -152,14 +152,14 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
   test("install: writes the launcher .ps1 with BOM, registers the task, and starts it", async () => {
 
-    const launcherPath = "C:\\ProgramData\\ManorCast\\prismcast-service.ps1";
+    const launcherPath = "C:\\ProgramData\\mCast\\prismcast-service.ps1";
     const { calls, io, writes } = makeFakeIO({
 
       // PowerShell invocations during install carry full script bodies whose exact text depends on runtime data; keying them in a record would be brittle. The
       // wildcard execFile lets every powershell.exe call succeed uniformly while makeFakeIO records the call for sequence assertions below.
       execFile: execFileAlwaysSucceeds(),
       platform: "windows",
-      serviceFileDirectory: "C:\\ProgramData\\ManorCast",
+      serviceFileDirectory: "C:\\ProgramData\\mCast",
       serviceFilePath: launcherPath
     });
 
@@ -193,12 +193,12 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     // The ledger row: the register call's whole argv by exact equality against the lines written out above, so a line the composition drops, adds or
     // reorders fails it, as does a flag or a literal out of place. A first install has no launcher on disk, so no service is found and the PIDs are empty.
-    const launcherPath = "C:\\ProgramData\\ManorCast\\prismcast-service.ps1";
+    const launcherPath = "C:\\ProgramData\\mCast\\prismcast-service.ps1";
     const { calls, io } = makeFakeIO({
 
       execFile: execFileAlwaysSucceeds(),
       platform: "windows",
-      serviceFileDirectory: "C:\\ProgramData\\ManorCast",
+      serviceFileDirectory: "C:\\ProgramData\\mCast",
       serviceFilePath: launcherPath
     });
 
@@ -207,7 +207,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
     const registerCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
     assert.deepEqual(registerCall.args, [ ...POWERSHELL_PREFIX,
-      "& { " + REGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' 'C:\\ProgramData\\ManorCast\\prismcast-service.ps1' '' ''" ],
+      "& { " + REGISTER_SCRIPT_LINES.join("\n") + " } 'mCast' 'C:\\ProgramData\\mCast\\prismcast-service.ps1' '' ''" ],
     "the register call is the register script's lines and its literals, exactly");
   });
 
@@ -225,7 +225,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     assert.ok((launcherRead !== -1) && (launcherWrite !== -1), "the install read the launcher and wrote it");
     assert.ok(launcherRead < launcherWrite, "the installed launcher was read before the new one was written");
-    assert.ok(String(registerCall.args.at(-1)).endsWith(" } 'ManorCast' '" + LAUNCHER_PATH + "' '5200' '5100'"),
+    assert.ok(String(registerCall.args.at(-1)).endsWith(" } 'mCast' '" + LAUNCHER_PATH + "' '5200' '5100'"),
       "the register call carries the server's and the launcher's PIDs after the launcher path");
   });
 
@@ -239,7 +239,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
     const psCalls = calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe"));
 
     assert.equal(psCalls.length, 1, "the stop is one PowerShell run");
-    assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'ManorCast' '5200' '5100'" ],
+    assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'mCast' '5200' '5100'" ],
       "the stop call is the stop script's lines and its literals, exactly");
   });
 
@@ -251,7 +251,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     const stopCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
-    assert.deepEqual(stopCall.args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'ManorCast' '' ''" ],
+    assert.deepEqual(stopCall.args, [ ...POWERSHELL_PREFIX, "& { " + STOP_SCRIPT_LINES.join("\n") + " } 'mCast' '' ''" ],
       "the stop call is the stop script's lines with empty PIDs, exactly");
   });
 
@@ -267,7 +267,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     assert.equal(psCalls.length, 1, "the uninstall is one PowerShell run");
     assert.deepEqual(nthOf(psCalls, 0, "PowerShell call").args,
-      [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' '5200' '5100'" ],
+      [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'mCast' '5200' '5100'" ],
       "the unregister call is the unregister script's lines and its literals, exactly");
   });
 
@@ -279,7 +279,7 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
     const unregisterCall = nthOf(calls.filter((c) => (c.method === "execFile") && (c.args[0] === "powershell.exe")), 0, "PowerShell call");
 
-    assert.deepEqual(unregisterCall.args, [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'ManorCast' '' ''" ],
+    assert.deepEqual(unregisterCall.args, [ ...POWERSHELL_PREFIX, "& { " + UNREGISTER_SCRIPT_LINES.join("\n") + " } 'mCast' '' ''" ],
       "the unregister call is the unregister script's lines with empty PIDs, exactly");
   });
 
@@ -291,15 +291,15 @@ describe("createWindowsSchedulerGenerator (via getServiceGenerator on windows)",
 
       execFile: execFileAlwaysSucceeds(),
       platform: "windows",
-      serviceFileDirectory: "C:\\ProgramData\\ManorCast",
-      serviceFilePath: "C:\\ProgramData\\ManorCast\\prismcast-service.ps1"
+      serviceFileDirectory: "C:\\ProgramData\\mCast",
+      serviceFilePath: "C:\\ProgramData\\mCast\\prismcast-service.ps1"
     });
 
-    await getServiceGenerator(io)?.install(definitionFixture({ entryPoint: "C:\\Program Files\\ManorCast\\dist\\index.js" }));
+    await getServiceGenerator(io)?.install(definitionFixture({ entryPoint: "C:\\Program Files\\mCast\\dist\\index.js" }));
 
     const lines = firstOf(writes, "launcher write").content.split("\r\n");
 
-    assert.deepEqual(lines.filter((line) => line.startsWith("  ArgumentList = ")), ["  ArgumentList = '\"C:\\Program Files\\ManorCast\\dist\\index.js\"'"],
+    assert.deepEqual(lines.filter((line) => line.startsWith("  ArgumentList = ")), ["  ArgumentList = '\"C:\\Program Files\\mCast\\dist\\index.js\"'"],
       "the launcher carries one ArgumentList line, the entry point double-quoted inside the single-quoted literal");
   });
 

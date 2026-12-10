@@ -1,4 +1,4 @@
-/* ManorCast addition (not part of PrismCast).
+/* mCast addition (not part of PrismCast).
  *
  * tuners.test.ts: Unit tests for the dedicated-screen tuner pool, with Xvfb, Chrome and the main browser stood in for.
  */

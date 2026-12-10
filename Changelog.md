@@ -2,8 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-ManorCast is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
-entries below the ManorCast ones are HJD's, for the PrismCast releases ManorCast is built on.
+mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
+entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
+
+## 0.2.4 (2026-12-10)
+  * Change: ManorCast is now **mCast**, with a new logo (a faceted prism "m" with a broadcast signal) in the web interface, favicon, app icons and README.
+  * Change: the Docker image is now `ghcr.io/jator71/mcast` and the repository is `github.com/Jator71/mCast`. Point your compose file or Portainer stack at the new image; the old `ghcr.io/jator71/manorcast` image gets no further updates.
+  * Change: the CLI command is `mcast`. The old `manorcast` command still works.
+  * Your data carries over: the data folder stays `~/.manorcast` (`/root/.manorcast` in the container), the Docker volume keeps the name `manorcast-data`, and the `MANORCAST_*` environment variables keep their names.
 
 ## 0.2.3 (2026-12-10)
   * New: a Use dedicated tuner checkbox in each channel's edit dialog. A checked channel tries a dedicated-screen tuner first and uses the shared window when every tuner is busy; it is kept in channel export and import.

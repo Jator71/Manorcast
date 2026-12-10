@@ -670,7 +670,7 @@ describe("defaultExitSequenceDeps", () => {
   test("every default port but the exit and the latch is the function its own module exports", () => {
 
     assert.equal(defaultExitSequenceDeps.clock, systemClock, "the clock is the system clock");
-    assert.equal(defaultExitSequenceDeps.closeBrowser, closeTunersAndBrowser, "the browser close is ManorCast's, closing the tuners and then the browser");
+    assert.equal(defaultExitSequenceDeps.closeBrowser, closeTunersAndBrowser, "the browser close is mCast's, closing the tuners and then the browser");
     assert.equal(defaultExitSequenceDeps.closeMainServer, closeMainServer, "the server close is this module's own");
     assert.equal(defaultExitSequenceDeps.disposeBackgroundServices, disposeBackgroundServices, "the background disposal is this module's own");
     assert.equal(defaultExitSequenceDeps.flushHealthStateNow, flushHealthStateNow, "the health flush is the health module's own");

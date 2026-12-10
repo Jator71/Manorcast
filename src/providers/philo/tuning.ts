@@ -1,4 +1,4 @@
-/* Copyright(C) 2026, ManorCast contributors. Built on PrismCast, Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
+/* Copyright(C) 2026, mCast contributors. Built on PrismCast, Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
  *
  * tuning.ts: Philo guide channel selection.
  */
@@ -405,7 +405,7 @@ async function philoGuideStrategy(page: Page, profile: ChannelSelectionProfile, 
 
   if(!read) {
 
-    return { guideUnavailable: true, reason: "Philo's guide did not load. If Philo asks you to sign in, log in to Philo from ManorCast first.", success: false };
+    return { guideUnavailable: true, reason: "Philo's guide did not load. If Philo asks you to sign in, log in to Philo from mCast first.", success: false };
   }
 
   if(read.rows.length === 0) {

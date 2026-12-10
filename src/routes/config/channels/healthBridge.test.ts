@@ -429,7 +429,7 @@ describe("installHealthBridge", () => {
     }
   });
 
-  test("a change naming a source whose channel was deleted while ManorCast runs patches no row and throws nothing, where its channel's row patched before", async () => {
+  test("a change naming a source whose channel was deleted while mCast runs patches no row and throws nothing, where its channel's row patched before", async () => {
 
     const clock = new TestClock();
     const captured: { event: string; data: unknown }[] = [];
@@ -467,7 +467,7 @@ describe("installHealthBridge", () => {
     }
   });
 
-  test("a band's lapse naming a source whose channel was deleted while ManorCast runs patches no row and throws nothing, though the lapse fires", async () => {
+  test("a band's lapse naming a source whose channel was deleted while mCast runs patches no row and throws nothing, though the lapse fires", async () => {
 
     const clock = new TestClock();
     const captured: { event: string; data: unknown }[] = [];

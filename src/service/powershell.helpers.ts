@@ -8,7 +8,7 @@
 // The console break's C# source, line for line.
 export const CONSOLE_BREAK_SOURCE_LINES: readonly string[] = [
   "using System.Runtime.InteropServices;",
-  "public static class ManorCastConsoleBreak {",
+  "public static class mCastConsoleBreak {",
   "  private const uint AllConsoleProcesses = 0;",
   "  private const uint CtrlBreakEvent = 1;",
   "  private delegate bool ConsoleCtrlHandler(uint ctrlType);",
@@ -32,7 +32,7 @@ export const GRACEFUL_TASK_STOP_LINES: readonly string[] = [
   "  try {",
   "    Add-Type -TypeDefinition '" + CONSOLE_BREAK_SOURCE_LINES.join(" ") + "' -ErrorAction Stop",
   "    $serverParent = (Get-CimInstance Win32_Process -Filter ('ProcessId = ' + $ServerPid) -ErrorAction SilentlyContinue).ParentProcessId",
-  "    if(($serverParent -eq $LauncherPid) -and [ManorCastConsoleBreak]::Send([uint32]$ServerPid)) {",
+  "    if(($serverParent -eq $LauncherPid) -and [mCastConsoleBreak]::Send([uint32]$ServerPid)) {",
   "      try { Wait-Process -Id $ServerPid -Timeout 120 -ErrorAction SilentlyContinue } catch {}",
   "    }",
   "  } catch {}",

@@ -44,7 +44,7 @@ describe("timeoutSignal", () => {
     assert.equal(clock.pending, 0, "the one-shot leaves the timeline when it fires");
   });
 
-  test("aborts with a default error naming the duration when no reason is supplied, a time limit of ManorCast's own", () => {
+  test("aborts with a default error naming the duration when no reason is supplied, a time limit of mCast's own", () => {
 
     const clock = new TestClock();
     const timeout = timeoutSignal(250, { clock });
