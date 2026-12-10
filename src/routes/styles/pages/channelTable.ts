@@ -150,7 +150,8 @@ export function generateChannelTableStyles(): string {
 
     // A run of service icons, the Services link's and a Sources cell's after its first source, its gap smaller than its container's so the run reads as one
     // group. Inside the link alone the icons draw at the size of the link's own icon, and a generic icon there takes the link's text color.
-    ".services-link-icons, .sources-cell-icons { display: inline-flex; align-items: center; gap: 4px; }",
+    ".services-link-icons { display: inline-flex; align-items: center; gap: 4px; }",
+    ".sources-cell-pills { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }",
     ".services-link-icons ." + SERVICE_ICON_TILE_CLASS + ", .services-link-icons ." + SERVICE_ICON_CLASSES.regular.icon + " { height: 14px; width: 14px; }",
     ".btn .provider-generic-icon { color: inherit; }",
 

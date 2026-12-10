@@ -7,6 +7,7 @@
  * through the palette's own conversion, resolveThemeColor and oklchToSrgb.
  */
 
+import { SOURCE_COLORS } from "./sourcePill.shared.ts";
 import { THEME_COLORS, generateThemeStyles, oklchToSrgb, resolveThemeColor } from "./theme.ts";
 import { describe, test } from "node:test";
 import { BADGE_VARIANTS } from "./components.shared.ts";
@@ -369,7 +370,8 @@ describe("generateThemeStyles", () => {
       ...over("--text-danger", stacks.dangerText, 4.5), ...over("--text-danger", stacks.dangerIcon, 3),
       ...over("--icon-healthy", stacks.healthyIcon, 3), ...over("--icon-attention", stacks.attentionIcon, 3),
       ...[ "--status-success-text", "--status-error-text" ].flatMap((foreground) => over(foreground, stacks.statusWords, 4.5)),
-      ...over("--status-success-text", stacks.successDisc, 3), ...over("--status-error-text", stacks.errorDisc, 3)
+      ...over("--status-success-text", stacks.successDisc, 3), ...over("--status-error-text", stacks.errorDisc, 3),
+      ...SOURCE_COLORS.flatMap((name) => over("--source-" + name, [ [card], [tableHover], [ card, "--surface-quiet" ] ], 4.5))
     ];
 
     assert.ok(fills.length > 3, "the interactive fills and their hovers are read from the model");

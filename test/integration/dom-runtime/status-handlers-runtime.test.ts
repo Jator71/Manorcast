@@ -1824,7 +1824,7 @@ describe("status/handlers: the sources a stream tried (renderStreamsTable and ha
       const pill = ctx.document.querySelector(".stream-row[data-id=\"channel\"] .stream-info .stream-via.source-pill");
 
       assert.ok(pill, "the source plays as a capsule naming it");
-      assert.equal(pill.textContent, "YouTube TV", "the capsule names the source");
+      assert.equal(pill.textContent, "YTTV", "the capsule names the source by its short name");
       assert.equal(pill.getAttribute("title"), "via YouTube TV", "the via words its hover title");
       assert.equal(ctx.document.querySelectorAll(".stream-row[data-id=\"adhoc\"] .stream-via").length, 0,
         "a site with no saved icon shows none, since a guess could fail");

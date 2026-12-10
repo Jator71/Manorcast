@@ -25,6 +25,7 @@ import { parseMarkup, placeMarkup } from "../kit/dom.ts";
 import type { processServiceDisplays, serviceIconHtml } from "../kit/render.ts";
 import type { DurationOptions } from "../../utils/rules/words.shared.ts";
 import { HEALTH_ATTRIBUTE } from "../../routes/kit/theme.shared.ts";
+import { renderSourcePill } from "../../routes/kit/sourcePill.shared.ts";
 import type { HealthState } from "../../routes/root/overview/overview.shared.ts";
 import { LOGIN_ALERT_MENU } from "../../routes/root/loginAlert.shared.ts";
 import { MAIN_TAB_GROUP } from "../../routes/root/tabGroups.shared.ts";
@@ -787,7 +788,7 @@ function renderStreamsTable(ctx: HandlerContext): void {
     const siteLabel = streamSiteText(s);
     const via = played ? { domain: played.icon.domain, iconUrl: played.icon.iconUrl ?? "", label: played.label } :
       (s.siteIcon?.iconUrl ? { domain: s.siteIcon.domain, iconUrl: s.siteIcon.iconUrl, label: siteLabel } : null);
-    const sourceIcon = via ? html("<span class=\"stream-via source-pill\" title=\"", escapeHtml("via " + via.label), "\">", escapeHtml(via.label), "</span>") : "";
+    const sourceIcon = via ? renderSourcePill(via.label, { className: "stream-via", title: "via " + via.label }) : "";
     const fallbackLine = fallbackText ? html("<div class=\"stream-fallback\" title=\"", escapeHtml(fallbackText), "\">", escapeHtml(fallbackText), "</div>") : "";
 
     // The show, the running time and the clients each stand in a cell of their own, so a phone's width wraps them onto a line under the channel's name.
