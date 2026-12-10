@@ -14,6 +14,7 @@ import { STREAM_INIT_TIMEOUT_MESSAGE, captureLock, retireRawStream } from "./cap
 import { computeDirectTuneKind, establishChannelPlayback, establishmentBudgetMs } from "./channelPlayback.ts";
 import { emulateCaptureSurface, installActivationHeal, reaffirmCaptureSurface } from "../../browser/window/surfaceEmulation.ts";
 import { frameRateFloorFor, keyFrameIntervalSecondsFor, shedBoundFramesFor } from "../codec.ts";
+import { hostVideoSetting, readVideoEncoderChoice } from "../../manorcast/videoEncoder.ts";
 import { getCurrentBrowser, noteBrowserCaptureImpaired } from "../../browser/chrome/browserAccess.ts";
 import { installStreamPageLogging, registerManagedPage, unregisterManagedPage } from "../../browser/window/managedPages.ts";
 import { invalidateDirectUrl, resolveDirectUrl } from "../../browser/tuning/channelSelection.ts";
@@ -391,6 +392,9 @@ async function establishPageWithCapture(options: CreatePageWithCaptureOptions, d
       minFrameRate: frameRateFloorFor(settings.frameRate),
       shedBoundFrames: shedBoundFramesFor(settings.frameRate),
       videoBitsPerSecond: settings.videoBitsPerSecond,
+
+      // mCast: MANORCAST_VIDEO_ENCODER=vaapi (or x264) has the host encode the video, from the tab's frames sent uncompressed.
+      ...hostVideoSetting(readVideoEncoderChoice()),
 
       /* The dimension bounds hold the track to exactly the surface emulateCaptureSurface declared on this page, the one the stream carries, so the encoder is
        * constrained to the dimensions the page was emulated at, on its first capture and on every tab replacement alike.

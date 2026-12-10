@@ -14,6 +14,7 @@ export { getCaptureExtension, launchWithCaptureExtension } from "./launch/launch
 export type { CaptureBrowser, CaptureExtension, LaunchPort } from "./launch/launcher.ts";
 export type { CaptureControl, CaptureServer } from "./launch/server.ts";
 export type { HostAudioChild, HostAudioSpawn, HostAudioSpawnOptions } from "./hostAudio.ts";
+export type { HostVideoChild, HostVideoSpawn, HostVideoSpawnOptions } from "./hostVideo.ts";
 export type { CaptureStream, StartTabCaptureOptions } from "./recording.ts";
 export type { CaptureHost, CaptureWorker, DocumentReply, DocumentRequest, HardwareSupport, HardwareSupportQuery, Hello, HostAddress, HostClockReading,
   RecordingSettings, ResolvedEncoder, SampleFrameLayout, StartReply, SupportReply, VideoBitrateMode, VideoClockMethod, VideoConstraints } from "./protocol.ts";

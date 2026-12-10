@@ -100,6 +100,11 @@ RUN sed -i 's/^Components: main$/Components: main contrib non-free non-free-firm
     vainfo \
     && rm -rf /var/lib/apt/lists/*
 
+# Debian's FFmpeg has the h264_vaapi encoder that the bundled FFmpeg lacks. MANORCAST_VIDEO_ENCODER=vaapi sends captured frames through it so the Intel GPU
+# encodes the video even where Chrome's own VA-API encoder never starts.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 # mCast is not published to npm: build this source tree and install the packed result globally.
 COPY . /tmp/mcast-src
 RUN cd /tmp/mcast-src \

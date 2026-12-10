@@ -96,6 +96,10 @@ export interface RecordingSettings {
   readonly tabId: number;
   readonly videoBitsPerSecond: number;
   readonly videoConstraints: VideoConstraints;
+
+  // mCast: set when the host encodes the video, so the recording worker sends the tab's frames uncompressed instead of encoding them with WebCodecs: "gpu" for
+  // FFmpeg on the GPU through VA-API, "cpu" for FFmpeg's libx264. Absent, the worker encodes the video itself.
+  readonly hostVideo?: "cpu" | "gpu";
 }
 
 /**
@@ -160,6 +164,7 @@ export interface SampleFrameLayout {
     readonly videoDescription: 3;
     readonly videoGap: 7;
     readonly videoRate: 10;
+    readonly videoRaw: 12;
     readonly videoSample: 1;
   };
   readonly payloadLengthOffset: 16;

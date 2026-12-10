@@ -17,6 +17,8 @@
  * establishment's question, settled by its capture probe, so this layer holds no retry policy of its own.
  */
 
+import type { HostVideoChild, HostVideoSpawn } from "../../capture/index.ts";
+import { readVideoEncoderChoice, spawnHostVideoEncoder } from "../../manorcast/videoEncoder.ts";
 import type { CaptureStream, HostAudioChild, HostAudioSpawn, HostAudioSpawnOptions, RecordingSettings } from "../../capture/index.ts";
 import { LOG, formatError, formatProseDuration, resolveFFmpegPath, spawnAacEncoder, startTimer } from "../../utils/index.ts";
 import { getCaptureExtension, startTabCapture } from "../../capture/index.ts";
@@ -45,6 +47,9 @@ export interface TabCaptureDeps {
   readonly getCaptureExtension: typeof getCaptureExtension;
   readonly identifyTab: typeof identifyTab;
   readonly spawnAudioEncoder: HostAudioSpawn;
+
+  // mCast: the host's video encoder, which a recording whose settings ask the host to encode its video starts at its first frame.
+  readonly spawnVideoEncoder?: HostVideoSpawn;
   readonly startTabCapture: typeof startTabCapture;
 }
 
@@ -98,6 +103,12 @@ export const defaultTabCaptureDeps: TabCaptureDeps = {
   identifyTab,
   spawnAudioEncoder: async (options: HostAudioSpawnOptions): Promise<HostAudioChild> => spawnAacEncoder({ ...options,
     ffmpegBin: (await resolveFFmpegPath()) ?? "ffmpeg" }),
+  spawnVideoEncoder: async ({ bitrate, bitrateMode, frameRate, keyFrameIntervalUs, ...layout }): Promise<HostVideoChild> => {
+
+    const choice = readVideoEncoderChoice();
+
+    return spawnHostVideoEncoder((choice === "chrome") ? "vaapi" : choice, { bitrate, bitrateMode, frameRate, keyFrameIntervalUs }, layout);
+  },
   startTabCapture
 };
 
@@ -134,7 +145,8 @@ export async function acquireCaptureStream(page: Page, options: CaptureStreamOpt
 
   try {
 
-    stream = await deps.startTabCapture({ ...capture, clock, settings: { ...options, tabId }, signal, spawnAudioEncoder: deps.spawnAudioEncoder });
+    stream = await deps.startTabCapture({ ...capture, clock, settings: { ...options, tabId }, signal, spawnAudioEncoder: deps.spawnAudioEncoder,
+      ...(deps.spawnVideoEncoder ? { spawnVideoEncoder: deps.spawnVideoEncoder } : {}) });
   } catch(error) {
 
     /* Every rejection of the start becomes this acquisition's verdict here, normalized where it crosses from the browser, so a refusal that arrives as a bare

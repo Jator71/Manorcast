@@ -6,7 +6,9 @@ mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
 ## 0.2.8 (2026-12-10)
-  * Fix: captures above 30 fps now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses any frame rate over 30, so a 60 fps capture fell back to the CPU even after 0.2.7. mCast now configures the GPU encoder at 30 fps and still hands it every frame the page delivers, with the bitrate scaled so the stream keeps the bitrate you set. The startup hardware check asks at 30 fps too, so the "WebCodecs encoder refuses H.264" warning no longer appears on a working GPU.
+  * New: `MANORCAST_VIDEO_ENCODER=vaapi` encodes captured video on the Intel GPU through FFmpeg's `h264_vaapi` (low-power mode), for hosts where Chrome's own VA-API encoder never starts, which shows as empty encode and decode lists under Video Acceleration Information in chrome://gpu. Chrome still captures the tab and its audio. The tab's frames go to the host uncompressed and FFmpeg encodes them on the render node (`/dev/dri/renderD128`, or `MANORCAST_VAAPI_DEVICE`). `x264` does the same on the CPU through libx264. The default, `chrome`, keeps Chrome's encoder. The image now includes Debian's FFmpeg, which has VA-API.
+  * New: `MANORCAST_CHROME_GL` and `MANORCAST_CHROME_FLAGS` add Chrome switches from the stack, for trying GPU settings without rebuilding the image.
+  * Change: when Chrome's own GPU encoder works, captures above 30 fps stay on it. Chrome caps its Linux VA-API encoder at 30 fps, so mCast configures it at 30 and still hands it every frame.
 
 ## 0.2.7 (2026-12-10)
   * Fix: captures now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses a variable bitrate by default, so every capture asked for one and quietly fell back to the CPU. mCast now asks the GPU for a constant bitrate before it falls back to the CPU, and the container image turns on Chrome's `ChromeOSHWVBREncoding` switch so the GPU can hold a variable bitrate too.

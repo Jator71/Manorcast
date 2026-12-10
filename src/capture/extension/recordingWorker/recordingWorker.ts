@@ -32,6 +32,7 @@ import type { HardwareSupport, HardwareSupportQuery, RecordingSettings } from ".
 import type { RecordingReply, RecordingRequest } from "./contract.ts";
 import type { ResolvedVideoEncoderConfig, VideoEncoding } from "./encoder/video.ts";
 import { hardwareCappedCapture, isVideoCaptureSupported, resolveVideoEncoderConfig, startVideoEncoding } from "./encoder/video.ts";
+import { startRawVideo } from "./encoder/rawVideo.ts";
 import { resolveAudioPlan, startAudioEncoding } from "./encoder/audio.ts";
 import type { SampleFrameWriter } from "./encoder/frames.ts";
 import { createSampleFrameWriter } from "./encoder/frames.ts";
@@ -55,7 +56,7 @@ interface PreparedRecording {
 
   readonly audioPlan: AudioPlan;
   readonly pair: ClockPair;
-  readonly resolved: ResolvedVideoEncoderConfig;
+  readonly resolved: ResolvedVideoEncoderConfig | null;
   readonly settings: RecordingSettings;
   readonly writer: SampleFrameWriter;
 }
@@ -115,7 +116,13 @@ async function openSocket({ index, port, token }: { index: number; port: string;
  * accepts.
  * @throws When the platform refuses the video encoder's configuration, naming the refused codec.
  */
-async function resolveEncoderConfig(settings: RecordingSettings): Promise<{ audioPlan: AudioPlan; resolved: ResolvedVideoEncoderConfig }> {
+async function resolveEncoderConfig(settings: RecordingSettings): Promise<{ audioPlan: AudioPlan; resolved: ResolvedVideoEncoderConfig | null }> {
+
+  // mCast: a recording whose host encodes the video configures no video encoder here.
+  if(settings.hostVideo !== undefined) {
+
+    return { audioPlan: await resolveAudioPlan(settings.audioBitsPerSecond), resolved: null };
+  }
 
   const { maxHeight: height, maxWidth: width } = settings.videoConstraints.mandatory;
   const [ resolved, audioPlan ] = await Promise.all([ resolveVideoEncoderConfig({ bitrate: settings.videoBitsPerSecond, codec: settings.codec,
@@ -269,7 +276,9 @@ function feed({ audio, video }: Extract<RecordingRequest, { type: "feed" }>): vo
       }
     };
 
-    videoEncoding = startVideoEncoding({ config: resolved.config, encodeRateCap: resolved.encodeRateCap, keyFrameIntervalUs: settings.keyFrameIntervalUs,
+    // mCast: a recording whose host encodes the video sends the tab's frames uncompressed, and the host's encoder is the GPU.
+    videoEncoding = !resolved ? startRawVideo({ onError: fail, onFirstFrame: (timestampUs: number) => { arrive("video", timestampUs); }, readable: video,
+      shedBoundFrames: settings.shedBoundFrames, writer }) : startVideoEncoding({ config: resolved.config, encodeRateCap: resolved.encodeRateCap, keyFrameIntervalUs: settings.keyFrameIntervalUs,
       minFrameRate: settings.minFrameRate, requestedFrameRate: settings.frameRate, targetBitrate: settings.videoBitsPerSecond,
       onError: fail, onFirstFrame: (timestampUs: number) => { arrive("video", timestampUs); }, readable: video, shedBoundFrames: settings.shedBoundFrames, writer });
     audioEncoding = startAudioEncoding({ onError: fail, onFirstData: (timestampUs: number) => { arrive("audio", timestampUs); }, plan: audioPlan, readable: audio,
@@ -284,7 +293,9 @@ function feed({ audio, video }: Extract<RecordingRequest, { type: "feed" }>): vo
       }
 
       startedPosted = true;
-      post({ encoder: startedEncoder({ audio: audioPlan, step: resolved.step }), type: "started" });
+      post({ encoder: resolved ? startedEncoder({ audio: audioPlan, step: resolved.step }) : { audio: audioPlan, bitrateMode: settings.bitrateMode,
+        hardware: settings.hostVideo === "gpu" },
+        type: "started" });
     });
   } catch(error) {
 
