@@ -260,7 +260,12 @@ describe("TunerPool", () => {
 
     let stamp = 5;
     const copies: string[] = [];
-    const ports = makePorts({ copyLogins: (dir: string): number => { copies.push(dir); return stamp; }, loginStamp: (): number => stamp });
+    const ports = makePorts({ copyLogins: (dir: string): number => {
+
+      copies.push(dir);
+
+      return stamp;
+    }, loginStamp: (): number => stamp });
     const pool = new TunerPool(readTunerPoolSettings({ MANORCAST_TUNERS: "1" }), ports);
 
     (await pool.acquire(SIZE))?.release();

@@ -578,9 +578,11 @@ export function generateChannelEditor(key: string, profiles: readonly ProfileInf
 
     channelNumberValue: channel.channelNumber ? String(channel.channelNumber) : "",
     customizedFields,
+    dedicatedTuner: channel.dedicatedTuner === true,
     defaults: isOverride ? {
 
       channelNumber: resetValueOf(customizations, "channelNumber"),
+      dedicatedTuner: resetValueOf(customizations, "dedicatedTuner"),
       forceCapture: resetValueOf(customizations, "forceCapture"),
       guideTitle: resetValueOf(customizations, "guideTitle"),
       hdhrEnabled: resetValueOf(customizations, "hdhrEnabled"),

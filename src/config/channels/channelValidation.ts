@@ -392,6 +392,11 @@ export function validateImportedChannels(data: unknown, isKnownProfile: (name: s
       channel.forceCapture = true;
     }
 
+    if(channelData["dedicatedTuner"] === true) {
+
+      channel.dedicatedTuner = true;
+    }
+
     // Validate optional channelNumber field (range and type).
     if(channelData["channelNumber"] !== undefined) {
 

@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 ManorCast is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the ManorCast ones are HJD's, for the PrismCast releases ManorCast is built on.
 
-## Unreleased
+## 0.2.3 (2026-12-10)
+  * New: a Use dedicated tuner checkbox in each channel's edit dialog. A checked channel tries a dedicated-screen tuner first and uses the shared window when every tuner is busy; it is kept in channel export and import.
+  * Change: a channel captures in the shared window unless its Use dedicated tuner box is checked or the Dedicated-Screen Channels setting names it (e.g. `espn*`). The Shared-Window Channels setting and Auto are gone.
   * New: 35 more Philo channels in the built-in catalog, Philo as their source: Nickelodeon, Nick Jr., Nicktoons, TeenNick, Love Nature, Paws & Claws, The Pet Collective, Discovery Family, Crime + Investigation, Military History, MeTV, MeTV+, MeTV Toons, H&I, Start TV, Story Television, Catchy Comedy, getTV, FETV, INSP, Great American Family, Great American Faith & Living, Pop TV, TV One, Cleo TV, aspireTV, UPtv, Logo, MTV Live, Dabl, AccuWeather Network, Law & Crime, EarthxTV, Tastemade and QVC.
 
 ## 0.2.2 (2026-12-09)

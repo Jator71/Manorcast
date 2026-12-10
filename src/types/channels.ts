@@ -41,6 +41,10 @@ export interface ChannelIdentity {
   // stored in user config when explicitly enabled (sparse storage).
   forceCapture?: boolean;
 
+  // ManorCast: whether this channel tries a dedicated-screen tuner first, falling back to the shared window when none is free. When absent, the channel captures
+  // in the shared window unless the Dedicated-Screen Channels setting names it. Only stored when explicitly enabled (sparse storage).
+  dedicatedTuner?: boolean;
+
   // Human-readable title for electronic program guide display. When set, this value is emitted as the tvg-name attribute in the M3U playlist instead of the
   // channel name. Useful for channels without EPG data (e.g., static page channels) where the channel name alone doesn't describe the content.
   guideTitle?: string;
@@ -206,7 +210,7 @@ export type ResolvedChannelMap = Record<string, ResolvedChannel>;
  * overrides. Adding a field to ChannelIdentity without listing it here is a compile error via the exhaustiveness check below.
  */
 export const CHANNEL_IDENTITY_KEYS = [
-  "channelNumber", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "pacificStationId", "stationId", "tags", "tvgShift"
+  "channelNumber", "dedicatedTuner", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "pacificStationId", "stationId", "tags", "tvgShift"
 ] as const;
 
 /**
@@ -242,7 +246,7 @@ const _partitionCompleteness: [_ChannelKeyExhaustiveness] extends [never] ? true
  * The `satisfies` constraint guarantees every entry is in CHANNEL_IDENTITY_KEYS - this array can never include a field that isn't structurally identity.
  */
 export const DELTA_ELIGIBLE_IDENTITY_KEYS = [
-  "channelNumber", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "stationId", "tags", "tvgShift"
+  "channelNumber", "dedicatedTuner", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "name", "stationId", "tags", "tvgShift"
 ] as const satisfies readonly typeof CHANNEL_IDENTITY_KEYS[number][];
 
 /**
@@ -390,6 +394,9 @@ export interface ChannelDelta {
 
   // Override forcing screen capture, or null to clear the value. When true, the channel skips native HLS extraction entirely.
   forceCapture?: Nullable<boolean>;
+
+  // Override trying a dedicated-screen tuner first, or null to clear the value.
+  dedicatedTuner?: Nullable<boolean>;
 
   // Override for guide title, or null to clear the value.
   guideTitle?: Nullable<string>;

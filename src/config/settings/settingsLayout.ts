@@ -72,7 +72,7 @@ const SETTINGS_SECTIONS: readonly { readonly displayName: string; readonly id: s
 
     displayName: "Dedicated-screen tuners",
     id: "tuners",
-    paths: [ "playback.dedicatedChannels", "playback.sharedChannels" ],
+    paths: ["playback.dedicatedChannels"],
     subtab: SETTINGS_TAB.id
   },
   {
