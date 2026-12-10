@@ -11,8 +11,12 @@
  */
 
 import { RATE_RETUNE_MIN_DELTA, RATE_WINDOW_US, deliveredFrameRate, videoInputGapUs } from "./video.ts";
-import type { SampleFrameWriter } from "./frames.ts";
+import type { RawVideoFrame, SampleFrameWriter } from "./frames.ts";
 import type { VideoEncoding } from "./video.ts";
+
+// The most frames whose copies run at once. A copy out of GPU memory can take most of a 60 fps frame's interval, and the track processor drops a frame nobody
+// reads in time, so reading each frame only after the last one's copy finished could cap the delivered rate below the page's.
+const COPIES_IN_FLIGHT = 3;
 
 /**
  * The codes the key byte of an uncompressed frame carries for its pixel format. The host's encoder maps each to FFmpeg's pixel format name.
@@ -90,44 +94,55 @@ export function startRawVideo(options: StartRawVideoOptions): VideoEncoding {
     }
   };
 
-  // Copies one frame out and hands it to the writer, or sheds it while the socket is backed up or its format has no code.
-  const take = async (frame: VideoFrame): Promise<void> => {
+  // Starts copying one frame out, or sheds it while the socket is backed up or its format has no code. The frame is closed once its copy is done.
+  const take = async (frame: VideoFrame): Promise<RawVideoFrame | null> => {
 
-    if(lastUs === null) {
+    try {
 
-      onFirstFrame(frame.timestamp);
+      if(lastUs === null) {
+
+        onFirstFrame(frame.timestamp);
+      }
+
+      const gapUs = videoInputGapUs(lastUs, frame.timestamp);
+
+      if(gapUs > 0) {
+
+        writer.sendVideoGap(gapUs);
+      }
+
+      lastUs = frame.timestamp;
+      measure(frame.timestamp, gapUs > 0);
+
+      const format = frame.format ? RAW_VIDEO_FORMATS[frame.format] : undefined;
+      const width = frame.visibleRect?.width ?? frame.displayWidth;
+      const height = frame.visibleRect?.height ?? frame.displayHeight;
+      const size = frame.allocationSize();
+
+      if(stopped || (format === undefined) || (writer.unsentBytes() > (size * shedBoundFrames))) {
+
+        return null;
+      }
+
+      const data = new Uint8Array(size);
+
+      await frame.copyTo(data);
+
+      return { data, format, height, timestampUs: frame.timestamp, width };
+    } finally {
+
+      frame.close();
     }
+  };
 
-    const gapUs = videoInputGapUs(lastUs, frame.timestamp);
+  const send = (raw: RawVideoFrame | null): void => {
 
-    if(gapUs > 0) {
-
-      writer.sendVideoGap(gapUs);
-    }
-
-    lastUs = frame.timestamp;
-    measure(frame.timestamp, gapUs > 0);
-
-    const format = frame.format ? RAW_VIDEO_FORMATS[frame.format] : undefined;
-    const width = frame.visibleRect?.width ?? frame.displayWidth;
-    const height = frame.visibleRect?.height ?? frame.displayHeight;
-    const size = frame.allocationSize();
-
-    if(stopped || (format === undefined) || (writer.unsentBytes() > (size * shedBoundFrames))) {
+    if(!raw || stopped) {
 
       return;
     }
 
-    const data = new Uint8Array(size);
-
-    await frame.copyTo(data);
-
-    if(stopped) {
-
-      return;
-    }
-
-    writer.sendVideoRaw({ data, format, height, timestampUs: frame.timestamp, width });
+    writer.sendVideoRaw(raw);
 
     if(!sentFirst) {
 
@@ -136,7 +151,11 @@ export function startRawVideo(options: StartRawVideoOptions): VideoEncoding {
     }
   };
 
+  // Reads frames while earlier copies are still in flight, up to COPIES_IN_FLIGHT of them, so a slow copy out of GPU memory never holds the track's next frame
+  // back. Each frame is sent only after every frame before it, so frames go out in order.
   const pump = async (): Promise<void> => {
+
+    const inFlight: Promise<void>[] = [];
 
     for(;;) {
 
@@ -145,16 +164,22 @@ export function startRawVideo(options: StartRawVideoOptions): VideoEncoding {
 
       if(done) {
 
+        // eslint-disable-next-line no-await-in-loop -- the stream's end waits for the copies still in flight.
+        await Promise.all(inFlight);
+
         return;
       }
 
-      try {
+      const sent = Promise.all([ inFlight.at(-1), take(value) ]).then(([ , raw ]) => { send(raw); });
 
-        // eslint-disable-next-line no-await-in-loop -- each frame is copied out before the next is read, so frames go out in order.
-        await take(value);
-      } finally {
+      // Marks the chain handled: its failure reaches the pump through the await below or through the next frame's chain.
+      sent.catch(() => { /* Surfaced by the pump. */ });
+      inFlight.push(sent);
 
-        value.close();
+      if(inFlight.length >= COPIES_IN_FLIGHT) {
+
+        // eslint-disable-next-line no-await-in-loop -- bounds the copies in flight.
+        await inFlight.shift();
       }
     }
   };
