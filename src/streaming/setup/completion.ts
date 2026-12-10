@@ -25,6 +25,7 @@ import { emitCurrentSystemStatus } from "../systemStatus.ts";
 import { formatCaptureCodecLabel } from "../codec.shared.ts";
 import { noteStreamEstablished } from "../../config/services/demotion.ts";
 import { readTuneLink } from "../../browser/signIn/linkReading.ts";
+import { readPageTuner } from "../../manorcast/pageTuner.ts";
 import { recordTuneStarted } from "../tuneHistory.ts";
 import { resolveChannelLogo } from "../../config/channels/logos.ts";
 import { startNativeProxy } from "./nativeUpgrade.ts";
@@ -267,6 +268,7 @@ export async function completeStreamSetup(options: CompleteStreamSetupOptions, d
         sourceAttempts: projectSourceAttempts(options.entry.sourceAttempts),
         startTime: options.entry.startTime,
         streamingMode,
+        tuner: (streamingMode === "capture") ? readPageTuner(setup.page) : null,
         url: setup.url
       }));
       recordTuneStarted({ channel: channelName, name: channel?.name, serviceName: setup.serviceName, startedAt: options.entry.startTime, streamId: numericStreamId });

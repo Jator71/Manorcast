@@ -6,6 +6,7 @@
 import { LOG, formatError } from "../utils/index.ts";
 import { TunerPool, readTunerPoolSettings } from "./tuners.ts";
 import { captureModeFor } from "./captureMode.ts";
+import { recordPageTuner } from "./pageTuner.ts";
 import { closeBrowser, getBrowserInstance } from "../browser/chrome/browserAccess.ts";
 import type { Nullable } from "../types/index.ts";
 import type { Page } from "puppeteer-core";
@@ -89,6 +90,7 @@ export async function openTunerPage(qualityPreset: string, channelKey: Nullable<
 
     const page = await tuners.openPage(lease);
 
+    recordPageTuner(page, lease.index + 1);
     LOG.info("Capturing on dedicated-screen tuner %d.", lease.index + 1);
 
     return page;

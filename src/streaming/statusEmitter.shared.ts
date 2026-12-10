@@ -121,6 +121,9 @@ export interface StreamStatus {
   sourceResolution: Nullable<string>;
   startTime: string;
   streamingMode: StreamingMode;
+
+  // mCast: the dedicated-screen tuner the stream's page was opened on, counted from 1, or null for a page in the shared window and for a native stream.
+  tuner?: Nullable<number>;
   url: string;
 }
 

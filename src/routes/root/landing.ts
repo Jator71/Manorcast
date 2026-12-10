@@ -38,6 +38,7 @@ import { VIDEO_QUALITY_PRESETS } from "../../config/settings/presets.ts";
 import { formatNewStreamsWarning } from "./loginVocabulary.shared.ts";
 import { generateHelpContent } from "./help/help.ts";
 import { generateOverviewContent } from "./overview/overview.ts";
+import { getStatusSnapshot } from "../../streaming/statusEmitter.ts";
 import { getTuneHistory } from "../../streaming/tuneHistory.ts";
 import { generateUpgradePromptModal } from "../config/channels/servicesPanel.ts";
 import { readSystemStatus } from "../endpoints/streams.ts";
@@ -256,7 +257,7 @@ export function setupRootEndpoint(app: Express): void {
       config: generateConfigContent(),
       help: generateHelpContent({ baseUrl }),
       logs: generateLogsContent(),
-      overview: generateOverviewContent({ baseUrl, facts, loginAlert, system: readSystemStatus(), tuneHistory: getTuneHistory() })
+      overview: generateOverviewContent({ baseUrl, facts, loginAlert, streams: getStatusSnapshot().streams, system: readSystemStatus(), tuneHistory: getTuneHistory() })
     };
 
     // Build the tab bar and the tab panels from the main bar's description, each panel opening with its tab's title and closing with the footer.

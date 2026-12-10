@@ -234,6 +234,9 @@ export function generateOverviewStyles(): string {
     ".source-pill { display: inline-block; flex: none; padding: 0 6px; border: 1px solid currentColor; border-radius: var(--radius-pill); " +
       "font-size: 0.6875rem; font-weight: 600; line-height: 1.5; vertical-align: middle; white-space: nowrap; }",
     ...SOURCE_COLORS.map((name) => ".source-" + name + " { color: var(--source-" + name + "); }"),
+
+    // mCast: a captured stream's tuner capsule, in the secondary text so it sits quieter than the colored source capsule beside it.
+    ".tuner-pill { margin-left: 4px; color: var(--text-secondary); }",
     ".recent-show { overflow: hidden; color: var(--text-primary); font-size: var(--type-control); text-overflow: ellipsis; white-space: nowrap; }",
     ".recent-when { color: var(--text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }",
     ".recent-empty { margin: 0; padding: 18px; color: var(--text-secondary); }"

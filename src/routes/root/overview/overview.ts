@@ -15,7 +15,9 @@ import type { LoginAlertView } from "../loginAlert.shared.ts";
 import type { Markup } from "../../../utils/index.ts";
 import type { OverviewFacts } from "./overviewFacts.shared.ts";
 import type { OverviewView } from "./overview.shared.ts";
-import type { SystemStatus } from "../../../streaming/statusEmitter.shared.ts";
+import type { StreamStatus, SystemStatus } from "../../../streaming/statusEmitter.shared.ts";
+import { TUNERS_PLACE, TUNERS_TOTAL_ATTRIBUTE, renderTunerCount } from "./tuners.shared.ts";
+import { readTunerPoolSettings } from "../../../manorcast/tuners.ts";
 import type { TuneHistoryEntry } from "../../../streaming/tuneHistory.shared.ts";
 
 /* The Overview reads top to bottom as questions in order: is anything wrong, what is playing, and where to go next. The status line and Get started lead,
@@ -42,6 +44,9 @@ export interface OverviewContentOptions {
 
   // The system status, with its uptime and memory read fresh.
   readonly system: SystemStatus;
+
+  // The streams playing, whose dedicated-screen tuners the tuner count counts.
+  readonly streams: readonly StreamStatus[];
 
   // The tune history, newest first, which Recently tuned lists.
   readonly tuneHistory: readonly TuneHistoryEntry[];
@@ -88,8 +93,11 @@ function renderConnect({ baseUrl, facts }: { baseUrl: string; facts: OverviewFac
  * @param options - The render's inputs. See OverviewContentOptions.
  * @returns HTML content for the Overview tab.
  */
-export function generateOverviewContent({ baseUrl, facts, loginAlert, system, tuneHistory }: OverviewContentOptions): Markup {
+export function generateOverviewContent({ baseUrl, facts, loginAlert, streams: playing, system, tuneHistory }: OverviewContentOptions): Markup {
 
+  // mCast: the tuners the streams playing hold, of the pool's fixed size.
+  const tunerTotal = readTunerPoolSettings().tuners;
+  const tunersBusy = playing.filter((stream) => (stream.tuner ?? null) !== null).length;
   const view: OverviewView = { facts, figuresInMarkup: true, logins: loginAlert.count, system, uptime: system.uptime };
 
   // The streams table the status display fills, which says no stream plays until the first one starts.
@@ -102,8 +110,9 @@ export function generateOverviewContent({ baseUrl, facts, loginAlert, system, tu
     html("<div id=\"overview-attention\" class=\"card overview-attention\"><div id=\"login-alert-lines\">", loginAlert.lines, "</div><div id=\"",
       OVERVIEW_PLACES.attention, "\">", renderAttentionRows(view), "</div></div>"),
     "<div class=\"overview-grid\">",
-    html("<div class=\"overview-column\">", renderSection({ aside: html("<span id=\"", OVERVIEW_PLACES.streamsCount, "\">", renderStreamsCount(system), "</span>"),
-      body: streams, id: "overview-streams-title", title: "Current streams" }), renderSection({ aside: html(), body: html("<div id=\"", RECENT_PLACE,
+    html("<div class=\"overview-column\">", renderSection({ aside: html("<span><span id=\"", OVERVIEW_PLACES.streamsCount, "\">", renderStreamsCount(system),
+      "</span><span id=\"", TUNERS_PLACE, "\" ", TUNERS_TOTAL_ATTRIBUTE, "=\"", tunerTotal, "\">", renderTunerCount(tunersBusy, tunerTotal), "</span></span>"),
+    body: streams, id: "overview-streams-title", title: "Current streams" }), renderSection({ aside: html(), body: html("<div id=\"", RECENT_PLACE,
       "\" class=\"card dashboard-recent\">", renderRecentTunes(tuneHistory, systemClock.now()), "</div>"), id: "overview-recent-title", title: "Recently tuned" }),
     "</div>"),
     html("<div class=\"overview-column\">", renderSection({ aside: html(), body: html("<dl id=\"", OVERVIEW_PLACES.system, "\" class=\"card overview-system\">",
