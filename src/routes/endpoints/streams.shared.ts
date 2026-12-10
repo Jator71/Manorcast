@@ -7,6 +7,7 @@ import type { LoginAlertView, LoginCheckView } from "../root/loginAlert.shared.t
 import type { ChannelTablePatch } from "../config/channels/table.shared.ts";
 import type { OverviewFacts } from "../root/overview/overviewFacts.shared.ts";
 import type { StatusSnapshot } from "../../streaming/statusEmitter.shared.ts";
+import type { TuneHistoryEntry } from "../../streaming/tuneHistory.shared.ts";
 
 /**
  * The snapshot event: the streams and the system state the status emitter owns, with the channel table's catch-up patch, the login alert's view, the Checking
@@ -18,4 +19,7 @@ export interface SnapshotEvent extends StatusSnapshot {
   readonly loginAlert: LoginAlertView;
   readonly loginChecks: readonly LoginCheckView[];
   readonly overviewFacts: OverviewFacts;
+
+  // The Dashboard's tune history, newest first.
+  readonly tuneHistory: readonly TuneHistoryEntry[];
 }

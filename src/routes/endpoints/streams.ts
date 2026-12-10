@@ -9,6 +9,7 @@ import { collectLoginChecks, refreshLoginAlert } from "../root/loginAlert.ts";
 import { emitCurrentSystemStatus, readProcessStatus } from "../../streaming/systemStatus.ts";
 import { getAllStreams, getStream, getStreamCount, getStreamMemoryUsage } from "../../streaming/registry.ts";
 import { getStatusSnapshot, getStreamStatus, streamDurationAt, subscribeToStatus } from "../../streaming/statusEmitter.ts";
+import { getTuneHistory } from "../../streaming/tuneHistory.ts";
 import { sendNotFoundError, sendSuccess, sendValidationError } from "../config/http/envelope.ts";
 import { CONFIG } from "../../config/settings/configuration.ts";
 import type { ClientTypeCount } from "../../streaming/clients.shared.ts";
@@ -168,7 +169,7 @@ export function setupStreamsEndpoint(app: Express, clock: Clock = systemClock): 
      * dedupe last let them through, and each stream its running time as it stands at the connect.
      */
     sse.sendEvent("snapshot", { channelPatch: buildSnapshotChannelPatch(), loginAlert: refreshLoginAlert(), loginChecks: collectLoginChecks(),
-      overviewFacts: refreshOverviewFacts(), streams: readStreamStatuses(clock.monotonic()), system: readSystemStatus() } satisfies SnapshotEvent);
+      overviewFacts: refreshOverviewFacts(), streams: readStreamStatuses(clock.monotonic()), system: readSystemStatus(), tuneHistory: getTuneHistory() } satisfies SnapshotEvent);
 
     // Subscribe to status events and forward them to the client; the heartbeat is owned by installSseStream.
     const unsubscribe = subscribeToStatus((eventType, data) => { sse.sendEvent(eventType, data); });

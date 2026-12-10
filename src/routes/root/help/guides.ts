@@ -57,7 +57,7 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
           html("Start mCast again: <code>mcast service start</code>, or <code>prismcast</code> in a terminal."),
           html("Moving to a new machine? Install mCast there, and put your copy in your home folder before mCast starts there. Already started it? Stop ",
             "it and replace its folder with your copy."),
-          html("Start mCast on the new machine, and look at the <strong>Overview</strong> for any service that needs you to log in.")),
+          html("Start mCast on the new machine, and look at the <strong>Dashboard</strong> for any service that needs you to log in.")),
         "<p>Rather move with downloads? On <strong>Settings &rarr; Backup</strong>, click <strong>Download Settings</strong> and <strong>Download ",
         "Channels</strong>. Neither carries your custom profiles...use <strong>Export</strong> on <strong>Channels &rarr; Custom Profiles</strong> for those. On ",
         "the new machine, use <strong>Import Settings</strong>, <strong>Import Channels</strong> and <strong>Import</strong> on <strong>Custom ",
@@ -420,8 +420,8 @@ export function guidePieces(): Readonly<Record<HelpPiecesOf<"guides">, HelpPiece
 
       body: html("<p>Update from mCast's own page...your settings, channels and logins stay as they are.</p>",
         steps(
-          html("When a new version is out, the <strong>Overview</strong> says so...click <strong>What's new</strong> on that line. (To look for one right now, ",
-            "click <strong>Check</strong> beside <strong>Updates</strong>, in the Overview's <strong>System</strong> card.)"),
+          html("When a new version is out, the <strong>Dashboard</strong> says so...click <strong>What's new</strong> on that line. (To look for one right now, ",
+            "click <strong>Check</strong> beside <strong>Updates</strong>, in the Dashboard's <strong>System</strong> card.)"),
           html("<strong>What's new</strong> opens with the new version's changes. Click <strong>Upgrade</strong>. If anything is playing, mCast asks ",
             "first."),
           html("Running mCast as a service on a Mac or Linux? It installs the update and restarts on its own...the page says \"Server restarted.\" when it's ",

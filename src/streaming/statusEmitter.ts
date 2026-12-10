@@ -31,6 +31,7 @@ interface StatusEmitterEventMap {
   streamHealthChanged: [status: StreamStatus];
   streamRemoved: [removal: StreamRemoval];
   systemStatusChanged: [status: SystemStatus];
+  tuneHistory: [entries: unknown];
 }
 
 /**
@@ -332,6 +333,16 @@ export function emitOverviewFacts(facts: unknown): void {
 }
 
 /**
+ * Emits the Dashboard's tune history, newest first, which every open page writes its Recently tuned card from. A bare transport: the history sends itself only
+ * when an entry changes.
+ * @param entries - The history.
+ */
+export function emitTuneHistory(entries: unknown): void {
+
+  statusEmitter.emit("tuneHistory", entries);
+}
+
+/**
  * Subscribes a callback to receive all status events. Returns an unsubscribe function.
  * @param callback - Function to call when a status event is emitted.
  * @returns A function to unsubscribe the callback.
@@ -348,6 +359,7 @@ export function subscribeToStatus(
   const streamRemovedHandler = (data: StreamRemoval): void => { callback("streamRemoved", data); };
   const streamHealthChangedHandler = (data: StreamStatus): void => { callback("streamHealthChanged", data); };
   const systemStatusChangedHandler = (data: SystemStatus): void => { callback("systemStatusChanged", data); };
+  const tuneHistoryHandler = (data: unknown): void => { callback("tuneHistory", data); };
 
   statusEmitter.on("channelUpdate", channelUpdateHandler);
   statusEmitter.on("loginAlert", loginAlertHandler);
@@ -357,6 +369,7 @@ export function subscribeToStatus(
   statusEmitter.on("streamRemoved", streamRemovedHandler);
   statusEmitter.on("streamHealthChanged", streamHealthChangedHandler);
   statusEmitter.on("systemStatusChanged", systemStatusChangedHandler);
+  statusEmitter.on("tuneHistory", tuneHistoryHandler);
 
   return (): void => {
 
@@ -368,5 +381,6 @@ export function subscribeToStatus(
     statusEmitter.off("streamRemoved", streamRemovedHandler);
     statusEmitter.off("streamHealthChanged", streamHealthChangedHandler);
     statusEmitter.off("systemStatusChanged", systemStatusChangedHandler);
+    statusEmitter.off("tuneHistory", tuneHistoryHandler);
   };
 }

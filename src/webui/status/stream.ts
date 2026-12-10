@@ -9,8 +9,8 @@ import type { LoginAlertView, LoginCheckView } from "../../routes/root/loginAler
 import type { StatusEventType, StreamRemoval, StreamStatus, SystemStatus } from "../../streaming/statusEmitter.shared.ts";
 import { applyGetStartedHidden, hideGetStarted } from "./overview.ts";
 import { armStalenessCheck, closeWhileLeft, listenStamped, readStreamEvent } from "../kit/eventStream.ts";
-import { buildStreamPopoverContent, copyOverviewAddress, createInitialState, handleChannelUpdate, handleLoginAlert, handleLoginCheck, handleOverviewFacts,
-  handleSnapshot, handleSseError, handleStreamAdded, handleStreamHealthChanged, handleStreamRemoved, handleSystemStatusChanged, handleVisibilityChange,
+import { buildStreamPopoverContent, copyOverviewAddress, createInitialState, handleChannelUpdate, handleLoginAlert, handleLoginCheck, handleOverviewFacts, handleSnapshot,
+  handleSseError, handleStreamAdded, handleStreamHealthChanged, handleStreamRemoved, handleSystemStatusChanged, handleTuneHistory, handleVisibilityChange,
   streamChannelText, toggleStreamDetails, updateDurations } from "./handlers.ts";
 import { dismissToast, showToast } from "../kit/toast.ts";
 import { processServiceDisplays, serviceIconHtml } from "../kit/render.ts";
@@ -20,6 +20,7 @@ import type { ChannelUpdate } from "../../routes/config/channels/table.shared.ts
 import type { HandlerContext } from "./handlers.ts";
 import type { Nullable } from "../../types/common.shared.ts";
 import type { OverviewFacts } from "../../routes/root/overview/overviewFacts.shared.ts";
+import type { TuneHistoryEntry } from "../../streaming/tuneHistory.shared.ts";
 import { STREAM_MENU } from "../../routes/root/streamMenu.shared.ts";
 import type { SnapshotEvent } from "../../routes/endpoints/streams.shared.ts";
 import type { StampedListen } from "../kit/eventStream.ts";
@@ -106,6 +107,10 @@ function connect(ctx: HandlerContext): void {
   listen("overviewFacts", (event) => {
 
     handleOverviewFacts(readStreamEvent<OverviewFacts>(event), ctx);
+  });
+  listen("tuneHistory", (event) => {
+
+    handleTuneHistory(readStreamEvent<TuneHistoryEntry[]>(event), ctx);
   });
 
   stream.onerror = (): void => {

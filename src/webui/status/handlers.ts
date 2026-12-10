@@ -16,7 +16,8 @@ import type { OverviewReadings, UptimeReading } from "./overview.ts";
 import type { RenderedSystemStatus, SourceAttemptStatus, StreamRemoval, StreamStatus, SystemStatus } from "../../streaming/statusEmitter.shared.ts";
 import { capitalize, formatDuration, plural } from "../../utils/rules/words.shared.ts";
 import { captureSurfaceReasonLabels, clientTypeLabels, healthLabels } from "./labels.ts";
-import { countHeardSeconds, renderOverview, tickOverview } from "./overview.ts";
+import { countHeardSeconds, renderOverview, renderRecent, tickOverview } from "./overview.ts";
+import type { TuneHistoryEntry } from "../../streaming/tuneHistory.shared.ts";
 import type { dismissToast, showToast } from "../kit/toast.ts";
 import { escapeHtml, html, joinMarkup } from "../../utils/rules/markup.shared.ts";
 import { generateBadge, generateStatusDot } from "../../routes/kit/components.shared.ts";
@@ -77,7 +78,7 @@ export type SystemView = RenderedSystemStatus & Partial<Pick<SystemStatus, "upti
  * it applies any patch, the login alert's view, the Checking views of the login checks in progress and the Overview's facts are each read as optional, and a
  * snapshot without one leaves what it would have written as it stands.
  */
-export type SnapshotView = Partial<Pick<SnapshotEvent, "loginAlert" | "loginChecks" | "overviewFacts">> & {
+export type SnapshotView = Partial<Pick<SnapshotEvent, "loginAlert" | "loginChecks" | "overviewFacts" | "tuneHistory">> & {
 
   readonly channelPatch?: ChannelPatch;
   readonly streams: readonly StreamView[];
@@ -1077,6 +1078,12 @@ function handleSnapshot(data: SnapshotView, ctx: HandlerContext): void {
   }
 
   renderOverview(ctx.document, overviewReadings(ctx));
+
+  // Recently tuned catch-up, written in this browser's time zone, which the server's render could not know.
+  if(data.tuneHistory !== undefined) {
+
+    renderRecent(ctx.document, data.tuneHistory);
+  }
 }
 
 // streamAdded handler. Inserts the new stream into streamData with the instant the page heard it, which countHeardSeconds counts its running time on from, and
@@ -1149,6 +1156,12 @@ function handleOverviewFacts(data: OverviewFacts, ctx: HandlerContext): void {
 
   ctx.state.overviewFacts = data;
   renderOverview(ctx.document, overviewReadings(ctx));
+}
+
+// tuneHistory handler. Writes the Dashboard's Recently tuned card from the history.
+function handleTuneHistory(data: readonly TuneHistoryEntry[], ctx: HandlerContext): void {
+
+  renderRecent(ctx.document, data);
 }
 
 // channelUpdate handler. Forwards the patch to the kit's channel table, which applies whichever of its fields a patch carries.
@@ -1304,6 +1317,7 @@ export {
   handleStreamHealthChanged,
   handleStreamRemoved,
   handleSystemStatusChanged,
+  handleTuneHistory,
   handleVisibilityChange,
   reconcileLoginChecks,
   renderDetailCodec,

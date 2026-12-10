@@ -8,6 +8,9 @@ entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases
 ## 0.2.5 (2026-12-10)
   * New: **Browser Identity** (Settings → Chrome, or `MANORCAST_BROWSER_IDENTITY`). mCast's Chrome can present itself as Windows Chrome, consistently across the User-Agent, the Sec-CH-UA client hints, `navigator.userAgentData` and `navigator.platform`, at the real Chrome version, in the main Chrome and every dedicated-screen tuner. For players that stall on Linux, such as the Verizon Fios TV web login.
   * The default, **auto**, presents Windows only on the **Windows Identity Sites** (`MANORCAST_WINDOWS_IDENTITY_SITES`, default `verizon.com`) and keeps Chrome's own identity everywhere else, so channels that work today are unchanged. **windows** presents Windows on every site; **native** never changes it.
+  * Change: the Overview tab is now the **Dashboard**, and its section titles stand between orange brackets.
+  * New: a **Recently tuned** card on the Dashboard lists the last 5 channels played, newest first, with the service each played from, the show, and how long it played. It shows the logo set in the channel's own configuration (its logo URL), or the channel's initials when it has none. The list is kept in `tune-history.json` in the data folder, so it survives a restart.
+  * Change: the Streams card is now titled **Current streams**.
 
 ## 0.2.4 (2026-12-10)
   * Change: ManorCast is now **mCast**, with a new logo (a faceted prism "m" with a broadcast signal) in the web interface, favicon, app icons and README.

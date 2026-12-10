@@ -396,3 +396,12 @@ export function getDebugEnv(): string | undefined {
 
   return process.env[DEBUG_VARIABLE.name];
 }
+
+/**
+ * Returns the path to the Dashboard's tune history file.
+ * @returns The absolute path to tune-history.json inside the data directory.
+ */
+export function getTuneHistoryFilePath(): string {
+
+  return path.join(getDataDir(), "tune-history.json");
+}

@@ -588,7 +588,7 @@ export function renderGetStarted(facts: OverviewFacts): Markup {
     renderStep({ act: steps.player ? html() : html("<button type=\"button\" class=\"btn btn-tinted btn-sm\" ", actionAttribute("click", ACTIONS.copyOverviewAddress),
       " data-address=\"playlist\">Copy playlist URL</button>"), done: steps.player, number: 3, sub: html("Copy the address from Connect a player. <a href=\"",
       escapeHtml(helpAddress("add-to-channels-dvr")), "\">Show me how</a>"), title: "Add mCast to Channels DVR or Plex" }),
-    renderStep({ act: html(), done: steps.watch, number: 4, sub: html("Tune any mCast channel in your player. It appears under Streams while it plays."),
+    renderStep({ act: html(), done: steps.watch, number: 4, sub: html("Tune any mCast channel in your player. It appears under Current streams while it plays."),
       title: "Watch a channel" }),
     "</div></section>");
 }

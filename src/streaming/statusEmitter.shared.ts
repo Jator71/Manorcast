@@ -194,4 +194,4 @@ export interface StreamRemoval {
  * statusEmitter.ts.
  */
 export type StatusEventType = "channelUpdate" | "loginAlert" | "loginCheck" | "overviewFacts" | "snapshot" | "streamAdded" | "streamHealthChanged" |
-  "streamRemoved" | "systemStatusChanged";
+  "streamRemoved" | "systemStatusChanged" | "tuneHistory";

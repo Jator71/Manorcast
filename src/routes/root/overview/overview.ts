@@ -8,6 +8,8 @@ import { CHANNELS_SUBTAB_GROUP, CONFIG_SUBTAB_GROUP, addressOf, helpAddress, sub
 import { ICON_ADD, ICON_LOGIN, ICON_TAB_CONFIG, ICON_TAB_LOGS } from "../../kit/icons.ts";
 import { OVERVIEW_PLACES, STREAMS_EMPTY_ROW, renderAttentionRows, renderGetStarted, renderOverviewStatus, renderPlayer, renderPlexPlayer, renderStreamsCount,
   renderSystemFacts } from "./overview.shared.ts";
+import { RECENT_PLACE, renderRecentTunes } from "./recent.shared.ts";
+import { systemClock } from "homebridge-plugin-utils";
 import { escapeHtml, html, joinMarkup } from "../../../utils/index.ts";
 import { CONFIG } from "../../../config/settings/configuration.ts";
 import type { LoginAlertView } from "../loginAlert.shared.ts";
@@ -16,6 +18,7 @@ import type { Markup } from "../../../utils/index.ts";
 import type { OverviewFacts } from "./overviewFacts.shared.ts";
 import type { OverviewView } from "./overview.shared.ts";
 import type { SystemStatus } from "../../../streaming/statusEmitter.shared.ts";
+import type { TuneHistoryEntry } from "../../../streaming/tuneHistory.shared.ts";
 
 /* The Overview reads top to bottom as questions in order: is anything wrong, what is playing, and where to go next. The status line and Get started lead,
  * then Needs attention, whose card holds the login alert's lines, which the login alert renders and the status display writes in place, above the rows the facts
@@ -41,6 +44,9 @@ export interface OverviewContentOptions {
 
   // The system status, with its uptime and memory read fresh.
   readonly system: SystemStatus;
+
+  // The tune history, newest first, which Recently tuned lists.
+  readonly tuneHistory: readonly TuneHistoryEntry[];
 }
 
 // The Overview's shortcuts: the few destinations a person reaches for most, each with its glyph, its words and the line beneath them.
@@ -102,11 +108,11 @@ function renderShortcuts(): Markup {
 }
 
 /**
- * Generates the Overview tab's content: the status line, Get started, Needs attention, Streams, Shortcuts, System and Connect a player.
+ * Generates the Dashboard tab's content: the status line, Get started, Needs attention, Current streams, Recently tuned, Shortcuts, System and Connect a player.
  * @param options - The render's inputs. See OverviewContentOptions.
  * @returns HTML content for the Overview tab.
  */
-export function generateOverviewContent({ baseUrl, facts, loginAlert, system }: OverviewContentOptions): Markup {
+export function generateOverviewContent({ baseUrl, facts, loginAlert, system, tuneHistory }: OverviewContentOptions): Markup {
 
   const view: OverviewView = { facts, figuresInMarkup: true, logins: loginAlert.count, system, uptime: system.uptime };
 
@@ -121,7 +127,9 @@ export function generateOverviewContent({ baseUrl, facts, loginAlert, system }: 
       OVERVIEW_PLACES.attention, "\">", renderAttentionRows(view), "</div></div>"),
     "<div class=\"overview-grid\">",
     html("<div class=\"overview-column\">", renderSection({ aside: html("<span id=\"", OVERVIEW_PLACES.streamsCount, "\">", renderStreamsCount(system), "</span>"),
-      body: streams, id: "overview-streams-title", title: "Streams" }), renderSection({ aside: html(), body: renderShortcuts(), id: "overview-shortcuts-title",
+      body: streams, id: "overview-streams-title", title: "Current streams" }), renderSection({ aside: html(), body: html("<div id=\"", RECENT_PLACE,
+      "\" class=\"card dashboard-recent\">", renderRecentTunes(tuneHistory, systemClock.now()), "</div>"), id: "overview-recent-title", title: "Recently tuned" }),
+    renderSection({ aside: html(), body: renderShortcuts(), id: "overview-shortcuts-title",
       title: "Shortcuts" }), "</div>"),
     html("<div class=\"overview-column\">", renderSection({ aside: html(), body: html("<dl id=\"", OVERVIEW_PLACES.system, "\" class=\"card overview-system\">",
       renderSystemFacts(view), "</dl>"), id: "overview-system-title", title: "System" }), renderSection({ aside: html(), body: renderConnect({ baseUrl, facts }),
