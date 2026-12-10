@@ -24,7 +24,7 @@ services:
       - SCREEN_WIDTH=1920
       - SCREEN_HEIGHT=1080
       - SCREEN_DEPTH=24
-      - MANORCAST_TUNERS=0                    # dedicated-screen tuners, 0 = off, up to 8
+      - MANORCAST_TUNERS=0                    # starting dedicated-screen tuner count (0-8). Leave it out to set it under Settings, where changes apply live
       - MANORCAST_VIDEO_ENCODER=chrome        # chrome (default), vaapi = Intel GPU encode via FFmpeg, x264 = CPU encode via FFmpeg
       - LIBVA_DRIVER_NAME=iHD                 # i965 for Intel GPUs older than Skylake
       - TZ=America/New_York                   # your time zone, for log times

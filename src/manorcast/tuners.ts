@@ -21,7 +21,7 @@ import path from "node:path";
  * display one pixel larger than the capture so Chrome's window gets an exact viewport with no window manager). FastChannels publishes no license, so this is
  * mCast's own implementation and shares no code with it.
  *
- * The pool is off unless MANORCAST_TUNERS names a number of tuners, it runs only on Linux with Xvfb installed (the Docker image has both), and a stream that
+ * The pool is off unless the Dedicated Tuners setting (or MANORCAST_TUNERS) names a number of tuners, which can change while mCast runs, it runs only on Linux with Xvfb installed (the Docker image has both), and a stream that
  * finds every tuner busy, or a tuner that fails to start, falls back to PrismCast's shared window, so turning it on can never leave a channel with no way to
  * play. Each tuner's Chrome is handed the main Chrome's cookies whenever a stream takes it, so a login made in the main Chrome (through noVNC in Docker)
  * reaches every tuner. A login a site keeps in local storage rather than in cookies does not carry yet.
@@ -66,9 +66,19 @@ export function readTunerPoolSettings(env: NodeJS.ProcessEnv = process.env): Tun
   return {
 
     displayBase: (Number.isInteger(base) && (base >= 1)) ? base : DEFAULT_TUNER_DISPLAY_BASE,
-    tuners: Number.isInteger(count) ? Math.min(Math.max(count, 0), MAX_TUNERS) : 0,
+    tuners: clampTunerCount(count),
     xvfbArgs: (env["MANORCAST_TUNER_XVFB_ARGS"] ?? "").split(/\s+/).filter((arg) => arg.length > 0)
   };
+}
+
+/**
+ * Clamps a tuner count to the pool's range, anything unreadable reading as none.
+ * @param count - The count.
+ * @returns The count, 0..MAX_TUNERS.
+ */
+export function clampTunerCount(count: number): number {
+
+  return Number.isInteger(count) ? Math.min(Math.max(count, 0), MAX_TUNERS) : 0;
 }
 
 /**
@@ -185,15 +195,68 @@ export class TunerPool {
 
   readonly #ports: TunerPoolPorts;
   readonly #settings: TunerPoolSettings;
-  readonly #tuners: Tuner[];
+  #target: number;
+  #tuners: Tuner[] = [];
   #warnedUnsupported = false;
 
   public constructor(settings: TunerPoolSettings, ports: TunerPoolPorts) {
 
     this.#ports = ports;
     this.#settings = settings;
-    this.#tuners = Array.from({ length: settings.tuners }, (_, index) => ({ browser: null, busy: false, display: settings.displayBase + index, index, loginsAt: 0,
-      size: null, starting: null, xvfb: null }));
+    this.#target = 0;
+    this.#fill(clampTunerCount(settings.tuners));
+  }
+
+  /**
+   * Changes how many tuners the pool runs, while it runs. Tuners added start with the next stream that needs one. A removed tuner that is idle stops now, and
+   * one holding a stream keeps it and stops when the stream releases it, so a change never cuts a stream off.
+   * @param count - The new count, clamped to 0..MAX_TUNERS.
+   */
+  public async resize(count: number): Promise<void> {
+
+    const target = clampTunerCount(count);
+
+    if(target === this.#target) {
+
+      return;
+    }
+
+    LOG.info("Dedicated-screen tuners: %d, was %d.", target, this.#target);
+    this.#fill(target);
+
+    const idle = this.#tuners.filter((tuner) => (tuner.index >= target) && !tuner.busy);
+
+    this.#tuners = this.#tuners.filter((tuner) => !idle.includes(tuner));
+    await Promise.all(idle.map(async (tuner) => this.#stop(tuner)));
+  }
+
+  // Sets the target count and adds a tuner for each index below it the pool does not hold yet.
+  #fill(target: number): void {
+
+    this.#target = target;
+
+    for(let index = 0; index < target; index++) {
+
+      if(!this.#tuners.some((tuner) => tuner.index === index)) {
+
+        this.#tuners.push({ browser: null, busy: false, display: this.#settings.displayBase + index, index, loginsAt: 0, size: null, starting: null, xvfb: null });
+      }
+    }
+
+    this.#tuners.sort((a, b) => a.index - b.index);
+  }
+
+  // Hands a released tuner back, stopping it when a resize removed it while it held a stream.
+  #release(tuner: Tuner): void {
+
+    tuner.busy = false;
+
+    if(tuner.index >= this.#target) {
+
+      this.#tuners = this.#tuners.filter((other) => other !== tuner);
+      LOG.info("Stopping dedicated-screen tuner %d, which the tuner count no longer includes, now that its stream has ended.", tuner.index + 1);
+      void this.#stop(tuner);
+    }
   }
 
   /**
@@ -202,7 +265,7 @@ export class TunerPool {
    */
   public get enabled(): boolean {
 
-    if(this.#tuners.length === 0) {
+    if(this.#target === 0) {
 
       return false;
     }
@@ -212,7 +275,7 @@ export class TunerPool {
       if(!this.#warnedUnsupported) {
 
         this.#warnedUnsupported = true;
-        LOG.warn("MANORCAST_TUNERS is set, but dedicated-screen tuners run only on Linux (and in the Docker image). Streams use the shared window.");
+        LOG.warn("Dedicated tuners are set, but dedicated-screen tuners run only on Linux (and in the Docker image). Streams use the shared window.");
       }
 
       return false;
@@ -227,8 +290,9 @@ export class TunerPool {
    */
   public status(): { busy: number; ready: number; total: number } {
 
-    return { busy: this.#tuners.filter((t) => t.busy).length, ready: this.#tuners.filter((t) => t.browser?.connected === true).length,
-      total: this.#tuners.length };
+    const current = this.#tuners.filter((t) => t.index < this.#target);
+
+    return { busy: current.filter((t) => t.busy).length, ready: current.filter((t) => t.browser?.connected === true).length, total: this.#target };
   }
 
   /**
@@ -244,11 +308,12 @@ export class TunerPool {
     }
 
     // Prefer a tuner whose Chrome is already running, so a tune does not wait for a start when a warm tuner is free.
-    const tuner = this.#tuners.find((t) => !t.busy && (t.browser?.connected === true)) ?? this.#tuners.find((t) => !t.busy);
+    const free = this.#tuners.filter((t) => (t.index < this.#target) && !t.busy);
+    const tuner = free.find((t) => t.browser?.connected === true) ?? free[0];
 
     if(!tuner) {
 
-      LOG.info("All %d dedicated-screen tuners are busy, so this stream uses the shared window.", this.#tuners.length);
+      LOG.info("All %d dedicated-screen tuners are busy, so this stream uses the shared window.", this.#target);
 
       return null;
     }
@@ -273,13 +338,13 @@ export class TunerPool {
           if(!released) {
 
             released = true;
-            tuner.busy = false;
+            this.#release(tuner);
           }
         }
       };
     } catch(error) {
 
-      tuner.busy = false;
+      this.#release(tuner);
       LOG.warn("Dedicated-screen tuner %d could not start, so this stream uses the shared window: %s.", tuner.index + 1, formatError(error));
 
       return null;

@@ -2698,7 +2698,6 @@ const BASE_CHANNEL_DEFINITIONS: Record<string, ChannelDefinition> = {
       fios: { channelSelector: "VH1", url: "https://tv.verizon.com/watch/guide/" },
       hulu: { channelSelector: "VH1", url: "https://www.hulu.com/live" },
       philo: { channelSelector: "VH1", url: "https://www.philo.com/player/guide" },
-      site: { url: "https://www.vh1.com/live-tv" },
       spectrum: { channelSelector: "VH1", url: "https://watch.spectrum.net/guide" },
       xfinity: { channelSelector: "VH1", url: "https://www.xfinity.com/stream/listings" },
       yttv: { channelSelector: "VH1", url: "https://tv.youtube.com/live" },

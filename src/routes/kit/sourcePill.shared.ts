@@ -60,13 +60,14 @@ export function readSourceColor(label: string): SourceColor {
 }
 
 /**
- * Reads the words a source's capsule shows: its short name where it has one, "YTTV" for YouTube TV, and otherwise its label.
+ * Reads the words a source's capsule shows: its short name where it has one, "YTTV" for YouTube TV, and otherwise its label without a trailing ".com" or ".org"
+ * ("ESPN.com" reads "ESPN").
  * @param label - The source's label.
  * @returns The words.
  */
 export function readSourceShortLabel(label: string): string {
 
-  return SHORT_LABELS[label] ?? label;
+  return SHORT_LABELS[label] ?? label.replace(/\.(?:com|org)$/i, "");
 }
 
 /**

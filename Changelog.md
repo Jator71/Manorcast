@@ -6,6 +6,11 @@ mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
 ## 0.2.9 (2026-12-10)
+  * New: **Settings → Streams → Dedicated Tuners** sets how many dedicated-screen tuners run (0-8), and a change applies at once with no container restart. New tuners start with the next stream that needs one. A removed tuner stops right away if it's idle, or when its stream ends. `MANORCAST_TUNERS` still works but locks the setting, so remove it from the stack to manage the count in Settings.
+  * Change: **Connect a player** shows two links, each with a Copy button: **HLS stream link** (`/playlist`) and **MPEG-TS stream link** (`/playlist/mpegts`). The Plex entry shows only while the HDHomeRun emulation is on.
+  * Change: in **Recently tuned**, the source capsule sits at the right end of the line instead of beside the channel name.
+  * Change: source capsules drop a trailing ".com" or ".org", so "ESPN.com" reads "ESPN" and "NBC.com" reads "NBC".
+  * Change: VH1.com is no longer a source, since its site no longer streams live TV. VH1 still plays through the TV services that carry it.
   * Fix: with `MANORCAST_VIDEO_ENCODER=vaapi` or `x264`, the startup log no longer warns that Chrome's WebCodecs encoder refuses H.264 in hardware and that captures will encode on the CPU, since FFmpeg encodes them. It says where video is encoded instead, for example "Capture video is encoded by FFmpeg on the GPU (h264_vaapi)".
 
 ## 0.2.8 (2026-12-10)

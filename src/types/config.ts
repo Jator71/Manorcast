@@ -360,6 +360,10 @@ export interface StreamingConfig {
   // resources and degrade all streams. Setting too low prevents legitimate concurrent viewing.
   maxConcurrentStreams: number;
 
+  // mCast: how many dedicated-screen tuners run (0 to 8, 0 for none). A change applies at once: tuners added start with the next stream that needs one, and
+  // tuners removed stop as soon as they are idle. See manorcast/tuners.ts.
+  tuners: number;
+
   // Maximum number of page navigation retry attempts before giving up. Navigation failures can occur due to network issues, slow page loads, or site problems.
   // Retries use exponential backoff to avoid overwhelming struggling sites.
   maxNavigationRetries: number;

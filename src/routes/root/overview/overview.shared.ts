@@ -103,7 +103,8 @@ export type OverviewFigure = keyof typeof OVERVIEW_FIGURES;
  */
 export const OVERVIEW_ADDRESSES = {
 
-  playlist: { copied: "Playlist URL copied to clipboard.", id: "overview-playlist-url" },
+  mpegtsPlaylist: { copied: "MPEG-TS playlist URL copied to clipboard.", id: "overview-mpegts-playlist-url" },
+  playlist: { copied: "HLS playlist URL copied to clipboard.", id: "overview-playlist-url" },
   plex: { copied: "Plex address copied to clipboard.", id: "overview-plex-address" }
 } as const;
 
@@ -141,8 +142,8 @@ export function renderPlayer({ address, how, name }: { address?: { name: Overvie
 }
 
 /**
- * Renders what Connect a player's Plex entry holds: the address Plex adds PrismCast at as an HDHomeRun tuner while the HDHomeRun emulation is on, or where to
- * turn it on while it is off. The emulation's switch and its port apply while a page is open, so the page writes the entry again from the facts. The server's
+ * Renders what Connect a player's Plex entry holds: the address Plex adds PrismCast at as an HDHomeRun tuner while the HDHomeRun emulation is on, and nothing
+ * while it is off. The emulation's switch and its port apply while a page is open, so the page writes the entry again from the facts. The server's
  * render takes the host the request named and the page the host of its own location, which differ behind a proxy that rewrites the host.
  * @param options - The entry's inputs.
  * @param options.host - The host Plex reaches PrismCast at: the request's for the server's render, and the page location's for the page's.
@@ -151,10 +152,10 @@ export function renderPlayer({ address, how, name }: { address?: { name: Overvie
  */
 export function renderPlexPlayer({ host, port }: { host: string; port: Nullable<number> }): Markup {
 
+  // mCast: while the emulation is off the entry is empty and its box hides, so Connect a player shows only the two stream links.
   if(port === null) {
 
-    return renderPlayer({ how: html("The HDHomeRun emulation Plex finds mCast through is off. Turn it on under Channels DVR and Plex in ",
-      "<a href=\"", escapeHtml(SETTINGS_ADDRESS), "\">Settings</a>."), name: "Plex" });
+    return html();
   }
 
   return renderPlayer({ address: { name: "plex", value: host + ":" + String(port) }, how: html("Add as an HDHomeRun tuner. <a href=\"",

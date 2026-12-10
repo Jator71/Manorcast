@@ -668,6 +668,19 @@ export const CONFIG_METADATA: Record<string, SettingMetadata[]> = {
     },
     {
 
+      description: "Dedicated-screen tuners: each runs its own virtual display and Chrome, so a stream on one never shares a window with another stream. " +
+        "0 turns them off, and every stream uses the shared window. Changes apply at once, with no restart: new tuners start with the next stream that needs " +
+        "one, and removed tuners stop once their stream ends. Each tuner uses about 0.6-1 GB of memory. Linux and the Docker image only.",
+      envVar: "MANORCAST_TUNERS",
+      label: "Dedicated Tuners",
+      max: 8,
+      min: 0,
+      path: "streaming.tuners",
+      reactivity: "live",
+      type: "integer"
+    },
+    {
+
       description: "Maximum simultaneous streams. Each stream uses a Chrome tab and resources.",
       envVar: "MAX_CONCURRENT_STREAMS",
       label: "Max Concurrent Streams",

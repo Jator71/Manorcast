@@ -193,6 +193,7 @@ export const DEFAULTS: Config = {
     captureCodecs: [ CAPTURE_BASELINE_CODEC, "hevc" ],
     frameRate: 60,
     maxConcurrentStreams: 10,
+    tuners: 0,
     maxNavigationRetries: 4,
     navigationTimeout: 10000,
     qualityPreset: DEFAULT_PRESET.id,
