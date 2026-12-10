@@ -393,16 +393,23 @@ export function serviceTagOf(element: Element): string {
  * a row that would draw the same icon again. An image that gave up on every address reads apart from one a new row would draw, so that row draws its own and tries
  * the addresses again.
  * @param row - The row.
- * @returns The icon and the key of what it was drawn from.
+ * @returns The icon and the key of what it was drawn from, or none for a row drawn without an icon.
  */
-function iconOf(row: HTMLElement): { readonly icon: HTMLElement; readonly key: string } {
+function iconOf(row: HTMLElement): { readonly icon: HTMLElement; readonly key: string }[] {
 
   const { attributes, className } = SERVICE_DISPLAY;
-  const icon = elementIn(row, "." + className, HTMLElement);
+  const icon = row.querySelector<HTMLElement>("." + className);
+
+  // mCast: a row drawn as a source capsule holds no icon to carry over, so it reads as none.
+  if(!icon) {
+
+    return [];
+  }
+
   const gaveUp = icon.querySelector("img")?.hidden === true;
   const drawnFrom = [ attributeOf(row, "data-tag"), attributeOf(row, "data-name"), icon.getAttribute(attributes.domain), icon.getAttribute(attributes.iconUrl) ];
 
-  return { icon, key: JSON.stringify([ ...drawnFrom, gaveUp ]) };
+  return [{ icon, key: JSON.stringify([ ...drawnFrom, gaveUp ]) }];
 }
 
 /**
@@ -483,7 +490,7 @@ function placeServicesPanel(markup: Markup): void {
   const control = active?.getAttribute(SERVICE_CONTROL.attribute);
   const id = active?.id;
   const tops = new Map(Array.from(section.querySelectorAll<HTMLElement>(".service-row"), (old) => [ attributeOf(old, "data-tag"), old.getBoundingClientRect().top ]));
-  const icons = new Map(Array.from(section.querySelectorAll<HTMLElement>(".service-row"), iconOf).map(({ icon, key }) => [ key, icon ]));
+  const icons = new Map(Array.from(section.querySelectorAll<HTMLElement>(".service-row")).flatMap(iconOf).map(({ icon, key }) => [ key, icon ]));
   const logins = new Map(Array.from(section.querySelectorAll("[data-service-login]"), (place) => [ attributeOf(place, "data-service-login"), place ]));
   const openNotes = Array.from(section.querySelectorAll("." + LOGIN_NOTE_OPEN_CLASS), serviceTagOf);
   const heard = section.querySelector(".service-leave-text")?.textContent ?? null;
@@ -519,7 +526,7 @@ function placeServicesPanel(markup: Markup): void {
 
   const rows = Array.from(section.querySelectorAll<HTMLElement>(".service-row"));
 
-  for(const { icon, key } of rows.map(iconOf)) {
+  for(const { icon, key } of rows.flatMap(iconOf)) {
 
     const drawn = icons.get(key);
 

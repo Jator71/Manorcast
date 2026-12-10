@@ -39,6 +39,7 @@ import type { DisposableDomTestContext } from "../../helpers/dom.helpers.ts";
 import type { Markup } from "../../../src/utils/rules/markup.shared.ts";
 import assert from "node:assert/strict";
 import { usePageTestCatalog } from "../../helpers/catalog.helpers.ts";
+import { renderEncoderPill } from "../../../src/routes/root/overview/encoder.shared.ts";
 
 // The page-test catalog is swapped in before any PrismCast module loads, so every PrismCast value import below is dynamic (test/helpers/catalog.helpers.ts).
 usePageTestCatalog();
@@ -787,11 +788,11 @@ describe("status/handlers: renderHealthCellContent and formatClientCount (pure)"
 
 describe("status/handlers: renderDetailCodec (pure)", () => {
 
-  test("capture mode without hardware acceleration renders 'Codec: {captureCodec} (Capture)'", () => {
+  test("capture mode without hardware acceleration renders 'Codec: {captureCodec} (Capture, CPU encode)'", () => {
 
     const html = handlers.renderDetailCodec(makeStream({ captureCodec: "h264" }));
 
-    assert.match(html, /<strong>Codec:<\/strong> h264 \(Capture\)$/);
+    assert.match(html, /<strong>Codec:<\/strong> h264 \(Capture, CPU encode\)$/);
   });
 
   test("hardware-accelerated capture prefixes the lightning bolt", () => {
@@ -814,7 +815,7 @@ describe("status/handlers: renderDetailCodec (pure)", () => {
       hardwareAccelerated: true
     }));
 
-    assert.match(html, /<strong>Codec:<\/strong> ⚡ HEVC, 12 Mbps CBR \(Capture\)$/);
+    assert.match(html, /<strong>Codec:<\/strong> ⚡ HEVC, 12 Mbps CBR \(Capture, GPU encode\)$/);
   });
 
   test("capture mode names no rate until the status carries the resolved mode beside the bitrate", () => {
@@ -825,8 +826,8 @@ describe("status/handlers: renderDetailCodec (pure)", () => {
     const neither = handlers.renderDetailCodec(makeStream({ captureCodec: "HEVC", hardwareAccelerated: true }));
     const unresolved = handlers.renderDetailCodec(makeStream({ captureBitrate: 12000000, captureCodec: "HEVC", hardwareAccelerated: true }));
 
-    assert.match(neither, /<strong>Codec:<\/strong> ⚡ HEVC \(Capture\)$/, "a summary carrying neither names no rate");
-    assert.match(unresolved, /<strong>Codec:<\/strong> ⚡ HEVC \(Capture\)$/, "nor does a bitrate with no resolved mode");
+    assert.match(neither, /<strong>Codec:<\/strong> ⚡ HEVC \(Capture, GPU encode\)$/, "a summary carrying neither names no rate");
+    assert.match(unresolved, /<strong>Codec:<\/strong> ⚡ HEVC \(Capture, GPU encode\)$/, "nor does a bitrate with no resolved mode");
   });
 
   test("capture mode names the encoder's frame rate after the rate when the status carries it", () => {
@@ -838,19 +839,19 @@ describe("status/handlers: renderDetailCodec (pure)", () => {
     const titled = handlers.renderDetailCodec(makeStream({ ...stream, sourceFrameRate: 29 }));
     const bare = handlers.renderDetailCodec(makeStream(stream));
 
-    assert.match(titled.replace(/<[^>]*>/g, ""), /Codec: ⚡ HEVC, 12 Mbps CBR, 30 fps \(Capture\)$/, "the frame rate follows the rate at the line's end");
-    assert.match(titled, /, <span title="The page delivers 29 fps\.">30 fps<\/span> \(Capture\)$/, "with the page's rate in the span's tooltip");
-    assert.match(bare, /<strong>Codec:<\/strong> ⚡ HEVC, 12 Mbps CBR, 30 fps \(Capture\)$/, "and a summary without the page's rate names the encoder's rate bare");
+    assert.match(titled.replace(/<[^>]*>/g, ""), /Codec: ⚡ HEVC, 12 Mbps CBR, 30 fps \(Capture, GPU encode\)$/, "the frame rate follows the rate at the line's end");
+    assert.match(titled, /, <span title="The page delivers 29 fps\.">30 fps<\/span> \(Capture, GPU encode\)$/, "with the page's rate in the span's tooltip");
+    assert.match(bare, /<strong>Codec:<\/strong> ⚡ HEVC, 12 Mbps CBR, 30 fps \(Capture, GPU encode\)$/, "and a summary without the page's rate names the encoder's rate bare");
   });
 
-  test("native HLS without captureCodec renders 'Native HLS (Native HLS)'", () => {
+  test("native HLS without captureCodec renders 'Native HLS (Native HLS, no re-encode)'", () => {
 
     /* When the streaming mode is native and no capture codec is reported, both labels collapse to 'Native HLS'. The mode label still appears in parentheses,
      * which is intentional for parallelism with the capture-mode rendering.
      */
     const html = handlers.renderDetailCodec(makeStream({ streamingMode: "native" }));
 
-    assert.match(html, /Native HLS \(Native HLS\)/);
+    assert.match(html, /Native HLS \(Native HLS, no re-encode\)/);
   });
 
   test("native HLS with bandwidth + resolution appends the quality suffix", () => {
@@ -988,7 +989,7 @@ describe("status/handlers: renderDetailCodec (pure)", () => {
      */
     const html = handlers.renderDetailCodec(makeStream());
 
-    assert.match(html, /<strong>Codec:<\/strong> Unknown \(Capture\)$/);
+    assert.match(html, /<strong>Codec:<\/strong> Unknown \(Capture, CPU encode\)$/);
   });
 });
 
@@ -1596,7 +1597,7 @@ describe("status/handlers: renderStreamsTable (DOM mutator)", () => {
     })();
   });
 
-  test("hardware-accelerated capture streams render the codec badge through the badge builder", () => {
+  test("hardware-accelerated capture streams render the GPU encoder capsule", () => {
 
     return (async (): Promise<void> => {
 
@@ -1608,10 +1609,31 @@ describe("status/handlers: renderStreamsTable (DOM mutator)", () => {
 
       handlers.renderStreamsTable(harness.ctx);
 
-      const badge = ctx.document.querySelector(".stream-row[data-id=\"h\"] .stream-info .badge-flag");
+      const pill = ctx.document.querySelector(".stream-row[data-id=\"h\"] .stream-info .encoder-pill");
 
-      assert.ok(badge, "the hardware badge must render in the stream-info cell");
-      assert.equal(badge.outerHTML, generateBadge("⚡ H264", { title: "Hardware accelerated", variant: "flag" }), "the badge is the builder's hardware badge");
+      assert.ok(pill, "the encoder capsule must render in the stream-info cell");
+      assert.equal(pill.outerHTML, String(renderEncoderPill("H264", true)), "the capsule is the GPU encoder capsule");
+      assert.equal(pill.textContent, "⚡ GPU");
+    })();
+  });
+
+  test("software-encoded capture streams render the CPU encoder capsule", () => {
+
+    return (async (): Promise<void> => {
+
+      await using ctx = await createDomTestContext();
+      const harness = makeHandlerContext(asDomDocument(ctx), {
+
+        state: { streamData: { "c": makeStream({ captureCodec: "H264", hardwareAccelerated: false, id: "c", streamingMode: "capture" }) } }
+      });
+
+      handlers.renderStreamsTable(harness.ctx);
+
+      const pill = ctx.document.querySelector(".stream-row[data-id=\"c\"] .stream-info .encoder-cpu");
+
+      assert.ok(pill, "a CPU encode must be marked in the stream-info cell");
+      assert.equal(pill.textContent, "CPU");
+      assert.equal(pill.getAttribute("title"), "H264 encoded on the CPU (software)");
     })();
   });
 
@@ -1653,7 +1675,7 @@ describe("status/handlers: renderStreamsTable (DOM mutator)", () => {
 
       assert.ok(detailRow, "expanded streams must render a sibling .stream-details row");
       assert.match(detailRow.innerHTML, /watch\.example\.test\/play/);
-      assert.match(detailRow.innerHTML, /h264 \(Capture\)/);
+      assert.match(detailRow.innerHTML, /h264 \(Capture, CPU encode\)/);
       assert.match(detailRow.innerHTML, /Stall at /);
       assert.match(detailRow.innerHTML, /3 attempts, 1 page reload/);
       assert.match(detailRow.innerHTML, /1\.5 MB/);
@@ -3576,7 +3598,7 @@ describe("status/handlers: status-field render-boundary escaping", () => {
     assert.doesNotMatch(out, /<img/, "no raw tag may survive in the client breakdown");
   });
 
-  test("renderStreamsTable entity-encodes the captureCodec in the hardware-accelerated badge", () => {
+  test("renderStreamsTable entity-encodes the captureCodec in the encoder capsule", () => {
 
     /* The hardware badge carries captureCodec into the table's innerHTML through the badge builder. We render a crafted hardware-accelerated stream, read its
      * badge through the flag variant's class, and assert the badge markup carries the codec as entities with no live element parsed out of the table.
@@ -3591,10 +3613,10 @@ describe("status/handlers: status-field render-boundary escaping", () => {
 
       handlers.renderStreamsTable(harness.ctx);
 
-      const badge = ctx.document.querySelector(".stream-row[data-id=\"x\"] .badge-flag");
+      const badge = ctx.document.querySelector(".stream-row[data-id=\"x\"] .encoder-pill");
 
-      assert.ok(badge, "the hardware-accelerated badge must render");
-      assert.match(badge.innerHTML, /&lt;svg/, "the codec must be entity-encoded in the badge markup");
+      assert.ok(badge, "the encoder capsule must render");
+      assert.equal(badge.getAttribute("title"), "<svg onload=alert(1)> encoded on the GPU (hardware)", "the codec reads back as text in the capsule's title");
       assert.ok(ctx.document.querySelector(".stream-row[data-id=\"x\"] svg") === null, "no live <svg> may be parsed out of the escaped codec");
     })();
   });

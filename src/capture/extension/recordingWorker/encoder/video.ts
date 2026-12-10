@@ -100,9 +100,12 @@ export interface VideoEncoding {
  */
 export function encoderAttempts(bitrateMode: VideoBitrateMode): readonly EncoderStep[] {
 
-  const modes = Array.from(new Set<VideoBitrateMode>([ bitrateMode, "variable" ]));
+  // mCast: a hardware encoder is also asked at constant before any software step, because Chrome's VA-API encoder on Linux refuses a variable rate unless its
+  // ChromeOSHWVBREncoding feature is on, and a GPU encoding at a constant rate beats the CPU encoding at a variable one.
+  const modesFor = (acceleration: HardwareAcceleration): VideoBitrateMode[] =>
+    Array.from(new Set<VideoBitrateMode>((acceleration === "prefer-hardware") ? [ bitrateMode, "variable", "constant" ] : [ bitrateMode, "variable" ]));
 
-  return LADDER_ACCELERATIONS.flatMap((acceleration) => modes.map((mode): EncoderStep => ({ acceleration, bitrateMode: mode })));
+  return LADDER_ACCELERATIONS.flatMap((acceleration) => modesFor(acceleration).map((mode): EncoderStep => ({ acceleration, bitrateMode: mode })));
 }
 
 /**

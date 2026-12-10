@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.7 (2026-12-10)
+  * Fix: captures now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses a variable bitrate by default, so every capture asked for one and quietly fell back to the CPU. mCast now asks the GPU for a constant bitrate before it falls back to the CPU, and the container image turns on Chrome's `ChromeOSHWVBREncoding` switch so the GPU can hold a variable bitrate too.
+  * New: mCast logs a warning at startup if Chrome reports H.264 hardware encoding but its WebCodecs encoder, the one captures use, still refuses it.
+  * New: every captured stream in **Current streams** shows where its video is encoded: a green **⚡ GPU** capsule or an amber **CPU** capsule. The detail line says it too, for example "Capture, GPU encode", and a native stream says "Native HLS, no re-encode".
+  * Change: the **Services** page shows each service as its colored source capsule instead of its logo, and the **What This Order Does** examples show each channel's walk as capsules joined by ›.
+  * Change: the **Settings** title is an orange title chip, and each section title below it, on General and Advanced, is a blue chip (#3d6bff in dark mode, #0021a5 in light mode).
+
 ## 0.2.6 (2026-12-10)
   * Change: Dashboard section titles are title chips: Florida-orange (#fa4616) edges, 20px bold, with a thin rule beneath.
   * Change: **Recently tuned** lists only channels that have stopped. A channel still playing shows in **Current streams** instead.

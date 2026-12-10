@@ -293,6 +293,33 @@ export async function detectBrowserCapabilities(browser: Browser): Promise<void>
 
         const hardware = decideHardwareEncoding(facts, answers);
 
+        // mCast: when Chrome's GPU report alone named H.264, the capture extension is asked too, because the GPU report can name a codec that the WebCodecs
+        // encoder, the one captures run on, still refuses in hardware. The answer only draws a warning, so a capture's own marker stays the final word.
+        if(hardware.h264 && !Object.hasOwn(answers, "h264")) {
+
+          const ceiling = timeoutSignal(HARDWARE_ANSWER_CEILING_MS,
+            { reason: new Error("The hardware encoding question ran past " + formatProseDuration(HARDWARE_ANSWER_CEILING_MS) + ".") });
+
+          try {
+
+            const h264Query = { ...HARDWARE_REFERENCE_CAPTURE, codec: getCaptureCodecString("h264", HARDWARE_REFERENCE_CAPTURE) };
+            const answer = await readHardwareSupport({ ...h264Query, extension: getCaptureExtension(browser).extension, signal: ceiling.signal });
+
+            if(!answer.hardware) {
+
+              LOG.warn("Chrome reports H.264 hardware encoding on %s, but its WebCodecs encoder, which captures use, refuses H.264 in hardware, so captures " +
+                "will encode on the CPU. Check that /dev/dri is passed to the container and that vainfo lists VAEntrypointEncSlice or VAEntrypointEncSliceLP " +
+                "for H264.", renderer);
+            }
+          } catch(error) {
+
+            LOG.debug("browser:lifecycle", "The capture extension did not answer the H.264 hardware check: %s.", formatError(error));
+          } finally {
+
+            ceiling.cancel();
+          }
+        }
+
         setGpuCapabilities({ av1HardwareEncoding: hardware.av1, h264HardwareEncoding: hardware.h264, hevcHardwareEncoding: hardware.hevc, renderer });
 
         LOG.debug("browser:lifecycle",

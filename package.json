@@ -1,7 +1,7 @@
 {
   "name": "mcast",
   "displayName": "mCast",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Browser-based live TV capture server for Channels DVR, Plex, and IPTV clients (HLS and MPEG-TS). A fork of PrismCast.",
   "author": {
     "name": "HJD",

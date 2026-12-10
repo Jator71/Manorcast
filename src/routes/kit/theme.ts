@@ -309,6 +309,8 @@ export const THEME_COLORS: ReadonlyMap<string, ThemeColor> = new Map<string, The
 
   // The edges of the Dashboard's section title chips, Florida orange (#fa4616) in both themes, after Jay's own dashboard.
   [ "--dashboard-bracket", pair(color(0.653, 0.223, 34.4), color(0.653, 0.223, 34.4)) ],
+  // mCast: the blue of the Settings section chips, Jay's --accent-blue (#0021a5) on the light page and his --accent-blue-bright (#3d6bff) on the dark one.
+  [ "--settings-bracket", pair(color(0.355, 0.207, 264.0), color(0.585, 0.226, 266.2)) ],
 
   // The source capsules' colors, one hue each, read as text and outline over the card and its hover in both themes, which the unit suite's contrast row holds.
   ...Object.entries(SOURCE_HUES).map(([ name, hue ]): [ string, ThemeColor ] => [ "--source-" + name, pair(color(0.46, 0.17, hue), color(0.76, 0.14, hue)) ]),

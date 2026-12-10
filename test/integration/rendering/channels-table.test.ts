@@ -24,8 +24,8 @@ import { disablePredefinedChannels, enablePredefinedChannels } from "../../../sr
 import { flushHealthStateNow, loadHealthState } from "../../../src/config/services/health/healthFile.ts";
 import { getChannelListing, getDefinedSourceKeys } from "../../../src/config/channels/userChannels.ts";
 import { getChannelsParseErrorMessage, mutateChannels } from "../../../src/config/channels/store/loadedChannels.ts";
-import { getResolvedChannel, getServiceGroup, getServiceMeta, getServiceTagForChannel, getSourceDomain, getSourceLabel, getTuneWalk, getUnlistedSources,
-  resolveSourceIcon, setServiceOrder } from "../../../src/config/services/services.ts";
+import { getResolvedChannel, getServiceGroup, getSourceDomain, getSourceLabel, getTuneWalk, getUnlistedSources, setServiceOrder }
+  from "../../../src/config/services/services.ts";
 import { markSignInNeedsLogin, markSignInVerified } from "../../../src/config/services/health/signInHealth.ts";
 import { markSourceFailed, markSourcePlayed, recordDeliveredSize, recordSourceDelivery } from "../../../src/config/services/health/sourceHealth.ts";
 import { ACTIONS } from "../../../src/routes/kit/clientActions.shared.ts";
@@ -42,7 +42,7 @@ import { getProfiles } from "../../../src/config/profiles/profiles.ts";
 import { getUserChannelsFilePath } from "../../../src/config/channels/store/channelsFile.ts";
 import { mutateProfiles } from "../../../src/config/profiles/userProfiles.ts";
 import { promoteSource } from "../../../src/config/channels/store/storedSources.ts";
-import { serviceDisplaySpan } from "../../../src/routes/kit/components.ts";
+import { renderSourcePill } from "../../../src/routes/kit/sourcePill.shared.ts";
 import { writeFile } from "node:fs/promises";
 
 describe("generateChannelRowHtml - canonical / variant / override visual classes", () => {
@@ -329,14 +329,9 @@ describe("generateChannelRowHtml - the Sources cell's icon run", () => {
   // cnn's Sources cell as its row renders it.
   const cnnCell = (): string => /<button type="button" class="sources-cell"[\s\S]*?<\/button>/.exec(generateChannelRowHtml("cnn"))?.[0] ?? "";
 
-  // A source's icon as the cell draws it: its service's icon alone, read as the first source's is, its own URL's domain and its site row's icon where its service
-  // has none.
-  const iconOf = (sourceKey: string): string => {
-
-    const { domain, iconUrl } = resolveSourceIcon(sourceKey, getServiceMeta().get(getServiceTagForChannel(sourceKey)));
-
-    return serviceDisplaySpan(getSourceLabel(sourceKey) ?? "", domain, iconUrl, false, true);
-  };
+  // mCast: a source after the first as the cell draws it: the joiner, then the source's capsule.
+  const iconOf = (sourceKey: string): string => "<span class=\"sources-cell-more\" aria-hidden=\"true\">&rsaquo;</span>" +
+    String(renderSourcePill(getSourceLabel(sourceKey) ?? ""));
 
   test("the sources after the first follow a joiner as their services' icons in walk order up to the run's length, then a count titled with the rest", async () => {
 
@@ -359,18 +354,12 @@ describe("generateChannelRowHtml - the Sources cell's icon run", () => {
       assert.deepEqual(getTuneWalk("cnn"), walk, "precondition: naming the head first moved no source");
       assert.ok(walk.length >= 6, "precondition: the walk runs past the icon run's length");
       assert.equal(walk[2], "cnn", "precondition: the channel's website stands where the list puts it, behind other sources");
-      assert.ok(html.includes("<span class=\"sources-cell-more\" aria-hidden=\"true\">&rsaquo;</span><span class=\"sources-cell-icons\">" +
+      assert.ok(html.includes("<span class=\"sources-cell-pills\">" +
         walk.slice(1, 5).map(iconOf).join("") + "<span class=\"sources-cell-more\" title=\"" + escapeHtml(labels.slice(5).join(", ")) + "\">+" +
         String(walk.length - 5) + "</span></span><span class=\"badge badge-next-stream\">Own order</span></button>"),
-      "the joiner, a full run of icons in walk order, the count titled with the rest, and the badge after the run");
+      "a full run of capsules in walk order, each behind its joiner, the count titled with the rest, and the badge after the run");
       assert.ok(html.includes("aria-label=\"Sources for CNN: " + labels.map((label) => escapeHtml(label)).join(", ") + "\""), "the label names every source");
-      assert.equal(getServiceMeta().get(getServiceTagForChannel("cnn"))?.domain, undefined, "precondition: Channel Website has no domain of its own");
 
-      const websiteIcon = escapeHtml(DOMAIN_CONFIG[getSourceDomain("cnn")]?.iconUrl ?? "");
-
-      assert.ok(websiteIcon, "precondition: the website's site row declares an icon");
-      assert.ok(html.includes(" data-domain=\"" + getSourceDomain("cnn") + "\" data-icon-url=\"" + websiteIcon + "\" data-logo-only>" +
-        escapeHtml(labels[2] ?? "") + "</span>"), "so the website's icon draws its own URL's domain and the icon its site row declares");
     } finally {
 
       setServiceOrder([]);
@@ -388,16 +377,16 @@ describe("generateChannelRowHtml - the Sources cell's icon run", () => {
       const five = listCnn(5);
 
       assert.equal(five.length, 5, "precondition: the walk fills the run exactly");
-      assert.ok(cnnCell().includes("<span class=\"sources-cell-icons\">" + five.slice(1).map(iconOf).join("") + "</span>"), "a full run of icons and no count");
+      assert.ok(cnnCell().includes("<span class=\"sources-cell-pills\">" + five.slice(1).map(iconOf).join("") + "</span>"), "a full run of capsules and no count");
 
       const two = listCnn(1);
 
       assert.equal(two.length, 2, "precondition: the website leads a list leaving it out");
-      assert.ok(cnnCell().includes("<span class=\"sources-cell-icons\">" + iconOf(two[1] ?? "") + "</span>"), "one icon follows the head");
+      assert.ok(cnnCell().includes("<span class=\"sources-cell-pills\">" + iconOf(two[1] ?? "") + "</span>"), "one capsule follows the head");
 
       assert.equal(listCnn(0).length, 1, "precondition: no list walks the head alone");
-      assert.ok(cnnCell().includes("class=\"provider-display\""), "the head is named");
-      assert.doesNotMatch(cnnCell(), /sources-cell-more|sources-cell-icons/, "and nothing follows it");
+      assert.ok(cnnCell().includes("class=\"source-pill "), "the head is named");
+      assert.doesNotMatch(cnnCell(), /sources-cell-more|sources-cell-pills/, "and nothing follows it");
     } finally {
 
       setServiceOrder([]);
@@ -421,7 +410,7 @@ describe("generateChannelRowHtml - the Sources cell's icon run", () => {
       const labels = walk.map((sourceKey) => escapeHtml(getSourceLabel(sourceKey) ?? ""));
 
       assert.deepEqual(walk, [ ...ranked.slice(1), ranked[0] ], "precondition: the head of the rank needs a login and moves to the end of the walk");
-      assert.ok(cnnCell().includes("<span class=\"sources-cell-icons\">" + walk.slice(1).map(iconOf).join("") + "</span>"), "the run follows the walk, the head last");
+      assert.ok(cnnCell().includes("<span class=\"sources-cell-pills\">" + walk.slice(1).map(iconOf).join("") + "</span>"), "the run follows the walk, the head last");
       assert.ok(cnnCell().includes("aria-label=\"Sources for CNN: " + labels.join(", ") + "\""), "and the label names the walk in its order");
     } finally {
 

@@ -25,6 +25,7 @@ import { CHANNEL_MENU_IDS } from "./menus.shared.ts";
 import { CONFIG } from "../../../config/settings/configuration.ts";
 import type { ChannelTagSet } from "./servicesPanel.shared.ts";
 import { ICON_GLOBE } from "../../kit/icons.ts";
+import { renderSourcePill } from "../../kit/sourcePill.shared.ts";
 import type { LoginStatus } from "../../kit/components.ts";
 import type { Markup } from "../../../utils/index.ts";
 import type { SourceEntry } from "../../../config/services/services.ts";
@@ -300,9 +301,8 @@ function renderServiceRow({ anchored, automaticLogin, channels, idPrefix, info, 
       actionAttribute("change", ACTIONS.toggleServiceRow), boxState, ">"),
     html("<label class=\"service-label\" for=\"", id, "\">"),
 
-    // Channel Website has no domain to draw an icon from, so the row leads with the globe and the span keeps the text the icon pass reads.
-    html("<span class=\"service-name\">", isDirect ? html("<span class=\"provider-generic-icon\">", ICON_GLOBE, "</span>") : "",
-      serviceDisplaySpan(name, info?.domain, info?.iconUrl), "</span>"),
+    // mCast: each service shows as its colored source capsule rather than its logo, as the Channels page and the Dashboard show sources.
+    html("<span class=\"service-name\">", renderSourcePill(name), "</span>"),
     ...(isDirect ? [html("<span class=\"service-note\">", escapeHtml(DIRECT_NOTE), "</span>")] : []),
     html("</label>"),
 
@@ -413,7 +413,8 @@ function generateExamples(listing: readonly ChannelListingEntry[]): Markup {
 
   return joinMarkup(examples.map(({ key, name }) => {
 
-    const walk = joinMarkup(getTuneWalk(key).map((sourceKey) => escapeHtml(getSourceLabel(sourceKey) ?? sourceKey)), " &rarr; ");
+    const walk = joinMarkup(getTuneWalk(key).map((sourceKey) => renderSourcePill(getSourceLabel(sourceKey) ?? sourceKey)),
+      "<span class=\"sources-cell-more\" aria-hidden=\"true\">&rsaquo;</span>");
 
     return html("<div class=\"service-example\"><span class=\"service-example-name\">", escapeHtml(name), "</span><span class=\"service-example-walk\">", walk,
       "</span></div>");

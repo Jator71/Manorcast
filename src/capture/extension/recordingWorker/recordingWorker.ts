@@ -300,7 +300,12 @@ async function hardwareSupport(query: HardwareSupportQuery): Promise<HardwareSup
 
   // The question is asked in the variable mode, the one every capture can fall back to, so its answer names the GPU's support for the codec whatever bitrate
   // mode a stream asks for.
-  return { hardware: await isVideoCaptureSupported(query, { acceleration: "prefer-hardware", bitrateMode: "variable" }),
+  // mCast: a hardware encoder that holds only a constant rate, as Chrome's VA-API encoder on Linux does by default, still answers hardware, because the
+  // capture's ladder asks it at constant before any software step.
+  const hardware = await isVideoCaptureSupported(query, { acceleration: "prefer-hardware", bitrateMode: "variable" }) ||
+    await isVideoCaptureSupported(query, { acceleration: "prefer-hardware", bitrateMode: "constant" });
+
+  return { hardware,
     supported: await isVideoCaptureSupported(query, { acceleration: "no-preference", bitrateMode: "variable" }) };
 }
 
