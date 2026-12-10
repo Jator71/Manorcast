@@ -21,7 +21,7 @@ describe("renderRecentTunes", () => {
 
   test("says no channel has been tuned when the history is empty", () => {
 
-    assert.match(String(renderRecentTunes([], NOW)), /No channels tuned yet/);
+    assert.match(String(renderRecentTunes([], NOW)), /Nothing has finished playing yet/);
   });
 
   test("draws the channel's own logo when its configuration sets one, and its monogram when it does not", () => {
@@ -34,10 +34,18 @@ describe("renderRecentTunes", () => {
     assert.match(withoutLogo, /recent-monogram">UN</);
   });
 
-  test("says how long an ended tune played, and marks a tune still playing", () => {
+  test("says how long an ended tune played, and leaves out a tune still playing, which Current streams shows", () => {
 
     assert.match(String(renderRecentTunes([entry()], NOW)), /Watched 1h · ended /);
-    assert.match(String(renderRecentTunes([entry({ endedAt: null })], NOW)), /recent-playing[\s\S]*Playing<\/span> · started /);
+    assert.match(String(renderRecentTunes([entry({ endedAt: null })], NOW)), /Nothing has finished playing yet/);
+    assert.doesNotMatch(String(renderRecentTunes([ entry({ endedAt: null, name: "TNT" }), entry() ], NOW)), /TNT/);
+  });
+
+  test("lists at most five ended tunes", () => {
+
+    const six = Array.from({ length: 6 }, (_, index) => entry({ name: "Channel " + String(index) }));
+
+    assert.equal(String(renderRecentTunes(six, NOW)).match(/recent-item/g)?.length, 5);
   });
 
   test("escapes the names it shows", () => {

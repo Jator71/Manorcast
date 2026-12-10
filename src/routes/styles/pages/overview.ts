@@ -53,13 +53,14 @@ export function generateOverviewStyles(): string {
     ".overview-head { display: flex; align-items: baseline; gap: 12px; margin: 32px " + PANEL_BLOCK_INSET + " 12px; }",
     ".overview-head h2 { margin: 0; color: var(--text-heading); font-size: var(--type-title); }",
 
-    /* The Dashboard's section titles stand between orange brackets, a rounded stroke either side of the words, the look of mCast's earlier dashboard. The
-     * brackets are drawn, not typed, so a screen reader reads the title alone.
+    /* The Dashboard's section titles stand between thin red-orange brackets, a shallow arc either side of the words set close against them, the look of Jay's
+     * own dashboard. The brackets are drawn, not typed, so a screen reader reads the title alone.
      */
-    ".overview-head h2 { display: inline-flex; align-items: stretch; gap: 9px; }",
-    ".overview-head h2::before, .overview-head h2::after { content: \"\"; flex: none; width: 7px; margin: 1px 0; border: 3px solid var(--icon-attention); }",
-    ".overview-head h2::before { border-right: none; border-radius: 12px 0 0 12px; }",
-    ".overview-head h2::after { border-left: none; border-radius: 0 12px 12px 0; }",
+    ".overview-head h2 { display: inline-flex; align-items: stretch; gap: 5px; }",
+    ".overview-head h2::before, .overview-head h2::after { content: \"\"; flex: none; width: 5px; margin: -1px 0; " +
+      "border: 2px solid var(--dashboard-bracket); }",
+    ".overview-head h2::before { border-right: none; border-radius: 100% 0 0 100% / 50% 0 0 50%; }",
+    ".overview-head h2::after { border-left: none; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }",
     ".overview-head { align-items: center; }",
     ".overview-head > :not(h2) { margin-left: auto; color: var(--text-secondary); font-size: var(--type-control); }",
 
@@ -227,12 +228,11 @@ export function generateOverviewStyles(): string {
       ".streams-table :is(.details-header, .details-metrics) { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 4px; } " +
       ".streams-table :is(.details-started, .details-recovery, .details-memory) { white-space: normal; } }",
     /* Recently tuned lists the last channels played, newest first, each a compact tile: the logo the channel's own configuration sets, or its monogram, beside
-     * its name with the service it played from, the show it last reported and how long it played. A tune still playing is marked in the healthy color.
+     * its name with the service it played from, the show it last reported and how long it played.
      */
     ".recent-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0; padding: 12px; list-style: none; }",
     ".recent-item { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-hairline); " +
       "border-radius: 10px; background: var(--surface-quiet); }",
-    ".recent-playing { box-shadow: inset 3px 0 0 var(--stream-healthy); }",
     ".recent-logo { display: grid; flex: none; place-items: center; width: 56px; height: 40px; overflow: hidden; border-radius: 6px; }",
     ".recent-logo-image { max-width: 56px; max-height: 40px; object-fit: contain; }",
     ".recent-monogram { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--surface-accent); " +
@@ -244,7 +244,6 @@ export function generateOverviewStyles(): string {
       "font-size: 0.6875rem; font-weight: 600; }",
     ".recent-show { overflow: hidden; color: var(--text-primary); font-size: var(--type-control); text-overflow: ellipsis; white-space: nowrap; }",
     ".recent-when { color: var(--text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }",
-    ".recent-live { color: var(--status-success-text); font-weight: 600; }",
     ".recent-empty { margin: 0; padding: 18px; color: var(--text-secondary); }"
   ].join("\n");
 }
