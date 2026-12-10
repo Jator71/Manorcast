@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.8 (2026-12-10)
+  * Fix: captures above 30 fps now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses any frame rate over 30, so a 60 fps capture fell back to the CPU even after 0.2.7. mCast now configures the GPU encoder at 30 fps and still hands it every frame the page delivers, with the bitrate scaled so the stream keeps the bitrate you set. The startup hardware check asks at 30 fps too, so the "WebCodecs encoder refuses H.264" warning no longer appears on a working GPU.
+
 ## 0.2.7 (2026-12-10)
   * Fix: captures now encode on the Intel GPU. Chrome's VA-API encoder on Linux refuses a variable bitrate by default, so every capture asked for one and quietly fell back to the CPU. mCast now asks the GPU for a constant bitrate before it falls back to the CPU, and the container image turns on Chrome's `ChromeOSHWVBREncoding` switch so the GPU can hold a variable bitrate too.
   * New: mCast logs a warning at startup if Chrome reports H.264 hardware encoding but its WebCodecs encoder, the one captures use, still refuses it.

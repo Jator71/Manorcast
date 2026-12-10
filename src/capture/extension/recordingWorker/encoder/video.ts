@@ -57,7 +57,53 @@ export interface EncoderStep {
 export interface ResolvedVideoEncoderConfig {
 
   readonly config: VideoEncoderConfig;
+
+  // mCast: the frame rate a hardware encoder that refuses the requested rate is configured at, or null when the encoder runs at the requested rate.
+  readonly encodeRateCap: number | null;
   readonly step: EncoderStep;
+}
+
+/**
+ * mCast: the highest frame rate Chrome's VA-API encoder on Linux accepts. Its vaapi_wrapper holds kMaxEncoderFramerate at 30, so a 60 fps capture is refused a
+ * hardware encoder and falls to software. A capture asking for more is configured at this rate, with its bitrate scaled to the frames the tab really delivers, so
+ * the GPU encodes every frame and the stream keeps the bitrate it asked for.
+ */
+export const HARDWARE_FRAME_RATE_CAP = 30;
+
+/**
+ * mCast: returns the encoder's frame rate and bitrate for a capture whose tab delivers frames at a given rate, under a frame rate cap. Below the cap the encoder runs
+ * at the delivered rate and the target bitrate. Above it the encoder runs at the cap, and because the encoder budgets bits per expected frame, the bitrate is scaled
+ * down by the cap over the delivered rate, so the frames the tab really delivers add up to the target bitrate.
+ * @param rate - The rate the tab delivers frames at, or is asked to.
+ * @param targetBitrate - The bitrate the capture asked for.
+ * @param cap - The frame rate cap, or null for none.
+ * @returns The frame rate and bitrate to configure.
+ */
+export function cappedEncoderRate(rate: number, targetBitrate: number, cap: number | null): { bitrate: number; framerate: number } {
+
+  if((cap === null) || (rate <= cap)) {
+
+    return { bitrate: targetBitrate, framerate: rate };
+  }
+
+  return { bitrate: Math.round((targetBitrate * cap) / rate), framerate: cap };
+}
+
+/**
+ * mCast: returns a capture as a hardware encoder capped at HARDWARE_FRAME_RATE_CAP is asked about it, or null when the capture asks for no more than the cap.
+ * @param capture - The capture.
+ * @returns The capped capture, or null.
+ */
+export function hardwareCappedCapture(capture: VideoCapture): VideoCapture | null {
+
+  if(capture.frameRate <= HARDWARE_FRAME_RATE_CAP) {
+
+    return null;
+  }
+
+  const { bitrate, framerate } = cappedEncoderRate(capture.frameRate, capture.bitrate, HARDWARE_FRAME_RATE_CAP);
+
+  return { ...capture, bitrate, frameRate: framerate };
 }
 
 // The accelerations the ladder tries, in order: a hardware encoder preferred, and then no preference, which software encoding satisfies.
@@ -154,12 +200,21 @@ export async function isVideoCaptureSupported(capture: VideoCapture, step: Encod
  */
 export async function resolveVideoEncoderConfig(capture: VideoCapture, bitrateMode: VideoBitrateMode): Promise<ResolvedVideoEncoderConfig | null> {
 
+  const capped = hardwareCappedCapture(capture);
+
   for(const step of encoderAttempts(bitrateMode)) {
 
     // eslint-disable-next-line no-await-in-loop -- the ladder is asked in order and stops at the first step the platform accepts.
     if(await isVideoCaptureSupported(capture, step)) {
 
-      return { config: videoEncoderConfig(capture, step), step };
+      return { config: videoEncoderConfig(capture, step), encodeRateCap: null, step };
+    }
+
+    // mCast: a hardware encoder that refuses the requested rate is asked again at the cap, before any software step.
+    // eslint-disable-next-line no-await-in-loop -- as above.
+    if(capped && (step.acceleration === "prefer-hardware") && await isVideoCaptureSupported(capped, step)) {
+
+      return { config: videoEncoderConfig(capped, step), encodeRateCap: HARDWARE_FRAME_RATE_CAP, step };
     }
   }
 
@@ -286,6 +341,13 @@ export interface StartVideoEncodingOptions {
   // The configuration of the step resolveVideoEncoderConfig accepted.
   readonly config: VideoEncoderConfig;
 
+  // mCast: the frame rate cap the configuration was accepted under, or null for none. A capped encoding reads its requested rate and bitrate from these two.
+  readonly encodeRateCap?: number | null;
+
+  // mCast: the frame rate and bitrate the capture asked for, which a capped configuration does not carry. Each defaults to the configuration's own.
+  readonly requestedFrameRate?: number;
+  readonly targetBitrate?: number;
+
   // The media time between requested keyframes, in microseconds.
   readonly keyFrameIntervalUs: number;
 
@@ -342,10 +404,14 @@ export function startVideoEncoding(options: StartVideoEncodingOptions): VideoEnc
 
   const { config, keyFrameIntervalUs, minFrameRate, onError, onFirstFrame, readable, shedBoundFrames, writer } = options;
   const firstKey = Promise.withResolvers<undefined>();
+  const encodeRateCap = options.encodeRateCap ?? null;
+  const requestedRate = options.requestedFrameRate ?? config.framerate;
+  const targetBitrate = options.targetBitrate ?? config.bitrate;
 
-  // The delivered-rate window, its ceiling the rate the configuration carries. A configuration carrying no frame rate takes no window at all.
-  const rate: RateWindow | null = (config.framerate === undefined) ? null :
-    { ceiling: config.framerate, configuredRate: config.framerate, pendingRate: null, settled: false, windowFrames: 0, windowStartUs: null };
+  // The delivered-rate window, its ceiling the rate the capture asked for. A configuration carrying no frame rate takes no window at all. Under a cap the window
+  // tracks the rate the tab delivers, and the encoder is configured at that rate held under the cap, its bitrate scaled to match.
+  const rate: RateWindow | null = (requestedRate === undefined) ? null :
+    { ceiling: requestedRate, configuredRate: requestedRate, pendingRate: null, settled: false, windowFrames: 0, windowStartUs: null };
 
   // The capture timestamp of the last frame the track delivered, encoded or shed, and null until the first, so every recording starts afresh.
   let lastUs: number | null = null;
@@ -444,7 +510,8 @@ export function startVideoEncoding(options: StartVideoEncodingOptions): VideoEnc
       return;
     }
 
-    encoder.configure({ ...config, framerate: decision.rate });
+    encoder.configure((targetBitrate === undefined) ? { ...config, framerate: decision.rate } :
+      { ...config, ...cappedEncoderRate(decision.rate, targetBitrate, encodeRateCap) });
     rate.configuredRate = decision.rate;
     rate.settled = true;
     writer.sendVideoRate(decision.rate, delivered);
