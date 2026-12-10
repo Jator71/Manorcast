@@ -25,7 +25,7 @@ services:
       - SCREEN_WIDTH=${SCREEN_WIDTH:-1920}
       - SCREEN_HEIGHT=${SCREEN_HEIGHT:-1080}
       - SCREEN_DEPTH=${SCREEN_DEPTH:-24}
-      - MANORCAST_TUNERS=${MANORCAST_TUNERS:-0} # Dedicated-screen tuners (0 = off, up to 8). Each tuner is its own display and Chrome, about 0.6-1 GB each.
+      - MANORCAST_TUNERS=${MANORCAST_TUNERS:-0} # Dedicated-screen tuners (0 = off, up to 8), about 0.6-1 GB each. Set here, it locks Settings > Dedicated Tuners; leave it out to change it live there.
       - MANORCAST_VIDEO_ENCODER=${MANORCAST_VIDEO_ENCODER:-chrome} # chrome (default), vaapi = Intel GPU encode via FFmpeg (needs /dev/dri), x264 = CPU encode via FFmpeg.
       - LIBVA_DRIVER_NAME=${LIBVA_DRIVER_NAME:-iHD} # Override below with LIBVA_DRIVER_NAME=i965 for older Intel GPUs (pre-Gen 9 aka Skylake).
     healthcheck:

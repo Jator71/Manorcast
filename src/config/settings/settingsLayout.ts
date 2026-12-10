@@ -58,7 +58,7 @@ const SETTINGS_SECTIONS: readonly { readonly displayName: string; readonly id: s
 
     displayName: "Streams",
     id: "streams",
-    paths: ["streaming.maxConcurrentStreams"],
+    paths: [ "streaming.maxConcurrentStreams", "streaming.tuners" ],
     subtab: SETTINGS_TAB.id
   },
   {

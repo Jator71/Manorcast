@@ -15,7 +15,10 @@ import { existsSync } from "node:fs";
 import { getChromeDataDir, getDataDir } from "../config/paths.ts";
 import { installConfiguredIdentity } from "./browserIdentity.ts";
 import { copyLoginProfile, loginStamp } from "./profileCopy.ts";
+import type { ChangeRejection, ConfigChange } from "../config/settings/reactivity.ts";
 import { CONFIG } from "../config/settings/configuration.ts";
+import type { Config } from "../types/index.ts";
+import { registerConfigChangeHandler } from "../config/settings/reactivity.ts";
 import { getPresetViewportFor } from "../config/settings/presets.ts";
 import { getResolvedChannel } from "../config/services/services.ts";
 import { launch } from "puppeteer-core";
@@ -33,7 +36,7 @@ let pool: Nullable<TunerPool> = null;
  */
 export function getTunerPool(): TunerPool {
 
-  pool ??= new TunerPool(readTunerPoolSettings(), {
+  pool ??= new TunerPool({ ...readTunerPoolSettings(), tuners: CONFIG.streaming.tuners }, {
 
     copyLogins: (profileDir: string): number => copyLoginProfile(getChromeDataDir(CONFIG), profileDir),
     delay: async (ms: number): Promise<void> => systemClock.delay(ms),
@@ -55,6 +58,22 @@ export function getTunerPool(): TunerPool {
 
   return pool;
 }
+
+/**
+ * Applies a saved Dedicated Tuners setting to the running pool, so the count changes without a restart.
+ * @param _changes - The changes the save made.
+ * @param next - The configuration after the save.
+ * @returns No rejections.
+ */
+export async function applyTunerCountChange(_changes: readonly ConfigChange[], next: Readonly<Config>): Promise<readonly ChangeRejection[]> {
+
+  await getTunerPool().resize(next.streaming.tuners);
+
+  return [];
+}
+
+// Module-load side effect: register the handler once per process, as every config-change handler registers.
+registerConfigChangeHandler("streaming.tuners", applyTunerCountChange);
 
 /**
  * Opens a stream's page on a free dedicated-screen tuner when the channel is set to one.

@@ -63,6 +63,32 @@ export function hostVideoSetting(choice: VideoEncoderChoice): { hostVideo?: "cpu
 }
 
 /**
+ * Describes where captured video is encoded when the host encodes it, for the startup log.
+ * @param choice - The choice.
+ * @returns The log line, or null for Chrome's own encoder.
+ */
+export function describeHostVideoEncoder(choice: VideoEncoderChoice): string | null {
+
+  switch(choice) {
+
+    case "vaapi": {
+
+      return "Capture video is encoded by FFmpeg on the GPU (h264_vaapi), so Chrome's own hardware encoder is not used.";
+    }
+
+    case "x264": {
+
+      return "Capture video is encoded by FFmpeg on the CPU (libx264), so Chrome's own hardware encoder is not used.";
+    }
+
+    default: {
+
+      return null;
+    }
+  }
+}
+
+/**
  * What the host's encoder encodes at, beside the frames' layout.
  */
 export interface HostVideoRate {

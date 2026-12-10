@@ -3,7 +3,7 @@
  * videoEncoder.test.ts: Unit tests for the video encoder choice the environment makes and the FFmpeg argv of the host's video encoder.
  */
 
-import { buildHostVideoArgs, hostVideoSetting, readVideoEncoderChoice } from "./videoEncoder.ts";
+import { buildHostVideoArgs, describeHostVideoEncoder, hostVideoSetting, readVideoEncoderChoice } from "./videoEncoder.ts";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -56,6 +56,16 @@ describe("hostVideoSetting", () => {
     assert.deepEqual(hostVideoSetting("chrome"), {});
     assert.deepEqual(hostVideoSetting("vaapi"), { hostVideo: "gpu" });
     assert.deepEqual(hostVideoSetting("x264"), { hostVideo: "cpu" });
+  });
+});
+
+describe("describeHostVideoEncoder", () => {
+
+  test("names the host encoder for VA-API and libx264, and nothing for Chrome's encoder", () => {
+
+    assert.match(describeHostVideoEncoder("vaapi") ?? "", /GPU \(h264_vaapi\)/);
+    assert.match(describeHostVideoEncoder("x264") ?? "", /CPU \(libx264\)/);
+    assert.equal(describeHostVideoEncoder("chrome"), null);
   });
 });
 

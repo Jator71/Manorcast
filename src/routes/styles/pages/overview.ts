@@ -181,6 +181,7 @@ export function generateOverviewStyles(): string {
     // Connect a player: each player's name with its Copy, the address in the mono stack on the sunken fill, whole however long, and how to add it beneath.
     ".overview-connect { padding: 14px 18px; }",
     ".overview-connect + .overview-connect { border-top: 1px solid var(--border-hairline); }",
+    ".overview-connect:empty { display: none; }",
     ".overview-connect-head { display: flex; align-items: center; gap: 12px; color: var(--text-heading); font-size: var(--type-control); font-weight: 600; }",
     ".overview-connect-head > .btn { margin-left: auto; }",
     ".overview-address { display: block; margin: 8px 0 7px; padding: 8px 11px; border-radius: var(--radius-md); background: var(--surface-sunken); " +
@@ -228,8 +229,9 @@ export function generateOverviewStyles(): string {
     ".recent-logo-image { max-width: 56px; max-height: 40px; object-fit: contain; }",
     ".recent-monogram { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--surface-accent); " +
       "color: var(--text-accent); font-size: var(--type-control); font-weight: 700; }",
-    ".recent-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }",
+    ".recent-text { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.3; }",
     ".recent-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }",
+    ".recent-title .source-pill { margin-left: auto; }",
     ".recent-name { overflow: hidden; color: var(--text-heading); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }",
     ".source-pill { display: inline-block; flex: none; padding: 0 6px; border: 1px solid currentColor; border-radius: var(--radius-pill); " +
       "font-size: 0.6875rem; font-weight: 600; line-height: 1.5; vertical-align: middle; white-space: nowrap; }",

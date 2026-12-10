@@ -11,13 +11,14 @@ import { RECENT_PLACE, renderRecentTunes } from "./recent.shared.ts";
 import { systemClock } from "homebridge-plugin-utils";
 import { escapeHtml, html, joinMarkup } from "../../../utils/index.ts";
 import { CONFIG } from "../../../config/settings/configuration.ts";
+import { MPEGTS_PLAYLIST_PATH } from "../../endpoints/playlist.ts";
 import type { LoginAlertView } from "../loginAlert.shared.ts";
 import type { Markup } from "../../../utils/index.ts";
 import type { OverviewFacts } from "./overviewFacts.shared.ts";
 import type { OverviewView } from "./overview.shared.ts";
 import type { StreamStatus, SystemStatus } from "../../../streaming/statusEmitter.shared.ts";
 import { TUNERS_PLACE, TUNERS_TOTAL_ATTRIBUTE, renderTunerCount } from "./tuners.shared.ts";
-import { readTunerPoolSettings } from "../../../manorcast/tuners.ts";
+import { clampTunerCount } from "../../../manorcast/tuners.ts";
 import type { TuneHistoryEntry } from "../../../streaming/tuneHistory.shared.ts";
 
 /* The Overview reads top to bottom as questions in order: is anything wrong, what is playing, and where to go next. The status line and Get started lead,
@@ -68,7 +69,7 @@ function renderSection({ aside, body, id, title }: { aside: Markup; body: Markup
 }
 
 /**
- * Renders Connect a player: the playlist Channels DVR adds, and Plex's entry, in the place the page writes it into again as HDHomeRun's settings move.
+ * Renders Connect a player: the HLS and MPEG-TS playlist links, and Plex's entry, in the place the page writes it into again as HDHomeRun's settings move.
  * @param options - The render's inputs.
  * @param options.baseUrl - The address the page was reached at.
  * @param options.facts - The Overview's facts, which carry HDHomeRun's port.
@@ -79,12 +80,14 @@ function renderConnect({ baseUrl, facts }: { baseUrl: string; facts: OverviewFac
   // Plex reaches PrismCast at the host the page was reached at, and a forwarded host the address cannot parse falls back on the configured one, as the base
   // address does for a host it lacks.
   const host = URL.parse(baseUrl)?.hostname ?? CONFIG.server.host;
-  const playlist = { name: "playlist", value: baseUrl + "/playlist" } as const;
-  const channelsDvr = renderPlayer({ address: playlist, how: html("Add as an M3U playlist, HLS format. <a href=\"", escapeHtml(helpAddress("add-to-channels-dvr")),
-    "\">Show me how</a>"), name: "Channels DVR" });
+  // mCast: the two playlists, one entry each: HLS (Channels DVR and most players) and MPEG-TS (IPTV clients that want a TS stream).
+  const hls = renderPlayer({ address: { name: "playlist", value: baseUrl + "/playlist" }, how: html("M3U playlist of HLS streams, for Channels DVR and most ",
+    "players. <a href=\"", escapeHtml(helpAddress("add-to-channels-dvr")), "\">Show me how</a>"), name: "HLS stream link" });
+  const mpegts = renderPlayer({ address: { name: "mpegtsPlaylist", value: baseUrl + MPEGTS_PLAYLIST_PATH },
+    how: html("M3U playlist of MPEG-TS streams, for IPTV players that want a TS stream."), name: "MPEG-TS stream link" });
 
   // The Plex entry's place is the entry's own box, so the hairline between adjacent entries divides them whether HDHomeRun is on or off.
-  return html("<div class=\"card\"><div class=\"overview-connect\">", channelsDvr, "</div><div id=\"", OVERVIEW_PLACES.plex, "\" class=\"overview-connect\">",
+  return html("<div class=\"card\"><div class=\"overview-connect\">", hls, "</div><div class=\"overview-connect\">", mpegts, "</div><div id=\"", OVERVIEW_PLACES.plex, "\" class=\"overview-connect\">",
     renderPlexPlayer({ host, port: facts.hdhrPort }), "</div></div>");
 }
 
@@ -96,7 +99,7 @@ function renderConnect({ baseUrl, facts }: { baseUrl: string; facts: OverviewFac
 export function generateOverviewContent({ baseUrl, facts, loginAlert, streams: playing, system, tuneHistory }: OverviewContentOptions): Markup {
 
   // mCast: the tuners the streams playing hold, of the pool's fixed size.
-  const tunerTotal = readTunerPoolSettings().tuners;
+  const tunerTotal = clampTunerCount(CONFIG.streaming.tuners);
   const tunersBusy = playing.filter((stream) => (stream.tuner ?? null) !== null).length;
   const view: OverviewView = { facts, figuresInMarkup: true, logins: loginAlert.count, system, uptime: system.uptime };
 

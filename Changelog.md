@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.9 (2026-12-10)
+  * New: **Settings → Streams → Dedicated Tuners** sets how many dedicated-screen tuners run (0-8), and a change applies at once with no container restart. New tuners start with the next stream that needs one. A removed tuner stops right away if it's idle, or when its stream ends. `MANORCAST_TUNERS` still works but locks the setting, so remove it from the stack to manage the count in Settings.
+  * Change: **Connect a player** shows two links, each with a Copy button: **HLS stream link** (`/playlist`) and **MPEG-TS stream link** (`/playlist/mpegts`). The Plex entry shows only while the HDHomeRun emulation is on.
+  * Change: in **Recently tuned**, the source capsule sits at the right end of the line instead of beside the channel name.
+  * Change: source capsules drop a trailing ".com" or ".org", so "ESPN.com" reads "ESPN" and "NBC.com" reads "NBC".
+  * Change: VH1.com is no longer a source, since its site no longer streams live TV. VH1 still plays through the TV services that carry it.
+  * Fix: with `MANORCAST_VIDEO_ENCODER=vaapi` or `x264`, the startup log no longer warns that Chrome's WebCodecs encoder refuses H.264 in hardware and that captures will encode on the CPU, since FFmpeg encodes them. It says where video is encoded instead, for example "Capture video is encoded by FFmpeg on the GPU (h264_vaapi)".
+
 ## 0.2.8 (2026-12-10)
   * New: `MANORCAST_VIDEO_ENCODER=vaapi` encodes captured video on the Intel GPU through FFmpeg's `h264_vaapi` (low-power mode), for hosts where Chrome's own VA-API encoder never starts, which shows as empty encode and decode lists under Video Acceleration Information in chrome://gpu. Chrome still captures the tab and its audio. The tab's frames go to the host uncompressed and FFmpeg encodes them on the render node (`/dev/dri/renderD128`, or `MANORCAST_VAAPI_DEVICE`). `x264` does the same on the CPU through libx264. The default, `chrome`, keeps Chrome's encoder. The image now includes Debian's FFmpeg, which has VA-API.
   * Fix: 60 fps channels now capture at 60 fps in the container. Chrome can't read a refresh rate from the virtual display, so it paced frames from a guess and the page's player dropped 15-30% of a 60 fps source's frames, which left captures at 40-46 fps. The image's Chrome now runs with vsync and its frame rate limit off (`--disable-gpu-vsync --disable-frame-rate-limit`), which brought drops to 0-1% and captures to 59-60 fps. `MANORCAST_CHROME_VSYNC=on` restores Chrome's own pacing.

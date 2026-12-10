@@ -9,7 +9,7 @@ import { describe, test } from "node:test";
 import type { CaptureBrowser } from "../capture/index.ts";
 import type { ChildProcess } from "node:child_process";
 import { EventEmitter } from "node:events";
-import type { TunerPoolPorts } from "./tuners.ts";
+import type { TunerLease, TunerPoolPorts } from "./tuners.ts";
 import assert from "node:assert/strict";
 
 const SIZE = { height: 720, width: 1280 };
@@ -308,5 +308,54 @@ describe("TunerPool", () => {
 
     assert.ok(ports.browsers.every((browser) => !browser.connected));
     assert.deepEqual(pool.status().ready, 0);
+  });
+
+  test("resize turns the pool on and adds tuners while it runs", async () => {
+
+    const ports = makePorts();
+    const pool = new TunerPool(readTunerPoolSettings({}), ports);
+
+    assert.equal(await pool.acquire(SIZE), null, "off with no tuners");
+
+    await pool.resize(2);
+
+    const [ a, b ] = await Promise.all([ pool.acquire(SIZE), pool.acquire(SIZE) ]);
+
+    assert.deepEqual([ a?.index, b?.index ].toSorted(), [ 0, 1 ]);
+    assert.deepEqual(pool.status(), { busy: 2, ready: 2, total: 2 });
+  });
+
+  test("resize stops an idle removed tuner at once, and a busy one only when its stream releases it", async () => {
+
+    const ports = makePorts();
+    const pool = new TunerPool(readTunerPoolSettings({ MANORCAST_TUNERS: "3" }), ports);
+    const leases = await Promise.all([ pool.acquire(SIZE), pool.acquire(SIZE), pool.acquire(SIZE) ]);
+    const byIndex = (index: number): TunerLease | null => leases.find((lease) => lease?.index === index) ?? null;
+
+    byIndex(2)?.release();
+    await pool.resize(1);
+
+    const browserOf = (index: number): Browser | undefined => byIndex(index)?.browser;
+
+    assert.equal(browserOf(2)?.connected, false, "the idle tuner stopped");
+    assert.equal(browserOf(1)?.connected, true, "the busy tuner keeps its stream");
+    assert.deepEqual(pool.status(), { busy: 1, ready: 1, total: 1 });
+
+    byIndex(1)?.release();
+    await new Promise((resolve) => { setImmediate(resolve); });
+
+    assert.equal(browserOf(1)?.connected, false, "the removed tuner stopped once released");
+    assert.equal(await pool.acquire(SIZE), null, "only tuner 1 remains, and it is busy");
+  });
+
+  test("resize to zero turns the pool off, and clamps out-of-range counts", async () => {
+
+    const pool = new TunerPool(readTunerPoolSettings({ MANORCAST_TUNERS: "1" }), makePorts());
+
+    await pool.resize(0);
+    assert.equal(await pool.acquire(SIZE), null);
+
+    await pool.resize(99);
+    assert.equal(pool.status().total, MAX_TUNERS);
   });
 });
