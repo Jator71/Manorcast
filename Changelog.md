@@ -9,6 +9,7 @@ entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases
   * Change: ManorCast is now **mCast**, with a new logo (a faceted prism "m" with a broadcast signal) in the web interface, favicon, app icons and README.
   * Change: the Docker image is now `ghcr.io/jator71/mcast` and the repository is `github.com/Jator71/mCast`. Point your compose file or Portainer stack at the new image; the old `ghcr.io/jator71/manorcast` image gets no further updates.
   * Change: the CLI command is `mcast`. The old `manorcast` command still works.
+  * New: Magnolia Select in the built-in catalog, with Philo as its source.
   * Your data carries over: the data folder stays `~/.manorcast` (`/root/.manorcast` in the container), the Docker volume keeps the name `manorcast-data`, and the `MANORCAST_*` environment variables keep their names.
 
 ## 0.2.3 (2026-12-10)
