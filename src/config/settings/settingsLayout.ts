@@ -86,7 +86,7 @@ const SETTINGS_SECTIONS: readonly { readonly displayName: string; readonly id: s
 
     displayName: "Chrome",
     id: "chrome",
-    paths: [ "browser.executablePath", "paths.chromeDataDir" ],
+    paths: [ "browser.executablePath", "browser.identity", "browser.windowsIdentitySites", "paths.chromeDataDir" ],
     subtab: SETTINGS_TAB.id
   },
   {

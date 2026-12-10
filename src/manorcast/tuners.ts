@@ -135,6 +135,10 @@ export interface TunerPoolPorts {
   // When the main Chrome's login state last changed, in epoch milliseconds.
   readonly loginStamp: () => number;
 
+  // Installs the browser identity (browserIdentity.ts) on a tuner's Chrome once it is up, so a tuner presents what the main Chrome does. Optional: without it a
+  // tuner keeps Chrome's own identity.
+  readonly installIdentity?: (browser: Browser) => Promise<unknown>;
+
   // Seeds a Chrome profile before its first launch (the developer-mode flag the unpacked capture extension needs).
   readonly seedProfile: (profileDir: string) => void;
 
@@ -404,6 +408,8 @@ export class TunerPool {
 
       bound.cancel();
     }
+
+    await ports.installIdentity?.(capture.browser);
 
     tuner.browser = capture.browser;
     tuner.size = size;

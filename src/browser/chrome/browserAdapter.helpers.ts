@@ -147,6 +147,7 @@ export function makeAdapterWorld(doubles: readonly CaptureBrowserDouble[], optio
 
       doubleOf(browser).timeline.push("detectCapabilities");
     }),
+    installIdentity: async (): Promise<null> => null,
     launch: async (): Promise<Browser> => {
 
       if(world.launchHold) {
