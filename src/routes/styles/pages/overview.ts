@@ -53,14 +53,12 @@ export function generateOverviewStyles(): string {
     ".overview-head { display: flex; align-items: baseline; gap: 12px; margin: 32px " + PANEL_BLOCK_INSET + " 12px; }",
     ".overview-head h2 { margin: 0; color: var(--text-heading); font-size: var(--type-title); }",
 
-    /* The Dashboard's section titles stand between thin red-orange brackets, a shallow arc either side of the words set close against them, the look of Jay's
-     * own dashboard. The brackets are drawn, not typed, so a screen reader reads the title alone.
+    /* The Dashboard's section titles are title chips, the look of Jay's own dashboard: 20px bold words between two 3px Florida-orange edges, the side borders of
+     * a box rounded at 8px, and beneath the head a 1px rule. The edges are borders, not typed brackets, so a screen reader reads the title alone.
      */
-    ".overview-head h2 { display: inline-flex; align-items: stretch; gap: 5px; }",
-    ".overview-head h2::before, .overview-head h2::after { content: \"\"; flex: none; width: 5px; margin: -1px 0; " +
-      "border: 2px solid var(--dashboard-bracket); }",
-    ".overview-head h2::before { border-right: none; border-radius: 100% 0 0 100% / 50% 0 0 50%; }",
-    ".overview-head h2::after { border-left: none; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }",
+    ".overview-head { padding-bottom: 6px; border-bottom: 1px solid var(--border-default); }",
+    ".overview-head h2 { display: inline-block; padding: 1px 10px; border-right: 3px solid var(--dashboard-bracket); " +
+      "border-left: 3px solid var(--dashboard-bracket); border-radius: 8px; font-size: 20px; font-weight: 700; line-height: 1.25; }",
     ".overview-head { align-items: center; }",
     ".overview-head > :not(h2) { margin-left: auto; color: var(--text-secondary); font-size: var(--type-control); }",
 

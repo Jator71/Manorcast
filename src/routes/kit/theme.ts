@@ -304,8 +304,8 @@ export const THEME_COLORS: ReadonlyMap<string, ThemeColor> = new Map<string, The
   [ "--icon-healthy", pair(color(0.5, 0.14, STATUS_HUES.success), color(0.76, 0.15, STATUS_HUES.success)) ],
   [ "--icon-attention", pair(color(0.57, 0.17, STATUS_HUES.orange), color(0.75, 0.17, STATUS_HUES.orange)) ],
 
-  // The Dashboard's section brackets, a red-orange between the danger red and the attention orange, after Jay's own dashboard.
-  [ "--dashboard-bracket", pair(color(0.6, 0.21, 36), color(0.66, 0.21, 36)) ],
+  // The edges of the Dashboard's section title chips, Florida orange (#fa4616) in both themes, after Jay's own dashboard.
+  [ "--dashboard-bracket", pair(color(0.653, 0.223, 34.4), color(0.653, 0.223, 34.4)) ],
 
   // Stream row tint colors - subtle background tints of each health indicator, stronger on the dark surfaces.
   [ "--stream-tint-buffering", tint("--stream-buffering", 10, 16) ],
