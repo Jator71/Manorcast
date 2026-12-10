@@ -5,6 +5,7 @@
 
 import { HTTP_LOG_LEVELS, PAGE_WAIT_LIMIT_MS, VIDEO_BITRATE_MODES } from "../../types/index.ts";
 import type { Nullable, ReactivityClass } from "../../types/index.ts";
+import { BROWSER_IDENTITY_MODES } from "../../manorcast/identityModes.ts";
 import { BYTES_PER_MEGABYTE } from "../../utils/index.ts";
 import { getValidPresetIds } from "./presets.ts";
 
@@ -99,6 +100,29 @@ export const CONFIG_METADATA: Record<string, SettingMetadata[]> = {
       path: "browser.executablePath",
       reactivity: "restart",
       type: "path"
+    },
+    {
+
+      description: "How Chrome presents itself to sites. Auto presents Windows Chrome (User-Agent, client hints, navigator.userAgentData and " +
+        "navigator.platform, all at the real Chrome version) only on the Windows Identity Sites, for players such as Verizon Fios TV that stall on Linux, and " +
+        "Chrome's own Linux identity everywhere else. Windows presents Windows Chrome on every site. Native never changes Chrome's identity. Applies to the " +
+        "dedicated-screen tuners too.",
+      envVar: "MANORCAST_BROWSER_IDENTITY",
+      label: "Browser Identity",
+      path: "browser.identity",
+      reactivity: "restart",
+      type: "string",
+      validValues: [...BROWSER_IDENTITY_MODES]
+    },
+    {
+
+      description: "Sites that get the Windows identity when Browser Identity is Auto. Comma-separated domains; each covers its subdomains, so verizon.com " +
+        "covers tv.verizon.com and its login pages. A tab that opens one of these sites keeps the Windows identity until it closes.",
+      envVar: "MANORCAST_WINDOWS_IDENTITY_SITES",
+      label: "Windows Identity Sites",
+      path: "browser.windowsIdentitySites",
+      reactivity: "restart",
+      type: "string"
     },
     {
 

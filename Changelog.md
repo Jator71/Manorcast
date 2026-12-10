@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.5 (2026-12-10)
+  * New: **Browser Identity** (Settings → Chrome, or `MANORCAST_BROWSER_IDENTITY`). mCast's Chrome can present itself as Windows Chrome, consistently across the User-Agent, the Sec-CH-UA client hints, `navigator.userAgentData` and `navigator.platform`, at the real Chrome version, in the main Chrome and every dedicated-screen tuner. For players that stall on Linux, such as the Verizon Fios TV web login.
+  * The default, **auto**, presents Windows only on the **Windows Identity Sites** (`MANORCAST_WINDOWS_IDENTITY_SITES`, default `verizon.com`) and keeps Chrome's own identity everywhere else, so channels that work today are unchanged. **windows** presents Windows on every site; **native** never changes it.
+
 ## 0.2.4 (2026-12-10)
   * Change: ManorCast is now **mCast**, with a new logo (a faceted prism "m" with a broadcast signal) in the web interface, favicon, app icons and README.
   * Change: the Docker image is now `ghcr.io/jator71/mcast` and the repository is `github.com/Jator71/mCast`. Point your compose file or Portainer stack at the new image; the old `ghcr.io/jator71/manorcast` image gets no further updates.

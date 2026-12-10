@@ -29,6 +29,13 @@ export interface BrowserConfig {
   // and that document's hello received on the launch's server. A capture attempted before the extension connects has nowhere to record to. The launch proceeds
   // as soon as the extension connects, so this is a ceiling rather than a fixed delay. Increase this value if PrismCast cannot start Chrome on a heavily loaded machine.
   initTimeout: number;
+
+  // mCast: how Chrome presents itself to sites. "auto" presents Windows Chrome only on the sites windowsIdentitySites lists, "windows" on every site, and
+  // "native" never (Chrome's own Linux identity). See manorcast/browserIdentity.ts.
+  identity: string;
+
+  // mCast: the domains that get the Windows identity in auto mode, comma-separated. A domain covers its subdomains.
+  windowsIdentitySites: string;
 }
 
 /**

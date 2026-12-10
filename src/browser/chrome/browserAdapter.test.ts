@@ -176,14 +176,15 @@ describe("defaultBrowserAdapterPorts", () => {
 
   test("wires each Chrome-facing port to the production function behind it", () => {
 
-    assert.deepEqual(Object.keys(defaultBrowserAdapterPorts).toSorted(), [ "clock", "detectCapabilities", "launch", "launchCapture", "noteSharedWindow", "policy",
-      "seedProfile", "terminateChrome" ], "the production set holds every Chrome-facing port and nothing beside them");
+    assert.deepEqual(Object.keys(defaultBrowserAdapterPorts).toSorted(), [ "clock", "detectCapabilities", "installIdentity", "launch", "launchCapture",
+      "noteSharedWindow", "policy", "seedProfile", "terminateChrome" ], "the production set holds every Chrome-facing port and nothing beside them");
     assert.equal(defaultBrowserAdapterPorts.clock, systemClock, "time is the system clock");
     assert.equal(defaultBrowserAdapterPorts.launch, launch, "Chrome starts through puppeteer-core's own launch");
     assert.equal(defaultBrowserAdapterPorts.launchCapture, launchWithCaptureExtension, "handed to the capture module's launcher");
     assert.equal(defaultBrowserAdapterPorts.noteSharedWindow, noteSharedWindow, "the shared window is recorded by sharedWindow.ts's reader");
     assert.equal(defaultBrowserAdapterPorts.seedProfile, seedProfilePreferences, "the profile is seeded by profileSeed.ts's merge");
     assert.equal(defaultBrowserAdapterPorts.detectCapabilities.name, "detectBrowserCapabilities", "detection is hardwareDetection.ts's probe");
+    assert.equal(defaultBrowserAdapterPorts.installIdentity.name, "installConfiguredIdentity", "the identity is mCast's browserIdentity.ts");
     assert.equal(defaultBrowserAdapterPorts.policy.name, "buildRelaunchPolicy", "the relaunch bounds come from the module's own policy reader");
     assert.equal(defaultBrowserAdapterPorts.terminateChrome.name, "terminateChromeInstance", "and the teardown is chromeProcesses.ts's");
   });
