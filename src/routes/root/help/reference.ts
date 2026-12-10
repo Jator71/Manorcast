@@ -114,7 +114,7 @@ export function referencePieces(): Readonly<Record<HelpPiecesOf<"reference">, He
         "again.</p>",
         "<p>Where a site sends its video as a stream with no copy protection (DRM), mCast can skip the capture and pass the site's own stream along, at the ",
         "highest quality the site offers. A few of those channels still reach Plex as a capture, where the site keeps its sound in a separate stream.</p>",
-        "<p>To see what you're getting, look at a playing channel on the <strong>Overview</strong>. <strong>Native</strong> marks the site's own stream, and ",
+        "<p>To see what you're getting, look at a playing channel on the <strong>Dashboard</strong>. <strong>Native</strong> marks the site's own stream, and ",
         escapeHtml(HARDWARE_ACCELERATION_GLYPH), " in front of the video format marks a capture your graphics chip encodes (hardware acceleration).</p>"),
       note: html("A capture is no stand-in for a channel's own HDR, Dolby Vision or surround sound...mCast is built for channels you can't get any other ",
         "way."),

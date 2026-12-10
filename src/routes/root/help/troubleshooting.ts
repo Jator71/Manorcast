@@ -165,7 +165,7 @@ export function troubleshootingPieces(): Readonly<Record<HelpPiecesOf<"troublesh
         "notices when a tune or a guide read lands on a login page, and its login alert names the service: \"needs you to log in.\", or \"needs you to finish ",
         "logging in.\" when the page asks for something besides a login.</p>",
         steps(
-          html("Click <strong>Log in</strong> on the alert. It's on the <strong>Overview</strong>, and behind the \"1 service needs login\" button at the top of ",
+          html("Click <strong>Log in</strong> on the alert. It's on the <strong>Dashboard</strong>, and behind the \"1 service needs login\" button at the top of ",
             "every tab."),
           html("Log in in mCast's Chrome window. When Chrome offers to save the password, save it."),
           html("Click <strong>Done</strong>. mCast checks the login and pops up the result...\"You're logged in to\" the service when it took."),

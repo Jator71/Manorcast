@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## Unreleased
+  * Change: the Overview tab is now the **Dashboard**, and its section titles stand between orange brackets.
+  * New: a **Recently tuned** card on the Dashboard lists the last 5 channels played, newest first, with the service each played from, the show, and how long it played. It shows the logo set in the channel's own configuration (its logo URL), or the channel's initials when it has none. The list is kept in `tune-history.json` in the data folder, so it survives a restart.
+  * Change: the Streams card is now titled **Current streams**.
+
 ## 0.2.4 (2026-12-10)
   * Change: ManorCast is now **mCast**, with a new logo (a faceted prism "m" with a broadcast signal) in the web interface, favicon, app icons and README.
   * Change: the Docker image is now `ghcr.io/jator71/mcast` and the repository is `github.com/Jator71/mCast`. Point your compose file or Portainer stack at the new image; the old `ghcr.io/jator71/manorcast` image gets no further updates.

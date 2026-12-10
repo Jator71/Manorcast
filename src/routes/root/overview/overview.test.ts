@@ -42,7 +42,7 @@ const HOSTILE_VERSION = "1.2.3<img src=x onerror=1>";
 function renderOverview({ baseUrl = "http://localhost:5589", facts = FACTS, loginAlert = NO_LOGIN_ALERT }: { baseUrl?: string; facts?: OverviewFacts;
   loginAlert?: LoginAlertView; } = {}): string {
 
-  return generateOverviewContent({ baseUrl, facts, loginAlert, system: SYSTEM });
+  return generateOverviewContent({ baseUrl, facts, loginAlert, system: SYSTEM, tuneHistory: [] });
 }
 
 describe("generateOverviewContent", () => {

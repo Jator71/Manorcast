@@ -76,7 +76,7 @@ export interface TabEntry {
 // The main tabs, in the order the tab bar shows them.
 export const MAIN_TABS = [
 
-  { id: "overview", label: "Overview" },
+  { id: "overview", label: "Dashboard" },
   { id: "channels", label: "Channels" },
   { id: "logs", label: "Logs" },
   { id: "config", label: "Settings" },

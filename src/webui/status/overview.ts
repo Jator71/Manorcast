@@ -8,6 +8,8 @@
 import { OVERVIEW_FIGURES, OVERVIEW_PLACES, formatRunningFor, readOverviewFigures, renderAttentionRows, renderBarChips, renderGetStarted, renderOverviewStatus,
   renderPlexPlayer, renderStreamsCount, renderSystemFacts } from "../../routes/root/overview/overview.shared.ts";
 import type { OverviewFigure, OverviewView } from "../../routes/root/overview/overview.shared.ts";
+import { RECENT_PLACE, renderRecentTunes } from "../../routes/root/overview/recent.shared.ts";
+import type { TuneHistoryEntry } from "../../streaming/tuneHistory.shared.ts";
 import { safeStorageGetFlag, safeStorageSetFlag } from "../kit/storage.ts";
 import type { Markup } from "../../utils/rules/markup.shared.ts";
 import type { Nullable } from "../../types/common.shared.ts";
@@ -182,4 +184,14 @@ export function applyGetStartedHidden(document: Document): void {
 
     place(document, OVERVIEW_PLACES.getStarted, html());
   }
+}
+
+/**
+ * Writes the Dashboard's Recently tuned card from the tune history the status stream carried, its times in this browser's own time zone.
+ * @param document - The page.
+ * @param entries - The tune history, newest first.
+ */
+export function renderRecent(document: Document, entries: readonly TuneHistoryEntry[]): void {
+
+  place(document, RECENT_PLACE, renderRecentTunes(entries, Date.now()));
 }

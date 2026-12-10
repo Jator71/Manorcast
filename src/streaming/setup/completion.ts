@@ -25,6 +25,7 @@ import { emitCurrentSystemStatus } from "../systemStatus.ts";
 import { formatCaptureCodecLabel } from "../codec.shared.ts";
 import { noteStreamEstablished } from "../../config/services/demotion.ts";
 import { readTuneLink } from "../../browser/signIn/linkReading.ts";
+import { recordTuneStarted } from "../tuneHistory.ts";
 import { resolveChannelLogo } from "../../config/channels/logos.ts";
 import { startNativeProxy } from "./nativeUpgrade.ts";
 import { triggerShowNameUpdate } from "../dvr/showInfo.ts";
@@ -268,6 +269,7 @@ export async function completeStreamSetup(options: CompleteStreamSetupOptions, d
         streamingMode,
         url: setup.url
       }));
+      recordTuneStarted({ channel: channelName, name: channel?.name, serviceName: setup.serviceName, startedAt: options.entry.startTime, streamId: numericStreamId });
       void emitCurrentSystemStatus();
 
       // Trigger show name lookup for the new stream.
