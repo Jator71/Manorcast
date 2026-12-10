@@ -535,12 +535,12 @@ describe("the Services tab as the server serves it", () => {
     }
   });
 
-  test("Channel Website takes the globe ahead of a span keeping its text, its note, and a box checked and disabled", async () => {
+  test("Channel Website shows as its source capsule, with its note, and a box checked and disabled", async () => {
 
     await using ctx = await openLandingPage();
 
     assert.match(ctx.evaluate(one(".service-row[data-tag=\"direct\"]") + ".outerHTML") as string,
-      /<span class="provider-generic-icon"><svg[^]*<\/svg><\/span><span class="provider-display"[^>]*>/, "the globe sits in its own span ahead of the display span");
+      /<span class="service-name"><span class="source-pill [^"]*">Channel Website<\/span><\/span>/, "the row names the service in its capsule");
     assert.equal(ctx.evaluate(one(".service-row[data-tag=\"direct\"] .service-note") + ".textContent"),
       "Each channel's own website. Always included, and it can sit anywhere in the list.", "the row carries the note");
     assert.equal(ctx.evaluate(control("direct", "box") + ".disabled"), true, "its box is disabled");
@@ -732,7 +732,7 @@ describe("the Services tab as the server serves it", () => {
 
       const examples = ctx.evaluateJson(all(".service-example", "({ name: el.querySelector('.service-example-name').textContent, " +
         "walk: el.querySelector('.service-example-walk').textContent })")) as { name: string; walk: string }[];
-      const lengths = examples.map((example) => example.walk.split("→").length);
+      const lengths = examples.map((example) => example.walk.split("›").length);
 
       assert.equal(examples.length, 3, "three channels are named");
       assert.ok(lengths.every((length) => length > 1), "each names more than its head under a list");
@@ -745,7 +745,7 @@ describe("the Services tab as the server serves it", () => {
 
     const heads = ctx.evaluateJson(all(".service-example-walk", "el.textContent")) as string[];
 
-    assert.ok((heads.length > 0) && heads.every((walk) => !walk.includes("→")), "with no list each names its head alone, since no list means no fallback");
+    assert.ok((heads.length > 0) && heads.every((walk) => !walk.includes("›")), "with no list each names its head alone, since no list means no fallback");
     assert.equal(getTuneWalk("abc").length, 1, "the walk the examples name is one source with no list");
   });
   test("the examples are the channels with the longest order whatever their names read, a tie reading by name", async () => {
@@ -2042,7 +2042,7 @@ describe("the record and the save", () => {
         ");");
 
       assert.deepEqual(rowsIn(ctx, "ranked"), [ "direct", "gone-service" ], "the tag has its row");
-      assert.equal(ctx.evaluate(one(".service-row[data-tag=\"gone-service\"] .provider-display") + ".textContent"), "gone-service", "the row names the tag itself");
+      assert.equal(ctx.evaluate(one(".service-row[data-tag=\"gone-service\"] .source-pill") + ".textContent"), "gone-service", "the row names the tag itself");
 
       setBox(ctx, "gone-service", false);
       await ctx.flushAsync();
@@ -2241,43 +2241,6 @@ describe("a change on the tab settles before it saves", () => {
         "the placed panel takes the icon pass");
       assert.equal(ctx.evaluate("window.harnessPendingFrames()"), 0, "the hold leaves no frame");
       assert.equal(settleTimers(ctx), 0, "and no timer");
-    });
-  });
-
-  test("a placed panel's row takes the icon its service's row already drew, and draws its own where the name the icon is drawn from moved", async () => {
-
-    await withSavedList(([ first, second, third ]) => [ "direct", first, second, third ], async (ctx, [ first, second, third ]) => {
-
-      const icon = (tag: string): string => one(".service-row[data-tag=\"" + tag + "\"] .provider-display");
-
-      await moveWithSaveOut(ctx, third);
-      markPanel(ctx);
-      ctx.evaluate(icon(first) + ".setAttribute('data-harness-icon', 'kept');");
-      ctx.evaluate(icon(second) + ".setAttribute('data-harness-icon', 'renamed');");
-      ctx.evaluate(one(".service-row[data-tag=\"" + second + "\"]") + ".setAttribute('data-name', 'A name the server does not render');");
-      ctx.evaluate(icon(third) + ".setAttribute('data-harness-icon', 'moved');");
-      ctx.evaluate(icon(third) + ".setAttribute('data-domain', 'a-domain-the-server-does-not-render.test');");
-      await releaseHeld(ctx, SAVE);
-
-      assert.equal(panelStands(ctx), false, "precondition: the landing places its panel, every row a new node");
-      assert.equal(ctx.evaluate(icon(first) + ".getAttribute('data-harness-icon')"), "kept", "a row drawn from the same service keeps the icon already on the page");
-      assert.equal(ctx.evaluate(icon(second) + ".getAttribute('data-harness-icon')"), null, "a row whose name moved draws its own");
-      assert.equal(ctx.evaluate(icon(third) + ".getAttribute('data-harness-icon')"), null, "and so does a row whose icon's domain moved");
-    });
-  });
-
-  test("a placed panel's row draws its own icon where the image its service's row drew gave up on every address, so the addresses are tried again", async () => {
-
-    await withSavedList(([ first, second, third ]) => [ "direct", first, second, third ], async (ctx, [ first, , third ]) => {
-
-      const icon = (tag: string): string => one(".service-row[data-tag=\"" + tag + "\"] .provider-display");
-
-      await moveWithSaveOut(ctx, third);
-      ctx.evaluate(icon(first) + ".setAttribute('data-harness-icon', 'gave up');");
-      ctx.evaluate(icon(first) + ".innerHTML = '<img hidden>';");
-      await releaseHeld(ctx, SAVE);
-
-      assert.equal(ctx.evaluate(icon(first) + ".getAttribute('data-harness-icon')"), null, "the row draws its own");
     });
   });
 
@@ -3736,8 +3699,8 @@ describe("a profile write on an open page", () => {
     assert.equal(ctx.evaluate("window.harnessExports.modalDialog.isServing()"), false, "no detached modal holds the keys");
     assert.ok((ctx.evaluate(row + ".textContent") as string).includes("MyService"), "the row follows the service the pack maps");
     assert.ok(rowsIn(ctx, "other").includes("myservice"), "the panel offers the service the pack brought");
-    assert.equal(ctx.evaluate(one(".service-row[data-tag=\"myservice\"] .provider-display") + ".getAttribute('data-processed')"), "1",
-      "the placed panel takes the icon pass");
+    assert.equal(ctx.evaluate(one(".service-row[data-tag=\"myservice\"] .source-pill") + ".textContent"), "MyService",
+      "the placed panel names the service in its capsule");
   });
 });
 

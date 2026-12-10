@@ -62,7 +62,7 @@ export function generateServicesStyles(): string {
     ".service-example { display: flex; align-self: stretch; justify-content: space-between; gap: 12px; color: var(--text-primary); font-size: var(--type-row); }",
     ".service-example + .service-example { padding-top: 10px; border-top: 1px solid var(--border-hairline); }",
     ".service-example-name { flex: none; color: var(--text-secondary); }",
-    ".service-example-walk { text-align: right; }",
+    ".service-example-walk { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 6px; }",
 
     // A box or a switch beside its words, the words taking a press for it.
     ".export-option-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }",

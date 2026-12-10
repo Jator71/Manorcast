@@ -74,9 +74,9 @@ function rowSources(ctx: DisposableDomTestContext): Record<string, { cell: strin
 
   return ctx.evaluateJson("Object.fromEntries(Array.from(document.querySelectorAll('tr[id^=\"display-row-\"]'), (row) => { " +
     "const cell = row.querySelector('.sources-cell'); " +
-    "const nameOf = (span) => { const titled = span.querySelector('[title]'); return titled ? titled.getAttribute('title') : span.textContent; }; " +
-    "const names = Array.from(cell.querySelectorAll('.provider-display'), nameOf); " +
-    "const count = cell.querySelector('.sources-cell-icons > .sources-cell-more'); const badge = cell.querySelector('.badge'); " +
+    "const nameOf = (span) => span.getAttribute('title') || span.textContent; " +
+    "const names = Array.from(cell.querySelectorAll('.source-pill'), nameOf); " +
+    "const count = cell.querySelector('.sources-cell-pills > .sources-cell-more[title]'); const badge = cell.querySelector('.badge'); " +
     "const text = ((names.length > 0) ? names[0] : (cell.querySelector('.no-provider-label')?.textContent ?? '')) + " +
     "((names.length > 1) ? ' › ' + names.slice(1).join(', ') : '') + " +
     "(count ? ' ' + count.textContent : '') + (badge ? ' ' + badge.textContent : ''); " +
@@ -1291,22 +1291,20 @@ describe("the Sources cell on the page", () => {
     assert.ok(ctx.document.getElementById("edit-channel-form-abc"), "the channel's form should open");
   });
 
-  test("a row a patch rebuilds draws its Sources cell's icon", async () => {
+  test("a row a patch rebuilds draws its Sources cell's capsule", async () => {
 
     await using ctx = await openLandingPage();
 
-    const span = "document.querySelector('#display-row-abc .sources-cell .provider-display')";
+    const pill = "document.querySelector('#display-row-abc .sources-cell .source-pill')";
 
-    // The page draws the served span as it loads, so the row marks it, and the span read after the patch is the rebuilt row's own, drawn by the patch's pass.
-    ctx.evaluate(span + ".setAttribute('data-harness-served', '')");
+    ctx.evaluate(pill + ".setAttribute('data-harness-served', '')");
 
     excludeFromHdhr(ctx, "abc");
     await ctx.flushAsync();
 
     assert.equal(rowHdhrRendered(ctx, "abc"), false, "precondition: the patch rebuilt the row");
-    assert.equal(ctx.evaluate(span + ".hasAttribute('data-harness-served')"), false, "precondition: the span read is the rebuilt row's, not the served one");
-    assert.equal(ctx.evaluate(span + ".getAttribute('data-processed')"), "1", "the rebuilt row's span should be drawn");
-    assert.equal(ctx.evaluate(span + ".querySelectorAll('img').length"), 1, "with its icon");
+    assert.equal(ctx.evaluate(pill + ".hasAttribute('data-harness-served')"), false, "the capsule read is the rebuilt row's, not the served one");
+    assert.ok((ctx.evaluate(pill + ".textContent") as string).length > 0, "and names its source");
   });
 
   test("a first Save My Order grows each cell from its head alone to what the list walks", async () => {

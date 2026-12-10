@@ -126,6 +126,13 @@ export function generateConfigurationStyles(): string {
     ".section-chevron { flex: none; margin: 0 4px; color: var(--text-tertiary); " + CHEVRON + " }",
     ".advanced-section[open] > .section-header .section-chevron { " + CHEVRON_OPEN + " }",
     ".section-title { color: var(--text-heading); font-weight: 600; }",
+
+    // mCast: the Settings title is a title chip with the Dashboard's orange edges, and each section title below it a smaller chip with blue edges.
+    "#" + MAIN_TAB_GROUP.panelPrefix + "config > .tab-title { display: inline-block; padding: 1px 12px; border-right: 3px solid var(--dashboard-bracket); " +
+      "border-left: 3px solid var(--dashboard-bracket); border-radius: 8px; }",
+    ".settings-section-header, .advanced-section .section-title { display: inline-block; padding: 1px 10px; border-right: 3px solid var(--settings-bracket); " +
+      "border-left: 3px solid var(--settings-bracket); border-radius: 8px; }",
+    ".settings-section-header { font-size: 20px; font-weight: 700; line-height: 1.25; }",
     ".section-count { margin-left: auto; color: var(--text-secondary); font-size: var(--type-control); }",
     ".section-content { border-top: 1px solid var(--border-hairline); background: var(--surface-disclosure); }",
 
