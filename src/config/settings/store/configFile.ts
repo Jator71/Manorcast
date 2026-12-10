@@ -18,7 +18,9 @@ import { normalizeStoredConfig } from "./normalize.ts";
 export interface UserBrowserConfig {
 
   executablePath?: Nullable<string>;
+  identity?: string;
   initTimeout?: number;
+  windowsIdentitySites?: string;
 }
 
 /**

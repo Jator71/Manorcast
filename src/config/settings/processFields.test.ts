@@ -25,7 +25,7 @@ describe("reactivity classification", () => {
   const KNOWN_SETTING_CLASSES: readonly (readonly [ ReactivityClass, readonly string[] ])[] = [
 
     // Read at each Chrome launch; a relaunch is unscheduled, so restart is the contract a user can act on.
-    [ "restart", ["browser.executablePath"] ],
+    [ "restart", [ "browser.executablePath", "browser.identity", "browser.windowsIdentitySites" ] ],
 
     // Read at each launch's extension handshake, which a running browser has finished.
     [ "live", ["browser.initTimeout"] ],

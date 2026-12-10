@@ -96,6 +96,7 @@ To publish a release: set `version` in `package.json`, add its entry at the top 
 | Logo | the PrismCast prism | the mCast faceted prism "m" with a broadcast signal |
 | Capture screen | every stream is a tab in one shared Chrome window | optional dedicated screen per tuner (`MANORCAST_TUNERS`), see below |
 | Frame rate | one setting for every channel | each channel's source rate is learned, and the channel captures at 30 or 60 fps to match |
+| Browser identity | Chrome's own (Linux in Docker) | Windows Chrome on sites that need it (`MANORCAST_BROWSER_IDENTITY`), see below |
 
 Environment variables keep their `PRISMCAST_` names (`PRISMCAST_DATA_DIR` and so on), and many log lines and help pages still say PrismCast. That is on
 purpose: it keeps merges from PrismCast small.
@@ -131,6 +132,25 @@ to ask, which add together:
 When every tuner is busy, a dedicated channel uses the shared window and the log says so.
 
 Each tuner Chrome uses roughly 300 to 500 MB of memory, so size `MANORCAST_TUNERS` to your machine. The noVNC page shows the main Chrome only: log in there.
+
+## Browser identity
+
+Some web players support only Windows and macOS and stall when they see Chrome on Linux. Verizon's Fios TV is one: its login hangs in the container's
+Chrome (noVNC too) and works from a Windows PC. mCast can make its Chrome present itself as Windows Chrome, consistently in every place a site looks: the
+User-Agent string, the `Sec-CH-UA-Platform` client hints, `navigator.userAgentData` and `navigator.platform`, all at the real Chrome version. It applies to
+the main Chrome and to every dedicated-screen tuner.
+
+Set it in **Settings → Chrome → Browser Identity** (or `MANORCAST_BROWSER_IDENTITY`):
+
+- **auto** (the default): Windows only on the sites in **Windows Identity Sites** (`MANORCAST_WINDOWS_IDENTITY_SITES`, default `verizon.com`, which
+  covers `tv.verizon.com` and Verizon's login pages), Chrome's own identity everywhere else. Add a domain there if another service stalls the same way.
+  A tab that opens one of those sites keeps the Windows identity until it closes.
+- **windows**: Windows on every site.
+- **native**: never change Chrome's identity, as PrismCast runs it.
+
+Windows is not the default for every site because a site that believes it is talking to Windows may ask for things Linux Chrome cannot give it (such as
+a stricter Widevine level), and channels that play today should keep playing. The Docker image already runs Google Chrome, with Google's Widevine, not
+Chromium. Both settings take effect when Chrome next starts (restart the container).
 
 ## Adaptive frame rate
 

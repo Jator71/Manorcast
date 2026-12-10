@@ -18,6 +18,7 @@ import { detectBrowserCapabilities, formatGpuSuffix } from "./hardwareDetection.
 import { getAllStreams, getStreamCount } from "../../streaming/registry.ts";
 import { getBrowserInstance, noteBrowserCaptureImpaired, restartBrowserIfImpairedAndIdle } from "./browserAccess.ts";
 import { getGpuCapabilities, noteChromeVersion } from "./gpuCapabilities.ts";
+import { installConfiguredIdentity } from "../../manorcast/browserIdentity.ts";
 import { openLoginPage, prepareLoginPage } from "../window/loginTab.ts";
 import { CONFIG } from "../../config/settings/configuration.ts";
 import type { Clock } from "homebridge-plugin-utils";
@@ -227,6 +228,10 @@ export interface BrowserAdapterChromePorts {
 
   // Probes a launched browser's GPU hardware-encoding capabilities and caches the answer codec selection reads. It never rejects.
   readonly detectCapabilities: (browser: Browser) => Promise<void>;
+
+  // mCast: installs the browser identity (manorcast/browserIdentity.ts) on a launched browser, answering the Windows User-Agent when every tab presents it and
+  // null otherwise. It never rejects.
+  readonly installIdentity: (browser: Browser) => Promise<Nullable<string>>;
 
   // Starts Chrome with the options the capture launcher composes, puppeteer-core's own launch in production.
   readonly launch: LaunchPort;
@@ -566,6 +571,10 @@ export function createBrowserAdapter(ports: BrowserAdapterPorts): BrowserAdapter
 
       await ports.noteSharedWindow(browser, restingTab);
 
+      // mCast: the browser identity goes on before the capture probe opens the first page, so every page from here on presents the identity the settings
+      // choose. The resting tab is already open, and the identity reads Chrome's brand list from it.
+      const identityUserAgent = await ports.installIdentity(browser);
+
       // Readiness gate, capability tier (the authoritative arbiter). Run the injected capture probe - a real capture acquisition against a throwaway page on THIS
       // instance - so "ready" means "really captured," not merely "the extension handshake responded." This predicate must run at every (re)launch:
       // it exercises the exact acquisition path that fails when the extension is unregistered. A probe failure throws, so the supervisor counts the launch failure
@@ -585,7 +594,7 @@ export function createBrowserAdapter(ports: BrowserAdapterPorts): BrowserAdapter
       const userAgent = await withEvaluateBound(() => browser.userAgent(), bound);
 
       currentChromeVersion = chromeVersion;
-      setChromeUserAgent(userAgent);
+      setChromeUserAgent(identityUserAgent ?? userAgent);
 
       const gpu = getGpuCapabilities();
       const gpuSuffix = gpu ? formatGpuSuffix(gpu) : "";
@@ -995,6 +1004,7 @@ export const defaultBrowserAdapterPorts: BrowserAdapterChromePorts = {
 
   clock: systemClock,
   detectCapabilities: detectBrowserCapabilities,
+  installIdentity: installConfiguredIdentity,
   launch,
   launchCapture: launchWithCaptureExtension,
   noteSharedWindow,
