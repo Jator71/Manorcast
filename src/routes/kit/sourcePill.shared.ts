@@ -33,7 +33,7 @@ const BRAND_COLORS: readonly (readonly [ RegExp, SourceColor ])[] = [
 ];
 
 // The short names a capsule shows in place of a source's full label.
-const SHORT_LABELS: Readonly<Record<string, string>> = { "YouTube TV": "YTTV" };
+const SHORT_LABELS: Readonly<Record<string, string>> = { "DirecTV Stream": "DirecTV", "Discovery Networks": "Discovery", "USA Network": "USA", "YouTube TV": "YTTV" };
 
 /**
  * Reads the color a source's capsule takes: its brand's where the label names a known service, and otherwise one its label hashes to.
