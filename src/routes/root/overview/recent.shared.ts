@@ -76,7 +76,7 @@ function renderTune(entry: TuneHistoryEntry & { readonly endedAt: number }, now:
     html("<span class=\"recent-monogram\">", escapeHtml(monogram(entry.name)), "</span>");
   const when = html("Watched ", escapeHtml(formatDuration(Math.max(0, entry.endedAt - entry.startedAt))), " · ended ", escapeHtml(formatTuneTime(entry.endedAt, now)));
   const show = entry.showName ? html("<span class=\"recent-show\">", escapeHtml(entry.showName), "</span>") : html();
-  const service = entry.serviceName ? html("<span class=\"recent-service\">", escapeHtml(entry.serviceName), "</span>") : html();
+  const service = entry.serviceName ? html("<span class=\"source-pill\">", escapeHtml(entry.serviceName), "</span>") : html();
 
   return html("<li class=\"recent-item\"><span class=\"recent-logo\"", entry.logoUrl ? html() : html(" aria-hidden=\"true\""), ">",
     logo, "</span><span class=\"recent-text\"><span class=\"recent-title\"><span class=\"recent-name\">", name, "</span>", service, "</span>", show,

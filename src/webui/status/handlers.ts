@@ -778,18 +778,16 @@ function renderStreamsTable(ctx: HandlerContext): void {
       nativeBadge = html(" ", generateBadge(formatCaptureCodecLabel(s.captureCodec ?? "", true), { title: HARDWARE_ACCELERATION_TITLE, variant: "flag" }));
     }
 
-    // A channel stream shows the source it plays from as that service's icon after its name and the badge of how it plays, in the channel's cell, the "via"
-    // words its hover title and alternative text, and names beneath its channel the source it switched from mid-stream, or else the source it fell back from
+    // A channel stream shows the source it plays from as a capsule naming that source after its name and the badge of how it plays, in the channel's cell, as
+    // Recently tuned names a tune's service, the "via" words its hover title, and names beneath its channel the source it switched from mid-stream, or else the source it fell back from
     // when the first it tried failed. That line can outrun the cell, so its title carries the whole sentence. A stream opened by URL tried no source, so it shows
-    // its site's icon in the same place, but only when the site's entry declares one, because the icons a domain alone derives are guesses that log an error
-    // each time they fail.
+    // its site's name in the same capsule, but only when the site's entry declares an icon, the mark of a site mCast knows.
     const played = findPlayedSource(s);
     const fallbackText = streamFallbackText(s);
     const siteLabel = streamSiteText(s);
     const via = played ? { domain: played.icon.domain, iconUrl: played.icon.iconUrl ?? "", label: played.label } :
       (s.siteIcon?.iconUrl ? { domain: s.siteIcon.domain, iconUrl: s.siteIcon.iconUrl, label: siteLabel } : null);
-    const sourceIcon = via ? html("<span class=\"stream-via\">", ctx.externals.serviceIconHtml({ domain: via.domain, eager: true, iconUrl: via.iconUrl,
-      label: "via " + via.label, name: via.label, small: true }), "</span>") : "";
+    const sourceIcon = via ? html("<span class=\"stream-via source-pill\" title=\"", escapeHtml("via " + via.label), "\">", escapeHtml(via.label), "</span>") : "";
     const fallbackLine = fallbackText ? html("<div class=\"stream-fallback\" title=\"", escapeHtml(fallbackText), "\">", escapeHtml(fallbackText), "</div>") : "";
 
     // The show, the running time and the clients each stand in a cell of their own, so a phone's width wraps them onto a line under the channel's name.

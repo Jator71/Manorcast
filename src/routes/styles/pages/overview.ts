@@ -238,8 +238,8 @@ export function generateOverviewStyles(): string {
     ".recent-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }",
     ".recent-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }",
     ".recent-name { overflow: hidden; color: var(--text-heading); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }",
-    ".recent-service { flex: none; padding: 0 6px; border: 1px solid var(--icon-attention); border-radius: var(--radius-pill); color: var(--icon-attention); " +
-      "font-size: 0.6875rem; font-weight: 600; }",
+    ".source-pill { display: inline-block; flex: none; padding: 0 6px; border: 1px solid var(--icon-attention); border-radius: var(--radius-pill); " +
+      "color: var(--icon-attention); font-size: 0.6875rem; font-weight: 600; line-height: 1.5; vertical-align: middle; white-space: nowrap; }",
     ".recent-show { overflow: hidden; color: var(--text-primary); font-size: var(--type-control); text-overflow: ellipsis; white-space: nowrap; }",
     ".recent-when { color: var(--text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }",
     ".recent-empty { margin: 0; padding: 18px; color: var(--text-secondary); }"
