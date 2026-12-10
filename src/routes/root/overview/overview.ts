@@ -1,11 +1,10 @@
 /* Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
  *
  * overview.ts: The Overview tab for PrismCast: a dashboard of what is running, what needs attention and where to go next, its live cards built by the builders
- * the page renders them again with, around them the Streams card the status display fills, Connect a player and Shortcuts.
+ * the page renders them again with, around them the Streams card the status display fills and Connect a player.
  */
 
-import { CHANNELS_SUBTAB_GROUP, CONFIG_SUBTAB_GROUP, addressOf, helpAddress, subtabAddressOf } from "../tabGroups.shared.ts";
-import { ICON_ADD, ICON_LOGIN, ICON_TAB_CONFIG, ICON_TAB_LOGS } from "../../kit/icons.ts";
+import { helpAddress } from "../tabGroups.shared.ts";
 import { OVERVIEW_PLACES, STREAMS_EMPTY_ROW, renderAttentionRows, renderGetStarted, renderOverviewStatus, renderPlayer, renderPlexPlayer, renderStreamsCount,
   renderSystemFacts } from "./overview.shared.ts";
 import { RECENT_PLACE, renderRecentTunes } from "./recent.shared.ts";
@@ -13,7 +12,6 @@ import { systemClock } from "homebridge-plugin-utils";
 import { escapeHtml, html, joinMarkup } from "../../../utils/index.ts";
 import { CONFIG } from "../../../config/settings/configuration.ts";
 import type { LoginAlertView } from "../loginAlert.shared.ts";
-import type { MainTabId } from "../tabGroups.shared.ts";
 import type { Markup } from "../../../utils/index.ts";
 import type { OverviewFacts } from "./overviewFacts.shared.ts";
 import type { OverviewView } from "./overview.shared.ts";
@@ -22,9 +20,9 @@ import type { TuneHistoryEntry } from "../../../streaming/tuneHistory.shared.ts"
 
 /* The Overview reads top to bottom as questions in order: is anything wrong, what is playing, and where to go next. The status line and Get started lead,
  * then Needs attention, whose card holds the login alert's lines, which the login alert renders and the status display writes in place, above the rows the facts
- * and the system status raise, and shows while it holds any. Beneath them Streams and Shortcuts stand beside System and Connect a player, and a narrow window
+ * and the system status raise, and shows while it holds any. Beneath them Current streams and Recently tuned stand beside System and Connect a player, and a narrow window
  * stacks them in that order. The cards that follow the status stream are written into the places the shared builders name, Connect a player's Plex entry among
- * them, since HDHomeRun's settings apply while the page is open, and Shortcuts and Connect a player's Channels DVR entry are the server's alone, since nothing
+ * them, since HDHomeRun's settings apply while the page is open, and Connect a player's Channels DVR entry are the server's alone, since nothing
  * they show changes while the page is open.
  */
 
@@ -48,15 +46,6 @@ export interface OverviewContentOptions {
   // The tune history, newest first, which Recently tuned lists.
   readonly tuneHistory: readonly TuneHistoryEntry[];
 }
-
-// The Overview's shortcuts: the few destinations a person reaches for most, each with its glyph, its words and the line beneath them.
-const SHORTCUTS: readonly { readonly href: string; readonly icon: Markup; readonly sub: string; readonly title: string }[] = [
-
-  { href: addressOf("channels" satisfies MainTabId), icon: ICON_ADD, sub: "Browse what your services carry", title: "Add channels" },
-  { href: subtabAddressOf(CHANNELS_SUBTAB_GROUP, "services"), icon: ICON_LOGIN, sub: "Rank them and log in", title: "Services and logins" },
-  { href: subtabAddressOf(CONFIG_SUBTAB_GROUP, "settings"), icon: ICON_TAB_CONFIG, sub: "Preset, bitrate, frame rate", title: "Video quality" },
-  { href: addressOf("logs" satisfies MainTabId), icon: ICON_TAB_LOGS, sub: "See what mCast is doing", title: "Logs" }
-];
 
 /**
  * Renders a section of the Overview: its heading, with what stands at the heading's end, and what it holds.
@@ -95,20 +84,7 @@ function renderConnect({ baseUrl, facts }: { baseUrl: string; facts: OverviewFac
 }
 
 /**
- * Renders the Overview's shortcuts, side by side, each a card holding its glyph beside its words.
- * @returns The shortcuts.
- */
-function renderShortcuts(): Markup {
-
-  const shortcuts = SHORTCUTS.map(({ href, icon, sub, title }) => html("<a class=\"card overview-shortcut\" href=\"", escapeHtml(href), "\">",
-    "<span class=\"overview-glyph overview-glyph-accent\" aria-hidden=\"true\">", icon, "</span><span><span class=\"overview-shortcut-title\">",
-    escapeHtml(title), "</span><span class=\"overview-shortcut-sub\">", escapeHtml(sub), "</span></span></a>"));
-
-  return html("<nav class=\"overview-shortcuts\" aria-label=\"Shortcuts\">", joinMarkup(shortcuts), "</nav>");
-}
-
-/**
- * Generates the Dashboard tab's content: the status line, Get started, Needs attention, Current streams, Recently tuned, Shortcuts, System and Connect a player.
+ * Generates the Dashboard tab's content: the status line, Get started, Needs attention, Current streams, Recently tuned, System and Connect a player.
  * @param options - The render's inputs. See OverviewContentOptions.
  * @returns HTML content for the Overview tab.
  */
@@ -129,8 +105,7 @@ export function generateOverviewContent({ baseUrl, facts, loginAlert, system, tu
     html("<div class=\"overview-column\">", renderSection({ aside: html("<span id=\"", OVERVIEW_PLACES.streamsCount, "\">", renderStreamsCount(system), "</span>"),
       body: streams, id: "overview-streams-title", title: "Current streams" }), renderSection({ aside: html(), body: html("<div id=\"", RECENT_PLACE,
       "\" class=\"card dashboard-recent\">", renderRecentTunes(tuneHistory, systemClock.now()), "</div>"), id: "overview-recent-title", title: "Recently tuned" }),
-    renderSection({ aside: html(), body: renderShortcuts(), id: "overview-shortcuts-title",
-      title: "Shortcuts" }), "</div>"),
+    "</div>"),
     html("<div class=\"overview-column\">", renderSection({ aside: html(), body: html("<dl id=\"", OVERVIEW_PLACES.system, "\" class=\"card overview-system\">",
       renderSystemFacts(view), "</dl>"), id: "overview-system-title", title: "System" }), renderSection({ aside: html(), body: renderConnect({ baseUrl, facts }),
       id: "overview-connect-title", title: "Connect a player" }), "</div>"),

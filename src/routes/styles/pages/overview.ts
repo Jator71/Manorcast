@@ -1,7 +1,7 @@
 /* Copyright(C) 2024-2026, HJD (https://github.com/hjdhjd). All rights reserved.
  *
  * overview.ts: The rules of the pages layer for the Overview: its status line, its sections and their cards' rows, Get started, Needs attention with the login
- * lines it holds, the stream rows, Shortcuts, the System card with its check for updates, and Connect a player.
+ * lines it holds, the stream rows, Recently tuned, the System card with its check for updates, and Connect a player.
  */
 
 import { HEALTH_ATTRIBUTE, STREAM_HEALTH_COLORS } from "../../kit/theme.shared.ts";
@@ -105,7 +105,7 @@ export function generateOverviewStyles(): string {
       "#login-alert-lines .login-alert-service ." + SERVICE_DISPLAY.className + " { align-items: baseline; } " +
       "#login-alert-lines .login-alert-service ." + SERVICE_DISPLAY.className + " > :not(." + SERVICE_ICON_CLASSES.small.text + ") { align-self: center; } }",
 
-    // Beneath them Streams and Shortcuts stand beside System and Connect a player, which a narrow window stacks in that order.
+    // Beneath them Current streams and Recently tuned stand beside System and Connect a player, which a narrow window stacks in that order.
     ".overview-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 0 28px; align-items: start; }",
 
     /* The streams card holds a row for each stream: its chevron, its channel with the badge of how it plays, the source it plays from and beneath them the
@@ -163,13 +163,6 @@ export function generateOverviewStyles(): string {
     ".streams-table :is(.details-started, .details-recovery, .details-memory) { flex-shrink: 0; white-space: nowrap; }",
     ".streams-table .details-sources { margin-top: 10px; }",
 
-    // Shortcuts stand side by side, each a card holding its glyph beside its words, so they hold their shape on a narrower window.
-    ".overview-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }",
-    ".overview-shortcut { display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: inherit; }",
-    ".overview-shortcut:hover { text-decoration: none; }",
-    ".overview-shortcut-title { display: block; color: var(--text-heading); font-size: var(--type-row); font-weight: 600; }",
-    ".overview-shortcut-sub { display: block; color: var(--text-secondary); font-size: var(--type-hint); }",
-
     /* The System card is a list of facts, each its name on the left in the secondary text and what it says on the right, a note such as Chrome's last upgrade
      * on a line of its own beneath. A name keeps its own width, so a long note wraps under what the fact says rather than breaking the name across lines.
      * The check for updates is a small button whose words fade while a check is under way, then show its answer in a state's color for a moment.
@@ -198,7 +191,7 @@ export function generateOverviewStyles(): string {
     MEDIA.narrowWindow + " { .overview-grid { grid-template-columns: minmax(0, 1fr); } }",
 
     /* At a phone's width the status line's title takes a phone's size and a section's head stands closer to what comes before it, a card's row wraps its acts
-     * beneath its words, at the words' edge, and the shortcuts stand one to a line. A stream's row flows its parts in lines: the chevron, the channel's cell, the
+     * beneath its words, at the words' edge. A stream's row flows its parts in lines: the chevron, the channel's cell, the
      * health and Stop first, then, past a break the row draws, the show, the running time and the clients under the channel's name, the hairline drawn by the
      * row in place of its cells. The channel's cell asks for half the card's width, or its content's where that is less, so the health and Stop stay on the
      * first line while the channel keeps that room beside them, and otherwise start the line beneath, where they stand at the row's end. A long show takes a
@@ -208,7 +201,6 @@ export function generateOverviewStyles(): string {
     MEDIA.phone + " { .overview-status-title { font-size: 1.4375rem; } .overview-head { margin-top: 26px; } " +
       ".overview-row { flex-wrap: wrap; } .overview-row-text { flex: 1 1 calc(100% - 60px); } .overview-row-acts { margin-left: 46px; } " +
       "#login-alert-lines .login-alert-row { flex-wrap: wrap; } " +
-      ".overview-shortcuts { grid-template-columns: minmax(0, 1fr); } " +
       ".streams-table, .streams-table > tbody { display: block; } " +
       ".streams-table .stream-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px " + String(PHONE_COLUMN_GAP) + "px; " +
       "padding: 14px " + String(PHONE_ROW_INSET) + "px; } " +
