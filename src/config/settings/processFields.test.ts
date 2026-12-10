@@ -53,7 +53,7 @@ describe("reactivity classification", () => {
 
     // Read per monitor tick, per recovery decision, or per tune step.
     [ "live", [ "playback.bufferingGracePeriod", "playback.channelSelectorDelay", "playback.channelSwitchDelay", "playback.dedicatedChannels",
-      "playback.iframeInitDelay", "playback.maxPageReloads", "playback.pageReloadWindow", "playback.sharedChannels", "playback.sourceReloadDelay",
+      "playback.iframeInitDelay", "playback.maxPageReloads", "playback.pageReloadWindow", "playback.sourceReloadDelay",
       "playback.stallCountThreshold", "playback.stallThreshold", "playback.sustainedPlaybackRequired" ] ],
 
     // Copied into each stream's settings when the stream registers.

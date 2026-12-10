@@ -416,6 +416,7 @@ interface AdvancedFieldOptions {
 
     channelNumber?: string;
     channelSelector?: string;
+    dedicatedTuner?: string;
     forceCapture?: string;
     guideTitle?: string;
     hdhrEnabled?: string;
@@ -423,6 +424,9 @@ interface AdvancedFieldOptions {
     stationId?: string;
     tags?: string;
   };
+
+  // Whether the channel tries a dedicated-screen tuner first. Defaults to false.
+  dedicatedTuner?: boolean;
 
   // Whether the channel is locked to screen capture, skipping native HLS extraction. Defaults to false.
   forceCapture?: boolean;
@@ -521,8 +525,8 @@ interface ChannelFieldGroups {
  */
 export function generateChannelFieldGroups(idPrefix: string, options: AdvancedFieldOptions = {}): ChannelFieldGroups {
 
-  const { channelNumberValue = "", forceCapture = false, guideTitleValue = "", hdhrEnabled = true, logoUrlValue = "", showHints = true, stationIdValue = "",
-    tagsValue = "" } = options;
+  const { channelNumberValue = "", dedicatedTuner = false, forceCapture = false, guideTitleValue = "", hdhrEnabled = true, logoUrlValue = "", showHints = true,
+    stationIdValue = "", tagsValue = "" } = options;
   const lineup: Markup[] = [];
 
   // The prefix carries a stored channel key, so the ids this function writes itself take it escaped, as generateTextField does for the fields it builds.
@@ -634,6 +638,25 @@ export function generateChannelFieldGroups(idPrefix: string, options: AdvancedFi
   if(forceCaptureHint) {
 
     lineup.push(html("<div class=\"hint\">", forceCaptureHint, "</div>"));
+  }
+
+  // ManorCast: try a dedicated-screen tuner first. Like force capture it defaults to false and has no hidden-input partner.
+  const dedicatedChecked = dedicatedTuner ? " checked" : "";
+  const dedicatedModifiedDot = (customized?.has("dedicatedTuner") === true) ? CHANNEL_MODIFIED_DOT : "";
+  const dedicatedDefaultAttr = channelDefaultAttribute(defs?.dedicatedTuner);
+  const dedicatedHint = showHints ?
+    "When checked, this channel tries its own dedicated tuner first and uses the shared window when every tuner is busy. Unchecked, it always uses the shared window." :
+    undefined;
+
+  lineup.push(html("<div class=\"form-row form-row-checkbox\">"));
+  lineup.push(html("<input type=\"checkbox\" id=\"", escapedPrefix, "-dedicatedTuner\" name=\"dedicatedTuner\" value=\"true\"", dedicatedChecked,
+    dedicatedDefaultAttr, ">"));
+  lineup.push(html("<label for=\"", escapedPrefix, "-dedicatedTuner\">", dedicatedModifiedDot, "Use dedicated tuner</label>"));
+  lineup.push(html("</div>"));
+
+  if(dedicatedHint) {
+
+    lineup.push(html("<div class=\"hint\">", dedicatedHint, "</div>"));
   }
 
   return { channelNumber, guideTitle, lineup, logoUrl, stationId };

@@ -26,6 +26,7 @@ export function makeForm(overrides: Partial<ChannelFormValues> = {}): ChannelFor
 
     channelNumber: undefined,
     channelSelector: "",
+    dedicatedTuner: false,
     forceCapture: false,
     guideTitle: "",
     hdhrEnabled: true,

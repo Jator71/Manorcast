@@ -122,7 +122,7 @@ const INLINE_EDIT_LABELS: Record<InlineEditField, string> = {
  */
 const CHANNEL_FORM_OPTIONAL_FIELDS = [
 
-  "channelNumber", "channelSelector", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "profile", "stationId", "tags"
+  "channelNumber", "channelSelector", "dedicatedTuner", "forceCapture", "guideTitle", "hdhrEnabled", "logoUrl", "profile", "stationId", "tags"
 ] as const satisfies readonly (keyof ChannelFormValues | "tags")[];
 
 /**
@@ -162,6 +162,7 @@ function parseFormBody(body: Readonly<Record<string, unknown>>): { formValues: C
 
     // The force-capture checkbox carries value="true" and has no hidden-input partner, so an unchecked box posts nothing at all. Testing for the exact "true"
     // the markup emits keeps the parse and the markup a single contract - a value-less checkbox would post "on" and silently read as unchecked here.
+    dedicatedTuner: body["dedicatedTuner"] === "true",
     forceCapture: body["forceCapture"] === "true",
     guideTitle: sanitizeString(readTextField(body["guideTitle"])),
     hdhrEnabled: body["hdhrEnabled"] !== "false",
@@ -372,6 +373,11 @@ function buildUserChannelFromForm(formValues: ChannelFormValues, tags: readonly 
   if(formValues.forceCapture) {
 
     channel.forceCapture = true;
+  }
+
+  if(formValues.dedicatedTuner) {
+
+    channel.dedicatedTuner = true;
   }
 
   return channel;

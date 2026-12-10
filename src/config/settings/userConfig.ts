@@ -158,7 +158,6 @@ export const DEFAULTS: Config = {
     maxPageReloads: 3,
     monitorInterval: 2000,
     pageReloadWindow: 900000,
-    sharedChannels: "",
     sourceReloadDelay: 2000,
     stallCountThreshold: 2,
     stallThreshold: 0.1,
