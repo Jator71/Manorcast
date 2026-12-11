@@ -11,6 +11,7 @@
 
 import type { HostVideoChild, HostVideoSpawnOptions, VideoBitrateMode } from "../capture/index.ts";
 import { LOG, spawnFFmpegWithArgs } from "../utils/index.ts";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync } from "node:fs";
 
 /**
@@ -181,7 +182,8 @@ export function spawnHostVideoEncoder(choice: Exclude<VideoEncoderChoice, "chrom
   LOG.info("%s: %dx%d %s at %d fps, filter %s.", label, options.width, options.height, options.pixelFormat, rate.frameRate,
     (choice === "vaapi") ? vaapiFilter(options.pixelFormat) : "none");
 
-  return { kill: child.kill, noteDropped: createDropLog(label, options), stdin: child.stdin, stdout: child.stdout };
+  // The drop log is bound to the context the spawn runs in, the stream's, since the encoder calls it from the socket's frame handler.
+  return { kill: child.kill, noteDropped: AsyncLocalStorage.bind(createDropLog(label, options)), stdin: child.stdin, stdout: child.stdout };
 }
 
 /**

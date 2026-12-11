@@ -25,14 +25,15 @@
  */
 
 import type { CaptureWorker, HostClockReading, RecordingSettings, ResolvedEncoder } from "./protocol.ts";
+import type { HostVideoSpawn, HostVideoSpawnOptions } from "./hostVideo.ts";
 import type { RawData, WebSocket } from "ws";
 import type { TrackArrivals, VideoClock } from "./mux/muxer.ts";
+import { AsyncLocalStorage } from "node:async_hooks";
 import type { Browser } from "puppeteer-core";
 import type { CaptureExtension } from "./launch/launcher.ts";
 import type { CaptureServer } from "./launch/server.ts";
 import type { Clock } from "homebridge-plugin-utils";
 import type { HostAudioSpawn } from "./hostAudio.ts";
-import type { HostVideoSpawn } from "./hostVideo.ts";
 import type { Readable } from "node:stream";
 import { SAMPLE_FRAME } from "./mux/frames.ts";
 import { createHostAudioEncoder } from "./hostAudio.ts";
@@ -140,9 +141,11 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
       }
     }, spawn: spawnAudioEncoder });
 
-  // mCast: the host's encoder of the recording's video where the host encodes it, idle and spawning nothing otherwise. At most half a second of frames waits
-  // for its child, so a child that falls behind drops frames rather than piling them up in memory.
-  const maxQueuedFrames = Math.max(4, Math.round(settings.frameRate / 2));
+  /* mCast: the host's encoder of the recording's video where the host encodes it, idle and spawning nothing otherwise. At most a second of frames waits for its
+   * child, so a child that falls behind drops frames rather than piling them up in memory, while a stall of under a second (a tune elsewhere loading the CPU)
+   * passes without a drop. The spawn is bound to the stream's context, so the encoder's logs carry the stream's prefix.
+   */
+  const maxQueuedFrames = Math.max(8, Math.round(settings.frameRate));
   const hostVideo = createHostVideoEncoder({ clock, maxQueuedFrames, onError: (error: Error): void => { muxer.destroy(error); },
     onFrame: (frame: Buffer): void => {
 
@@ -150,7 +153,7 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
 
         muxer.write(frame);
       }
-    }, spawn: async (layout) => {
+    }, spawn: AsyncLocalStorage.bind(async (layout: HostVideoSpawnOptions) => {
 
       if(!spawnVideoEncoder) {
 
@@ -159,7 +162,7 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
 
       return spawnVideoEncoder({ ...layout, bitrate: settings.videoBitsPerSecond, bitrateMode: settings.bitrateMode, frameRate: settings.frameRate,
         keyFrameIntervalUs: settings.keyFrameIntervalUs });
-    } });
+    }) });
 
   const arrived = Promise.withResolvers<WebSocket>();
   const refused = Promise.withResolvers<never>();
