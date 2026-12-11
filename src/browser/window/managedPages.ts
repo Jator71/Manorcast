@@ -15,6 +15,7 @@ import { evaluateStalePages } from "./pageStaleness.ts";
 import { getAllStreams } from "../../streaming/registry.ts";
 import { getBrowserInstance } from "../chrome/browserAccess.ts";
 import { registerConfigChangeHandler } from "../../config/settings/reactivity.ts";
+import { releasePageTuner } from "../../manorcast/pageTuner.ts";
 
 // The identity of the periodic sweep on the stale-page owner's registry.
 const STALE_PAGE_SWEEP_KEY = "sweep";
@@ -102,6 +103,10 @@ export function registerManagedPage(page: Page, options: { inFlight?: boolean } 
  * @param page - The Puppeteer Page to unregister.
  */
 export function unregisterManagedPage(page: Page): void {
+
+  // mCast: a page leaving management is about to close, so a dedicated-screen tuner it holds is handed back now rather than at its close event, which the next
+  // tune may not wait for.
+  releasePageTuner(page);
 
   const pageId = pageToId.get(page);
 

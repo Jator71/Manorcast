@@ -35,6 +35,9 @@ const NAL_AUD = 9;
 // The FFmpeg pixel format each uncompressed frame's format code names, the codes the recording worker's RAW_VIDEO_FORMATS table assigns.
 export const RAW_VIDEO_PIXEL_FORMATS: Readonly<Record<number, string>> = { 1: "nv12", 2: "yuv420p", 3: "bgra", 4: "bgr0", 5: "rgba", 6: "rgb0" };
 
+// The default cap on frames waiting for the child, half a second at 60 fps.
+export const DEFAULT_MAX_QUEUED_FRAMES = 30;
+
 // The failures the encoder reads from FFmpeg's output. None carries the phrase "capture extension", so recovery reads each as the stream's own failure.
 const OUTPUT_ENDED_MESSAGE = "The host's GPU video encoder stopped writing video before the recording ended.";
 const UNKNOWN_FORMAT_MESSAGE = "The recording sent uncompressed video in a pixel format the host's GPU video encoder does not read.";
@@ -45,6 +48,9 @@ const UNKNOWN_FORMAT_MESSAGE = "The recording sent uncompressed video in a pixel
 export interface HostVideoChild {
 
   readonly kill: () => void;
+
+  // Told how many frames the encoder dropped because the child fell behind, so the spawner can log it.
+  readonly noteDropped?: (frames: number) => void;
   readonly stdin: Writable;
   readonly stdout: Readable;
 }
@@ -78,6 +84,10 @@ export type HostVideoSpawn = (options: HostVideoSpawnOptions & { readonly bitrat
 export interface HostVideoEncoderOptions {
 
   readonly clock: Clock;
+
+  // The most frames waiting for the child, queued during its spawn or unread on its stdin. A frame past it is dropped, so a child that falls behind costs
+  // frames rather than memory and delay. Defaults to DEFAULT_MAX_QUEUED_FRAMES.
+  readonly maxQueuedFrames?: number;
   readonly onError: (error: Error) => void;
   readonly onFrame: (frame: Buffer) => void;
   readonly spawn: HostVideoLayoutSpawn;
@@ -174,7 +184,11 @@ function asError(error: unknown): Error {
 export function createHostVideoEncoder(options: HostVideoEncoderOptions): HostVideoEncoder {
 
   const { clock, onError, onFrame, spawn } = options;
+  const maxQueuedFrames = Math.max(1, options.maxQueuedFrames ?? DEFAULT_MAX_QUEUED_FRAMES);
   const timestamps: number[] = [];
+
+  // Frames dropped during the spawn, reported to the child once it is adopted.
+  let droppedWhileStarting = 0;
 
   let au: Buffer[] = [];
   let described = false;
@@ -369,6 +383,12 @@ export function createHostVideoEncoder(options: HostVideoEncoderOptions): HostVi
 
       child.stdin.write(pixels);
     }
+
+    if(droppedWhileStarting > 0) {
+
+      child.noteDropped?.(droppedWhileStarting);
+      droppedWhileStarting = 0;
+    }
   };
 
   return {
@@ -438,13 +458,30 @@ export function createHostVideoEncoder(options: HostVideoEncoderOptions): HostVi
         return;
       }
 
-      timestamps.push(frame.timestampUs);
-
       if(state.kind === "starting") {
 
+        // Nothing has reached the child yet, so the queue and the timestamps match one for one: the oldest of both goes, keeping the newest frames.
+        timestamps.push(frame.timestampUs);
         state.queued.push(frame.payload);
+
+        if(state.queued.length > maxQueuedFrames) {
+
+          state.queued.shift();
+          timestamps.shift();
+          droppedWhileStarting++;
+        }
       } else if(state.kind === "running") {
 
+        // A child whose stdin already holds a full queue of unread frames has fallen behind, and this frame is dropped with its timestamp, so the
+        // child's output keeps lining up with the timestamps of the frames it was given.
+        if((state.child.stdin.writableLength + frame.payload.length) > (maxQueuedFrames * frame.payload.length)) {
+
+          state.child.noteDropped?.(1);
+
+          return;
+        }
+
+        timestamps.push(frame.timestampUs);
         state.child.stdin.write(frame.payload);
       }
     }

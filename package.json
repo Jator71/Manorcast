@@ -1,7 +1,7 @@
 {
   "name": "mcast",
   "displayName": "mCast",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "description": "Browser-based live TV capture server for Channels DVR, Plex, and IPTV clients (HLS and MPEG-TS). A fork of PrismCast.",
   "author": {
     "name": "HJD",
@@ -74,6 +74,7 @@
     "watch": "npm run build && nodemon"
   },
   "dependencies": {
+    "bufferutil": "^4.2.0",
     "compression": "1.8.2",
     "express": "5.3.0",
     "ffmpeg-for-homebridge": "2.2.2",

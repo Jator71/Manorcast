@@ -1,9 +1,10 @@
 /* mCast addition (not part of PrismCast).
  *
- * videoEncoder.test.ts: Unit tests for the video encoder choice the environment makes and the FFmpeg argv of the host's video encoder.
+ * videoEncoder.test.ts: Unit tests for the video encoder choice the environment makes, the FFmpeg argv of the host's video encoder, where its color conversion
+ * runs, and the rate-limited log of the frames it drops.
  */
 
-import { buildHostVideoArgs, describeHostVideoEncoder, hostVideoSetting, readVideoEncoderChoice } from "./videoEncoder.ts";
+import { buildHostVideoArgs, createDropLog, describeHostLoad, describeHostVideoEncoder, hostVideoSetting, readVideoEncoderChoice, vaapiFilter } from "./videoEncoder.ts";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -103,5 +104,69 @@ describe("buildHostVideoArgs", () => {
     assert.equal(after(args, "-x264-params"), "aud=1");
     assert.equal(after(args, "-g"), "60");
     assert.ok(!args.includes("-vaapi_device"));
+  });
+});
+
+describe("vaapiFilter", () => {
+
+  test("converts RGB frames to NV12 on the GPU", () => {
+
+    for(const format of [ "bgra", "bgr0", "rgba", "rgb0" ]) {
+
+      assert.equal(vaapiFilter(format, {}), "hwupload,scale_vaapi=format=nv12:out_color_matrix=bt709:out_range=tv");
+    }
+  });
+
+  test("uploads NV12 as it is and interleaves planar 4:2:0 on the CPU", () => {
+
+    assert.equal(vaapiFilter("nv12", {}), "hwupload");
+    assert.equal(vaapiFilter("yuv420p", {}), "format=nv12,hwupload");
+  });
+
+  test("converts on the CPU for every format when the environment asks", () => {
+
+    assert.equal(vaapiFilter("bgra", { MANORCAST_VAAPI_COLOR: "CPU" }), "format=nv12,hwupload");
+  });
+
+  test("puts the filter in the VA-API argv", () => {
+
+    const args = buildHostVideoArgs("vaapi", { ...LAYOUT, pixelFormat: "bgra" }, RATE, "/dev/dri/renderD128", {});
+
+    assert.equal(after(args, "-vf"), vaapiFilter("bgra", {}));
+  });
+});
+
+describe("describeHostLoad", () => {
+
+  test("names the load average, the CPU count, the process CPU and the event loop delay", () => {
+
+    describeHostLoad();
+
+    assert.match(describeHostLoad(), /^Host load \d+\.\d on \d+ CPUs, mCast process \d+% CPU, event loop delay up to \d+ ms$/);
+  });
+});
+
+describe("createDropLog", () => {
+
+  test("warns at the first drop, then at most every ten seconds with the count since the last warning", () => {
+
+    let now = 0;
+    const warnings: unknown[][] = [];
+    const note = createDropLog("VA-API video encoder", LAYOUT, () => now, (message, ...args) => { warnings.push([ message, ...args ]); },
+      () => "Host load 2.0 on 4 CPUs");
+
+    note(1);
+    now = 4000;
+    note(1);
+    note(3);
+    now = 10000;
+    note(1);
+
+    assert.equal(warnings.length, 2);
+    assert.equal(warnings[0]?.[5], 1);
+    assert.equal(warnings[0]?.[6], "");
+    assert.equal(warnings[1]?.[5], 5);
+    assert.equal(warnings[1]?.[7], " in the last 10s");
+    assert.equal(warnings[1]?.[8], "Host load 2.0 on 4 CPUs");
   });
 });

@@ -5,9 +5,9 @@
 
 import { LOG, formatError } from "../utils/index.ts";
 import { TunerPool, readTunerPoolSettings } from "./tuners.ts";
-import { captureModeFor } from "./captureMode.ts";
-import { recordPageTuner } from "./pageTuner.ts";
 import { closeBrowser, getBrowserInstance } from "../browser/chrome/browserAccess.ts";
+import { recordPageRelease, recordPageTuner } from "./pageTuner.ts";
+import { captureModeFor } from "./captureMode.ts";
 import type { Nullable } from "../types/index.ts";
 import type { Page } from "puppeteer-core";
 import { buildLaunchOptions } from "../browser/chrome/launchOptions.ts";
@@ -98,8 +98,8 @@ export async function openTunerPage(qualityPreset: string, channelKey: Nullable<
 
     if(tuners.enabled) {
 
-      LOG.warn("%s is set to a dedicated-screen tuner, but none is free, so it uses the shared window. Set fewer channels to a dedicated tuner, or raise " +
-        "MANORCAST_TUNERS.", channelKey ?? "This stream");
+      LOG.warn("%s is set to a dedicated-screen tuner, but none is free, so it uses the shared window. Set fewer channels to a dedicated tuner, or add tuners " +
+        "under Settings > Streams > Dedicated Tuners.", channelKey ?? "This stream");
     }
 
     return null;
@@ -110,6 +110,7 @@ export async function openTunerPage(qualityPreset: string, channelKey: Nullable<
     const page = await tuners.openPage(lease);
 
     recordPageTuner(page, lease.index + 1);
+    recordPageRelease(page, lease.release);
     LOG.info("Capturing on dedicated-screen tuner %d.", lease.index + 1);
 
     return page;

@@ -40,6 +40,9 @@ const VIDEO_CLOCK_KINDS = { arrival: SAMPLE_FRAME.kinds.videoClockArrival, bridg
 // Microseconds in a millisecond, the unit the recording worker's clock reads in.
 const MICROSECONDS_PER_MILLISECOND = 1000;
 
+// mCast: the most uncompressed frames held before the video clock is placed, about half a second at 60 fps.
+const MAX_HELD_RAW_FRAMES = 30;
+
 /**
  * One buffer of uncompressed audio as the frame writer sends it: its channel count, its sample rate in hertz, its samples interleaved as little-endian 32-bit
  * floats and its capture timestamp in microseconds.
@@ -136,7 +139,8 @@ export function createSampleFrameWriter({ audioBitsPerSecond, socket }: { audioB
 
   let videoOffsetUs: number | null = null;
 
-  // mCast: the uncompressed frames that arrived before the video clock was placed.
+  // mCast: the uncompressed frames that arrived before the video clock was placed, at most MAX_HELD_RAW_FRAMES of the newest. A 1080p frame is several
+  // megabytes, and the socket's backlog never sees these, so an uncapped hold could grow for as long as the clock stays undecided.
   const heldRaw: RawVideoFrame[] = [];
 
   // mCast: an uncompressed frame goes out with its format's code in the key byte and its size packed into the duration, width high and height low.
@@ -272,6 +276,11 @@ export function createSampleFrameWriter({ audioBitsPerSecond, socket }: { audioB
       if(videoOffsetUs === null) {
 
         heldRaw.push(raw);
+
+        if(heldRaw.length > MAX_HELD_RAW_FRAMES) {
+
+          heldRaw.shift();
+        }
 
         return;
       }

@@ -62,6 +62,7 @@ import { runConsistencyProbeAtStartup } from "./config/consistencyProbe.ts";
 import { setupRoutes } from "./routes/setup.ts";
 import { snapshotStreamSettings } from "./config/settings/streamSettings.ts";
 import { startHdhrServer } from "./hdhr/emulation.ts";
+import { startMemoryReclaimer } from "./manorcast/memoryReclaim.ts";
 import { systemClock } from "homebridge-plugin-utils";
 import { terminateStream } from "./streaming/lifecycle.ts";
 import { validateProfiles } from "./config/profiles/profiles.ts";
@@ -793,6 +794,9 @@ export async function startServer(parsedArgs: ParsedArgs): Promise<void> {
   // Load the Dashboard's Recently tuned list from tune-history.json and follow the status stream for each tune's show name and end.
   await loadTuneHistory();
   installTuneHistory();
+
+  // mCast: hand the memory of ended streams back to the system, since an idle server runs no collection of its own.
+  startMemoryReclaimer();
 
   // Install the reactive bridge that translates health/auth state changes into channel table patches over SSE. Channel row HTML has a single source of truth -
   // generateChannelRowHtml on the server - and every reactive update flows through this bridge so the client never composes channel row state imperatively.
