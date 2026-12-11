@@ -314,9 +314,10 @@ export async function detectBrowserCapabilities(browser: Browser): Promise<void>
 
             if(!answer.hardware) {
 
-              LOG.warn("Chrome reports H.264 hardware encoding on %s, but its WebCodecs encoder, which captures use, refuses H.264 in hardware, so captures " +
-                "will encode on the CPU. Check that /dev/dri is passed to the container and that vainfo lists VAEntrypointEncSlice or VAEntrypointEncSliceLP " +
-                "for H264.", renderer);
+              // mCast: an info line, not a warning. Chrome's CPU encoder is the recommended default: on an Intel host it holds three 720p60 streams where
+              // the GPU path, which has Chrome copy every frame out uncompressed, collapses at three.
+              LOG.info("Capture video is encoded by Chrome on the CPU, since Chrome's WebCodecs encoder does not use the GPU on %s. That is the recommended " +
+                "setup for several streams. MANORCAST_VIDEO_ENCODER=vaapi moves the encode to the GPU through FFmpeg, which suits one or two streams.", renderer);
             }
           } catch(error) {
 
