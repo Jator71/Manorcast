@@ -12,7 +12,7 @@ describe("releasePageTuner", () => {
 
   test("hands a page's tuner back once, ahead of its close", () => {
 
-    const page = {} as Page;
+    const page = {} as unknown as Page;
     let releases = 0;
 
     recordPageTuner(page, 2);
@@ -27,6 +27,6 @@ describe("releasePageTuner", () => {
 
   test("does nothing for a page in the shared window", () => {
 
-    assert.doesNotThrow(() => { releasePageTuner({} as Page); });
+    assert.doesNotThrow(() => { releasePageTuner({} as unknown as Page); });
   });
 });
