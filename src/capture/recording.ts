@@ -140,8 +140,10 @@ export async function startTabCapture(options: StartTabCaptureOptions): Promise<
       }
     }, spawn: spawnAudioEncoder });
 
-  // mCast: the host's encoder of the recording's video where the host encodes it, idle and spawning nothing otherwise.
-  const hostVideo = createHostVideoEncoder({ clock, onError: (error: Error): void => { muxer.destroy(error); },
+  // mCast: the host's encoder of the recording's video where the host encodes it, idle and spawning nothing otherwise. At most half a second of frames waits
+  // for its child, so a child that falls behind drops frames rather than piling them up in memory.
+  const maxQueuedFrames = Math.max(4, Math.round(settings.frameRate / 2));
+  const hostVideo = createHostVideoEncoder({ clock, maxQueuedFrames, onError: (error: Error): void => { muxer.destroy(error); },
     onFrame: (frame: Buffer): void => {
 
       if(!muxer.destroyed && !muxer.writableEnded) {

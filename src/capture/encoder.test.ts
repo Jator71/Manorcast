@@ -1047,3 +1047,28 @@ describe("createSampleFrameWriter", () => {
     assert.deepEqual(payload, Buffer.from([ 0x00, 0x00, 0x80, 0x3f ]), "and its payload the samples as handed over");
   });
 });
+
+describe("createSampleFrameWriter - uncompressed video held before the video clock", () => {
+
+  test("holds at most the newest 30 frames until the clock is placed, then sends them in order", () => {
+
+    const frames: SampleFrame[] = [];
+    const socket = { bufferedAmount: 0, readyState: WebSocket.OPEN, send: (message: Uint8Array): void => { frames.push(readSampleFrame(Buffer.from(message))); } };
+    const writer = createSampleFrameWriter({ audioBitsPerSecond: 128000, socket: socket as unknown as WebSocket });
+
+    for(let index = 0; index < 40; index++) {
+
+      writer.sendVideoRaw({ data: new Uint8Array([index]), format: 1, height: 2, timestampUs: index * 1000, width: 2 });
+    }
+
+    assert.equal(frames.length, 0);
+
+    writer.placeVideoClock({ latencyUs: 0, method: "arrival", offsetUs: 0 });
+
+    const raw = frames.filter((frame) => frame.kind === SAMPLE_FRAME.kinds.videoRaw);
+
+    assert.equal(raw.length, 30);
+    assert.equal(raw[0]?.timestampUs, 10000);
+    assert.equal(raw[29]?.timestampUs, 39000);
+  });
+});

@@ -9,10 +9,11 @@
  * No FFmpeg runs. The child is the host audio suite's double, whose stdin records what the encoder wrote and whose stdout carries the Annex B a row writes.
  */
 
+import type { HostVideoChild, HostVideoSpawnOptions } from "./hostVideo.ts";
+import { PassThrough, Writable } from "node:stream";
 import { avcDecoderConfiguration, createHostVideoEncoder, splitAnnexB } from "./hostVideo.ts";
 import { describe, test } from "node:test";
 import type { AudioChildDouble } from "./hostAudio.helpers.ts";
-import type { HostVideoSpawnOptions } from "./hostVideo.ts";
 import type { SampleFrame } from "./mux/frames.ts";
 import { TestClock } from "homebridge-plugin-utils/testing";
 import assert from "node:assert/strict";
@@ -59,7 +60,7 @@ interface Rig {
   readonly spawns: HostVideoSpawnOptions[];
 }
 
-function makeRig(): Rig {
+function makeRig(maxQueuedFrames?: number): Rig {
 
   const children: AudioChildDouble[] = [];
   const deliveries: ((child: AudioChildDouble["child"]) => void)[] = [];
@@ -70,6 +71,7 @@ function makeRig(): Rig {
   const encoder = createHostVideoEncoder({
 
     clock: new TestClock(),
+    ...((maxQueuedFrames === undefined) ? {} : { maxQueuedFrames }),
     onError: (error) => { errors.push(error); },
     onFrame: (frame) => { frames.push(readSampleFrame(frame)); },
     spawn: async (options) => {
@@ -269,5 +271,80 @@ describe("createHostVideoEncoder", () => {
 
     assert.equal(child.kills, 1);
     assert.equal(rig.errors.length, 0);
+  });
+
+  test("keeps the newest frames while the spawn runs once the queue is full, and reports the drops to the child", async () => {
+
+    const double = makeAudioChildDouble();
+    const drops: number[] = [];
+    const frames: SampleFrame[] = [];
+    const spawned = Promise.withResolvers<HostVideoChild>();
+
+    const encoder = createHostVideoEncoder({ clock: new TestClock(), maxQueuedFrames: 2, onError: () => undefined,
+      onFrame: (frame) => { frames.push(readSampleFrame(frame)); }, spawn: async () => spawned.promise });
+
+    for(const at of [ 1000, 2000, 3000, 4000 ]) {
+
+      encoder.write(rawFrame(at));
+    }
+
+    spawned.resolve({ ...double.child, noteDropped: (count: number): void => { drops.push(count); } });
+    await immediate();
+
+    assert.deepEqual(Buffer.concat(double.written), Buffer.from([ 3000 & 0xff, 4000 & 0xff ]));
+    assert.deepEqual(drops, [2]);
+
+    // The child's first access unit is stamped with the oldest frame kept, not the oldest one written.
+    double.stdout.write(Buffer.concat([ annexB(AUD, SPS, PPS, IDR, AUD), START ]));
+    await immediate();
+
+    assert.equal(frames.find((frame) => frame.kind === VIDEO_SAMPLE_KIND)?.timestampUs, 3000);
+    encoder.kill();
+  });
+
+  test("drops frames while the child's stdin holds a full queue, without spending their timestamps", async () => {
+
+    const drops: number[] = [];
+    const held: (() => void)[] = [];
+    const stdin = new Writable({ highWaterMark: 1, write: (_chunk, _encoding, callback): void => { held.push(callback); } });
+    const stdout = new PassThrough();
+    const frames: SampleFrame[] = [];
+
+    const encoder = createHostVideoEncoder({ clock: new TestClock(), maxQueuedFrames: 2, onError: () => undefined,
+      onFrame: (frame) => { frames.push(readSampleFrame(frame)); },
+      spawn: async () => Promise.resolve({ kill: (): void => undefined, noteDropped: (count: number): void => { drops.push(count); }, stdin, stdout }) });
+
+    encoder.write(rawFrame(1000));
+    await immediate();
+
+    // The first frame is in flight and unread; one more fits the queue of two, and the next two are dropped.
+    encoder.write(rawFrame(2000));
+    encoder.write(rawFrame(3000));
+    encoder.write(rawFrame(4000));
+
+    assert.deepEqual(drops, [ 1, 1 ]);
+
+    // Once the child reads, frames flow again.
+    for(const done of held.splice(0)) {
+
+      done();
+    }
+
+    await immediate();
+
+    for(const done of held.splice(0)) {
+
+      done();
+    }
+
+    await immediate();
+    encoder.write(rawFrame(5000));
+    assert.deepEqual(drops, [ 1, 1 ]);
+
+    stdout.write(Buffer.concat([ annexB(AUD, SPS, PPS, IDR, AUD, SLICE, AUD, SLICE, AUD), START ]));
+    await immediate();
+
+    assert.deepEqual(frames.filter((frame) => frame.kind === VIDEO_SAMPLE_KIND).map((frame) => frame.timestampUs), [ 1000, 2000, 5000 ]);
+    encoder.kill();
   });
 });

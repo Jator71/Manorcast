@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.11 (in progress, not released)
+  * Fix: with several streams on `MANORCAST_VIDEO_ENCODER=vaapi` (or `x264`), video could freeze and mCast's memory could climb into the gigabytes. When FFmpeg fell behind, every frame it hadn't read yet waited in memory, uncompressed. Now at most half a second of frames waits for each encoder. Past that, the newest frames are dropped so the stream stays live, and the log says how many, at most once every 10 seconds: "VA-API video encoder (1920x1080 bgra) fell behind and dropped N frames in the last 10s to keep the stream live."
+  * Fix: the frames held while a stream starts are capped at 30, so a slow start can't hold an unbounded number of uncompressed frames.
+  * Fix: memory used by streams that ended is handed back to the system a few seconds after they stop. Before, an idle mCast could keep holding gigabytes after every stream had stopped, because Node frees those frames only when something else triggers a cleanup.
+  * Change: with `MANORCAST_VIDEO_ENCODER=vaapi`, frames Chrome hands over as RGB are now converted to NV12 on the GPU (`scale_vaapi`) instead of on the CPU. `MANORCAST_VAAPI_COLOR=cpu` restores the CPU conversion. Each encoder's start is logged with its frame size, pixel format and filter, for example "VA-API video encoder: 1920x1080 bgra at 60 fps, filter hwupload,scale_vaapi=...".
+
 ## 0.2.10 (2026-12-10)
   * Fix: a channel that took a few seconds to tune could play as a green screen in Emby, and Channels DVR logged H.264 errors after a reload. While a channel tunes, mCast plays a short black lead-in, and players built on FFmpeg kept the lead-in's stream settings when the real video began, then decoded the GPU-encoded video with the wrong ones. With `MANORCAST_VIDEO_ENCODER=vaapi` (or `x264`), mCast now repeats the stream settings (SPS/PPS) before every key frame, so a player switches to the right settings at the first real frame.
 

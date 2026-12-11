@@ -10,8 +10,8 @@
  */
 
 import type { HostVideoChild, HostVideoSpawnOptions, VideoBitrateMode } from "../capture/index.ts";
+import { LOG, spawnFFmpegWithArgs } from "../utils/index.ts";
 import { existsSync } from "node:fs";
-import { spawnFFmpegWithArgs } from "../utils/index.ts";
 
 /**
  * Where a capture's video is encoded: Chrome's WebCodecs, FFmpeg on the GPU through VA-API, or FFmpeg's libx264 on the CPU.
@@ -22,6 +22,41 @@ export type VideoEncoderChoice = "chrome" | "vaapi" | "x264";
 // PrismCast bundles is not, so the host encoder names the system one.
 const DEFAULT_RENDER_NODE = "/dev/dri/renderD128";
 const DEFAULT_FFMPEG = "/usr/bin/ffmpeg";
+
+// The RGB layouts Chrome can hand over. VA-API uploads them as they are and its video processor converts them to NV12 on the GPU, which on the CPU costs about a
+// core per 1080p60 stream.
+const RGB_PIXEL_FORMATS: ReadonlySet<string> = new Set([ "bgra", "bgr0", "rgba", "rgb0" ]);
+
+// The shortest time between two logs of dropped frames for one encoder.
+const DROP_LOG_INTERVAL_MS = 10000;
+
+/**
+ * Builds the VA-API encoder's filter chain: the frames uploaded to the GPU and converted to NV12 there. RGB frames are uploaded as they are and converted by
+ * scale_vaapi on the GPU's video processor. NV12 needs no conversion, and planar 4:2:0 only has its chroma interleaved on the CPU, which is cheap, because not
+ * every driver uploads it. MANORCAST_VAAPI_COLOR=cpu restores the CPU conversion for every format.
+ * @param pixelFormat - The frames' FFmpeg pixel format.
+ * @param env - The environment.
+ * @returns The -vf value.
+ */
+export function vaapiFilter(pixelFormat: string, env: NodeJS.ProcessEnv = process.env): string {
+
+  if((env["MANORCAST_VAAPI_COLOR"] ?? "").trim().toLowerCase() === "cpu") {
+
+    return "format=nv12,hwupload";
+  }
+
+  if(pixelFormat === "nv12") {
+
+    return "hwupload";
+  }
+
+  if(RGB_PIXEL_FORMATS.has(pixelFormat)) {
+
+    return "hwupload,scale_vaapi=format=nv12:out_color_matrix=bt709:out_range=tv";
+  }
+
+  return "format=nv12,hwupload";
+}
 
 /**
  * Reads the video encoder the environment chooses. VA-API is chosen only where its render node exists, so a stack copied to a host with no GPU keeps Chrome's
@@ -109,7 +144,7 @@ export interface HostVideoRate {
  * @returns The argv, excluding the binary.
  */
 export function buildHostVideoArgs(choice: Exclude<VideoEncoderChoice, "chrome">, layout: Pick<HostVideoSpawnOptions, "height" | "pixelFormat" | "width">,
-  rate: HostVideoRate, device: string = DEFAULT_RENDER_NODE): string[] {
+  rate: HostVideoRate, device: string = DEFAULT_RENDER_NODE, env: NodeJS.ProcessEnv = process.env): string[] {
 
   const gop = String(Math.max(1, Math.round((rate.keyFrameIntervalUs * rate.frameRate) / 1000000)));
   const bitrate = String(rate.bitrate);
@@ -124,7 +159,7 @@ export function buildHostVideoArgs(choice: Exclude<VideoEncoderChoice, "chrome">
       "-g", gop, "-b:v", bitrate, "-maxrate", bitrate, "-bufsize", bitrate, "-x264-params", "aud=1", ...output ];
   }
 
-  return [ ...quiet, "-vaapi_device", device, ...input, "-vf", "format=nv12,hwupload", "-c:v", "h264_vaapi", "-low_power", "1", "-profile:v", "high",
+  return [ ...quiet, "-vaapi_device", device, ...input, "-vf", vaapiFilter(layout.pixelFormat, env), "-c:v", "h264_vaapi", "-low_power", "1", "-profile:v", "high",
     "-bf", "0", "-g", gop, "-rc_mode", (rate.bitrateMode === "constant") ? "CBR" : "VBR", "-b:v", bitrate, "-maxrate", bitrate, "-aud", "1", ...output ];
 }
 
@@ -140,6 +175,46 @@ export function spawnHostVideoEncoder(choice: Exclude<VideoEncoderChoice, "chrom
   const device = process.env["MANORCAST_VAAPI_DEVICE"] ?? DEFAULT_RENDER_NODE;
   const ffmpegBin = process.env["MANORCAST_FFMPEG_VAAPI"] ?? DEFAULT_FFMPEG;
 
-  return spawnFFmpegWithArgs({ args: buildHostVideoArgs(choice, options, rate, device), ffmpegBin,
-    label: (choice === "vaapi") ? "VA-API video encoder" : "x264 video encoder", onError: options.onError });
+  const label = (choice === "vaapi") ? "VA-API video encoder" : "x264 video encoder";
+  const child = spawnFFmpegWithArgs({ args: buildHostVideoArgs(choice, options, rate, device), ffmpegBin, label, onError: options.onError });
+
+  LOG.info("%s: %dx%d %s at %d fps, filter %s.", label, options.width, options.height, options.pixelFormat, rate.frameRate,
+    (choice === "vaapi") ? vaapiFilter(options.pixelFormat) : "none");
+
+  return { kill: child.kill, noteDropped: createDropLog(label, options), stdin: child.stdin, stdout: child.stdout };
+}
+
+/**
+ * Builds the log of the frames one encoder drops because it fell behind: one warning at the first drop, then at most one every DROP_LOG_INTERVAL_MS with the
+ * count since the last.
+ * @param label - The encoder's name.
+ * @param layout - The frames' layout, named in the warning.
+ * @param now - The clock.
+ * @param warn - Where the warning goes.
+ * @returns The callback the host video encoder calls with each drop.
+ */
+export function createDropLog(label: string, layout: Pick<HostVideoSpawnOptions, "height" | "pixelFormat" | "width">, now: () => number = Date.now,
+  warn: (message: string, ...args: unknown[]) => void = (message, ...args) => { LOG.warn(message, ...args); }): (frames: number) => void {
+
+  let lastLogMs: number | null = null;
+  let unlogged = 0;
+
+  return (frames: number): void => {
+
+    unlogged += frames;
+
+    const at = now();
+
+    if((lastLogMs !== null) && ((at - lastLogMs) < DROP_LOG_INTERVAL_MS)) {
+
+      return;
+    }
+
+    const seconds = (lastLogMs === null) ? null : Math.round((at - lastLogMs) / 1000);
+
+    warn("%s (%dx%d %s) fell behind and dropped %d frame%s%s to keep the stream live.", label, layout.width, layout.height, layout.pixelFormat, unlogged,
+      (unlogged === 1) ? "" : "s", (seconds === null) ? "" : " in the last " + String(seconds) + "s");
+    lastLogMs = at;
+    unlogged = 0;
+  };
 }
