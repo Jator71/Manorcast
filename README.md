@@ -18,9 +18,7 @@ them on your network:
 - as **MPEG-TS** for Jellyfin, Dispatcharr, VLC and other IPTV clients (`/playlist/mpegts`),
 - and as an **HDHomeRun tuner** for Plex.
 
-mCast is a fork of [PrismCast](https://github.com/hjdhjd/prismcast) by HJD, and almost all of it is HJD's work: the web interface, the service and
-channel catalog, the capture engine, recovery, and channel sources with failover. mCast keeps that code, adds the changes listed below, and merges
-PrismCast releases as they come out. Please report mCast problems [here](https://github.com/Jator71/mCast/issues), not to PrismCast.
+mCast is a fork of [PrismCast](https://github.com/hjdhjd/prismcast) by HJD,\ and keeps HJD's web interface, service and channel catalog, capture engine, recovery, and source failover at its core. On top of that, mCast adds dedicated tuners, selectable encoders, a redesigned Dashboard, and extra provider and browser options. Please report mCast problems [here](https://github.com/Jator71/mCast/issues), not to PrismCast.
 
 It doesn't remove or get around DRM. Chrome plays each channel the way it would on your desktop, after you log in with your own account.
 
