@@ -209,7 +209,9 @@ describe("createHostVideoEncoder", () => {
     assert.deepEqual(rig.frames[0]?.payload, avcDecoderConfiguration(SPS, PPS));
     assert.equal(rig.frames[1]?.timestampUs, 1000);
     assert.equal(rig.frames[1]?.key, true);
-    assert.deepEqual(rig.frames[1]?.payload, Buffer.concat([ Buffer.from([ 0, 0, 0, IDR.length ]), IDR ]));
+    assert.deepEqual(rig.frames[1]?.payload, Buffer.concat([ Buffer.from([ 0, 0, 0, SPS.length ]), SPS, Buffer.from([ 0, 0, 0, PPS.length ]), PPS,
+      Buffer.from([ 0, 0, 0, IDR.length ]), IDR ]), "the key frame carries its parameter sets in-band");
+    assert.deepEqual(rig.frames[2]?.payload, Buffer.concat([ Buffer.from([ 0, 0, 0, SLICE.length ]), SLICE ]));
     assert.equal(rig.frames[2]?.timestampUs, 2000);
     assert.equal(rig.frames[2]?.key, false);
     assert.equal(rig.errors.length, 0);
