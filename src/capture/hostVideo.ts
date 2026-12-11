@@ -276,9 +276,12 @@ export function createHostVideoEncoder(options: HostVideoEncoderOptions): HostVi
           break;
         }
 
+        // The parameter sets go into the description and also stay in-band ahead of each key frame, so a client that keeps an earlier description, as FFmpeg's
+        // HLS reader does across the preroll's EXT-X-MAP change, still decodes the slices with this encoder's own parameter sets.
         case NAL_SPS: {
 
           sps ??= Buffer.from(unit);
+          au.push(Buffer.from(unit));
 
           break;
         }
@@ -286,6 +289,7 @@ export function createHostVideoEncoder(options: HostVideoEncoderOptions): HostVi
         case NAL_PPS: {
 
           pps ??= Buffer.from(unit);
+          au.push(Buffer.from(unit));
 
           break;
         }

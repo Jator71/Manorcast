@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
+## 0.2.10 (2026-12-10)
+  * Fix: a channel that took a few seconds to tune could play as a green screen in Emby, and Channels DVR logged H.264 errors after a reload. While a channel tunes, mCast plays a short black lead-in, and players built on FFmpeg kept the lead-in's stream settings when the real video began, then decoded the GPU-encoded video with the wrong ones. With `MANORCAST_VIDEO_ENCODER=vaapi` (or `x264`), mCast now repeats the stream settings (SPS/PPS) before every key frame, so a player switches to the right settings at the first real frame.
+
 ## 0.2.9 (2026-12-10)
   * New: **Settings → Streams → Dedicated Tuners** sets how many dedicated-screen tuners run (0-8), and a change applies at once with no container restart. New tuners start with the next stream that needs one. A removed tuner stops right away if it's idle, or when its stream ends. `MANORCAST_TUNERS` still works but locks the setting, so remove it from the stack to manage the count in Settings.
   * Change: **Connect a player** shows two links, each with a Copy button: **HLS stream link** (`/playlist`) and **MPEG-TS stream link** (`/playlist/mpegts`). The Plex entry shows only while the HDHomeRun emulation is on.
