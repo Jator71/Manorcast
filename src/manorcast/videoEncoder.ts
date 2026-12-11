@@ -11,8 +11,11 @@
 
 import type { HostVideoChild, HostVideoSpawnOptions, VideoBitrateMode } from "../capture/index.ts";
 import { LOG, spawnFFmpegWithArgs } from "../utils/index.ts";
+import { availableParallelism, loadavg } from "node:os";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { existsSync } from "node:fs";
+import { systemClock } from "homebridge-plugin-utils";
 
 /**
  * Where a capture's video is encoded: Chrome's WebCodecs, FFmpeg on the GPU through VA-API, or FFmpeg's libx264 on the CPU.
@@ -193,10 +196,12 @@ export function spawnHostVideoEncoder(choice: Exclude<VideoEncoderChoice, "chrom
  * @param layout - The frames' layout, named in the warning.
  * @param now - The clock.
  * @param warn - Where the warning goes.
+ * @param load - The host's load, appended to the warning.
  * @returns The callback the host video encoder calls with each drop.
  */
 export function createDropLog(label: string, layout: Pick<HostVideoSpawnOptions, "height" | "pixelFormat" | "width">, now: () => number = Date.now,
-  warn: (message: string, ...args: unknown[]) => void = (message, ...args) => { LOG.warn(message, ...args); }): (frames: number) => void {
+  warn: (message: string, ...args: unknown[]) => void = (message, ...args) => { LOG.warn(message, ...args); }, load: () => string = describeHostLoad):
+  (frames: number) => void {
 
   let lastLogMs: number | null = null;
   let unlogged = 0;
@@ -214,9 +219,41 @@ export function createDropLog(label: string, layout: Pick<HostVideoSpawnOptions,
 
     const seconds = (lastLogMs === null) ? null : Math.round((at - lastLogMs) / 1000);
 
-    warn("%s (%dx%d %s) fell behind and dropped %d frame%s%s to keep the stream live.", label, layout.width, layout.height, layout.pixelFormat, unlogged,
-      (unlogged === 1) ? "" : "s", (seconds === null) ? "" : " in the last " + String(seconds) + "s");
+    warn("%s (%dx%d %s) fell behind and dropped %d frame%s%s to keep the stream live. %s.", label, layout.width, layout.height, layout.pixelFormat, unlogged,
+      (unlogged === 1) ? "" : "s", (seconds === null) ? "" : " in the last " + String(seconds) + "s", load());
     lastLogMs = at;
     unlogged = 0;
   };
+}
+
+// The event loop's delay histogram, started at the first drop, and the CPU reading the last description was taken against.
+let loopDelay: ReturnType<typeof monitorEventLoopDelay> | null = null;
+let lastCpu: { at: number; usage: NodeJS.CpuUsage } | null = null;
+
+/**
+ * Describes the host's load for a drop warning, so a log shows which side fell behind: the system's one-minute load average against its CPU count (a load at or
+ * past the count means the CPU is saturated, so FFmpeg waits for a core), mCast's own process CPU since the last description, and the event loop's worst delay
+ * (a long delay means mCast's own thread is the one falling behind feeding FFmpeg).
+ * @param now - The clock, in milliseconds.
+ * @returns The description.
+ */
+export function describeHostLoad(now: () => number = (): number => systemClock.monotonic()): string {
+
+  if(!loopDelay) {
+
+    loopDelay = monitorEventLoopDelay({ resolution: 20 });
+    loopDelay.enable();
+  }
+
+  const at = now();
+  const usage = process.cpuUsage();
+  const cpuPercent = lastCpu ? Math.round((((usage.user - lastCpu.usage.user) + (usage.system - lastCpu.usage.system)) / 1000 / Math.max(1, at - lastCpu.at)) * 100) :
+    null;
+  const delayMs = Math.round(loopDelay.max / 1e6);
+
+  lastCpu = { at, usage };
+  loopDelay.reset();
+
+  return "Host load " + (loadavg()[0] ?? 0).toFixed(1) + " on " + String(availableParallelism()) + " CPUs, mCast process " +
+    ((cpuPercent === null) ? "CPU measuring" : String(cpuPercent) + "% CPU") + ", event loop delay up to " + String(delayMs) + " ms";
 }

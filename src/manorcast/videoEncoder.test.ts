@@ -4,7 +4,7 @@
  * runs, and the rate-limited log of the frames it drops.
  */
 
-import { buildHostVideoArgs, createDropLog, describeHostVideoEncoder, hostVideoSetting, readVideoEncoderChoice, vaapiFilter } from "./videoEncoder.ts";
+import { buildHostVideoArgs, createDropLog, describeHostLoad, describeHostVideoEncoder, hostVideoSetting, readVideoEncoderChoice, vaapiFilter } from "./videoEncoder.ts";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -136,13 +136,24 @@ describe("vaapiFilter", () => {
   });
 });
 
+describe("describeHostLoad", () => {
+
+  test("names the load average, the CPU count, the process CPU and the event loop delay", () => {
+
+    describeHostLoad();
+
+    assert.match(describeHostLoad(), /^Host load \d+\.\d on \d+ CPUs, mCast process \d+% CPU, event loop delay up to \d+ ms$/);
+  });
+});
+
 describe("createDropLog", () => {
 
   test("warns at the first drop, then at most every ten seconds with the count since the last warning", () => {
 
     let now = 0;
     const warnings: unknown[][] = [];
-    const note = createDropLog("VA-API video encoder", LAYOUT, () => now, (message, ...args) => { warnings.push([ message, ...args ]); });
+    const note = createDropLog("VA-API video encoder", LAYOUT, () => now, (message, ...args) => { warnings.push([ message, ...args ]); },
+      () => "Host load 2.0 on 4 CPUs");
 
     note(1);
     now = 4000;
@@ -156,5 +167,6 @@ describe("createDropLog", () => {
     assert.equal(warnings[0]?.[6], "");
     assert.equal(warnings[1]?.[5], 5);
     assert.equal(warnings[1]?.[7], " in the last 10s");
+    assert.equal(warnings[1]?.[8], "Host load 2.0 on 4 CPUs");
   });
 });
