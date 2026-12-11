@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 mCast (called ManorCast before 0.2.4) is numbered on its own, by generation: 0.1 was the private fork of PrismCast 1.14, and 0.2 is this public fork of PrismCast 2.0.1. The 1.x and 2.x
 entries below the mCast and ManorCast ones are HJD's, for the PrismCast releases mCast is built on.
 
-## 0.2.11 (in progress, not released)
+## 0.2.11 (2026-12-11)
   * Change: Chrome's own encoder (the default, `MANORCAST_VIDEO_ENCODER` unset or `chrome`) is the recommended setup. On an Intel Raptor Lake host it plays three 720p60 streams smoothly, where the GPU path (`vaapi`) collapses at the third: the GPU path has Chrome copy every frame out uncompressed (about 1.4 MB per 720p frame) for FFmpeg to upload again, and that copying costs more CPU than the GPU encode saves. `vaapi` stays available for one or two streams. If your stack sets `MANORCAST_VIDEO_ENCODER=vaapi`, remove the line.
   * Change: the startup warning that Chrome's WebCodecs encoder refuses H.264 in hardware is now an info line that says captures encode in Chrome on the CPU, the recommended setup.
   * Fix: with several streams on `MANORCAST_VIDEO_ENCODER=vaapi` (or `x264`), video could freeze and mCast's memory could climb into the gigabytes. When FFmpeg fell behind, every frame it hadn't read yet waited in memory, uncompressed. Now at most one second of frames waits for each encoder. Past that, the newest frames are dropped so the stream stays live, and the stream's log says how many, at most once every 10 seconds: "VA-API video encoder (1920x1080 bgra) fell behind and dropped N frames in the last 10s to keep the stream live."
